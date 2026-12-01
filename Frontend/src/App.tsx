@@ -13,6 +13,7 @@ import NotFound from "./pages/NotFound";
 import RouteError from "./pages/RouteError";
 import {Route, createBrowserRouter, createRoutesFromElements, RouterProvider} from "react-router-dom";
 import SingleWork from "./pages/SingleWork";
+import Dashboard from "./pages/Dashboard";
 
 export default function App() {
   const router = createBrowserRouter(
@@ -21,9 +22,9 @@ export default function App() {
         <Route path="/" element={<MainLayout />}>
         <Route index element={<MainPage />} />
           <Route path="profile" element={<Profile />} />
-          <Route path="petitions" element={<Petitions />} />
           <Route path="works" element={<Works />} />
           <Route path="works/:id" element={<SingleWork />} />
+          <Route path="/dashboard" element={<Dashboard />} />
         </Route>
         <Route path="/" element={<AuthLayout />}>
           <Route path="login" element={<Login />} />

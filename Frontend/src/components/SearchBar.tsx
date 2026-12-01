@@ -15,9 +15,10 @@ export default function SearchBar() {
         </label>
         <input
           id="artwork-search"
-          className="min-w-0 flex-1 bg-transparentxs font-space-mono text-[16px] leading-8 text-[var(--app-font-color-primary)] outline-none placeholder:text-[var(--app-font-color-placeholder)]"
+          className="min-w-0 flex-1 bg-transparentxs font-space-mono text-[length:var(--app-font-size-third)] leading-8 text-[var(--app-font-color-primary)] outline-none placeholder:text-[var(--app-font-color-placeholder)]"
           type="search"
           placeholder="Buscar obras"
+          maxLength={150}
         />
         <IconButton aria-label="delete" size="small">
           <TuneIcon fontSize="small" sx={{ color: "var(--app-icon-color)", fontSize: "26px" }}/>

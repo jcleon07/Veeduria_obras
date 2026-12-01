@@ -15,6 +15,7 @@ import StarIcon from '@mui/icons-material/Star';
 import CommentIcon from '@mui/icons-material/Comment';
 import SearchIcon from '@mui/icons-material/Search';
 import TuneIcon from '@mui/icons-material/Tune';
+import DashboardIcon from '@mui/icons-material/Dashboard';
 
 export {
     MenuIcon,
@@ -33,5 +34,6 @@ export {
     StarIcon,
     CommentIcon,
     SearchIcon,
-    TuneIcon
+    TuneIcon,
+    DashboardIcon
 };

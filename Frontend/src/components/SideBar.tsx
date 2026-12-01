@@ -2,7 +2,7 @@ import { useState } from 'react';
 import IconButton from '@mui/material/IconButton';
 import { MenuIcon,
     AccountCircleIcon,
-    BookmarkBorderIcon,
+    DashboardIcon,
     LibraryBooksIcon,
     NotificationsIcon,
     SettingsIcon,
@@ -37,9 +37,9 @@ const SideBarItems: SideBarProps[] = [
         name: 'Obras',
     },
     {
-        route: '/petitions',
-        icon: <LibraryBooksIcon sx={{ color:"var(--app-icon-color)", fontSize: "26px" }} />,
-        name: 'Mis peticiones',
+        route: '/dashboard',
+        icon: <DashboardIcon sx={{ color:"var(--app-icon-color)", fontSize: "26px" }} />,
+        name: 'Dashboard',
     },
     {
         route: '/notifications',
@@ -57,7 +57,7 @@ function SideBar({expanded, setExpanded}:any ){
                 src={logo} 
                 alt="Logo"/>
                 <p className={`p-2 text-black font-space-mono font-bold text-[15px] ${expanded ? 'block' : 'hidden'}`}>
-                    Veeduría Distrital
+                    DistriMaps
                 </p>
             </div>
                 <ul className={`flex flex-col ${expanded ? 'items-start' : 'items-center'} justify-start gap-2 p-2`}>

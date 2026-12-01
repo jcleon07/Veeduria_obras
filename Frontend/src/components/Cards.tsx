@@ -20,19 +20,20 @@ export default function Cards({ id, title, description, onSelect }: CardProps) {
                     display: 'flex',
                     height: '100%',
                     alignItems: 'flex-start',
-                    border: '1px solid',
-                    borderColor: 'divider',
+                    border: '1.5px solid',
+                    borderColor: 'var(--app-border-color)',
                     borderRadius: 3,
                     textAlign: 'left',
                     transition: 'border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease',
                     '&:hover': {
-                        borderColor: 'primary.main',
-                        backgroundColor: 'action.hover',
+                        borderColor: 'var(--app-link-color)',
+                        borderWidth: 2,
+                        backgroundColor: 'var(--app-icon-hover-color)',
                         boxShadow: 1,
                     },
                     '&.Mui-focusVisible': {
                         outline: '2px solid',
-                        outlineColor: 'primary.main',
+                        outlineColor: 'var(--app-link-color)',
                         outlineOffset: 2,
                     },
                 }}
@@ -42,9 +43,9 @@ export default function Cards({ id, title, description, onSelect }: CardProps) {
                         component="h3"
                         sx={{
                             mb: 0.75,
-                            color: 'text.primary',
+                            color: 'var(--app-font-color-primary)',
                             fontFamily: 'Space Mono, monospace',
-                            fontSize: '14px',
+                            fontSize: 'var(--app-font-size-fourth)',
                             fontWeight: 700,
                             lineHeight: 1.4,
                             overflowWrap: 'anywhere',
@@ -55,9 +56,9 @@ export default function Cards({ id, title, description, onSelect }: CardProps) {
                     <Typography
                         component="p"
                         sx={{
-                            color: 'text.secondary',
+                            color: 'var(--app-font-color-secondary)',
                             fontFamily: 'Space Mono, monospace',
-                            fontSize: '12px',
+                            fontSize: 'var(--app-font-size-fifth)',
                             lineHeight: 1.5,
                             overflowWrap: 'anywhere',
                         }}

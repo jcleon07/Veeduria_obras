@@ -24,14 +24,19 @@
   --app-button-hover-color: #464a4d;
   --app-button-text-color: #ffffff;
 
+  --app-list-border-color: #c8c8c8;
+
   --app-link-color: #1c6bd9;
   --app-font-color-primary: #000000;
+  --app-font-color-secondary: #353535;
+  --app-font-color-tertiary: #626262;
   --app-font-color-placeholder: #6c6c6c;
 
   --app-font-size-first: 20px;
   --app-font-size-second: 18px;
   --app-font-size-third: 15px;
   --app-font-size-fourth: 13px;
+  --app-font-size-fifth: 12px;
 
 }
 

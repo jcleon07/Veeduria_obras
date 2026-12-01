@@ -25,9 +25,9 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                         borderRadius: 2,
                         gap: 3,
                         transition: '0.3s',
-                        borderBottom: '1px solid #e0e0e0',
+                        borderBottom: '1.5px solid var(--app-list-border-color)',
                         '&:hover': {
-                            backgroundColor: '#f5f5f5',
+                            backgroundColor: 'var(--app-icon-hover-color)',
                             transform: 'scale(1.02)',
                         }
                     }}
@@ -35,7 +35,7 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                     <ListItemIcon>
                         <Avatar
                         sx={{
-                            bgcolor: '#000000',}}
+                            bgcolor: 'var(--app-icon-color)',}}
                         >
                             {icon}
                         </Avatar>
@@ -47,17 +47,17 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                         sx={{
                             '& .MuiListItemText-primary': {
                                 fontFamily: 'Space Mono, monospace',
-                                fontSize: '15px',
+                                fontSize: 'var(--app-font-size-third)',
                                 
                             },
                         }}
                         />
                         </div>
                         <div className="flex min-w-0 flex-1 flex-col">
-                            <span className="pl-4 font-space-mono text-[13px] text-gray-500">
+                            <span className="pl-4 font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">
                                 {value.primaryDescription}
                             </span>
-                            <span className="pl-4 font-space-mono text-[13px] text-gray-500">
+                            <span className="pl-4 font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">
                                 {value.secondaryDescription}
                             </span>
                         </div>

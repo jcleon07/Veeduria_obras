@@ -5,6 +5,7 @@ import type { WorkProps } from "../types/user.types";
 import { useState } from "react";
 import Cards from "../components/Cards";
 import { useNavigate } from "react-router-dom";
+
 const cardAgregar =
     {
         id: 1,
@@ -103,14 +104,14 @@ export default function Works() {
     return (
         <main className="flex flex-col h-screen w-full overflow-hidden gap-2 p-6">
             <div className="flex min-h-0 flex-[2] flex-row items-center gap-4">
-                <div className="flex flex-[4] flex-col min-w-0 h-full flex-1 justify-center items-start border-box border-2 border-gray-500 rounded-2xl g-2 p-4">
+                <div className="flex flex-[4] flex-col min-w-0 h-full flex-1 justify-center items-start border-box border-[1.5px] border-[var(--app-border-color)] rounded-2xl g-2 p-4">
                     <div className="flex flex-[1]">
-                    <h1 className="h-1/3 font-space-mono text-[20px] font-bold text-black">
+                    <h1 className="h-1/3 font-space-mono text-[length:var(--app-font-size-second)] font-bold text-[var(--app-font-color-primary)]">
                         {favoritesButtonClicked ? "Mis obras preferidas" : "Obras activas" }
                     </h1>
                     </div>
                     <div className="flex flex-[2]">
-                    <p className="h-2/3 font-space-mono text-[13px] leading-relaxed text-gray-700">
+                    <p className="h-2/3 font-space-mono text-[length:var(--app-font-size-third)] leading-relaxed text-[var(--app-font-color-secondary)]">
                         {favoritesButtonClicked ? 
                         "Explora tus obras favoritas y mantente al tanto de su progreso."
                         :
@@ -127,7 +128,7 @@ export default function Works() {
             <div className="flex flex-[1] shrink-0 p-1 items-center justify-center">
                 <SearchBar />
             </div>
-            <div className="flex min-h-0 flex-[7] border-box border-2 border-gray-500 rounded-2xl overflow-hidden">
+            <div className="flex min-h-0 flex-[7] border-box border-[1.5px] border-[var(--app-border-color)] rounded-2xl overflow-hidden">
                 <Lists values={favoritesButtonClicked ? favorites : works} onClick={()=> navigate("/works/1")} 
                 icon={<img src={WorkIcon} alt="Obras" style={{ width: '26px', height: '26px', filter: "brightness(0) invert(1)" }} />} />
             </div>

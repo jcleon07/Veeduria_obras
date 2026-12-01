@@ -58,11 +58,11 @@ export default function ListProfile({ name, description, values, onClick, icon}:
                     sx={{
                         '& .MuiListItemText-primary': {
                             fontFamily: 'Space Mono, monospace',
-                            fontSize: 'var(--app-font-size-third)',
+                            fontSize: 'var(--app-font-size-fourth)',
                         },
                         '& .MuiListItemText-secondary': {
                             fontFamily: 'Space Mono, monospace',
-                            fontSize: 'var(--app-font-size-fourth)',
+                            fontSize: 'var(--app-font-size-fifth)',
                         }
                     }}
                     />
