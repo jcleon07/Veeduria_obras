@@ -1,23 +1,25 @@
 import CardsDashboard from "../components/CardsDashboard";
 import {useState} from "react";
 import WorksDashboard from "../components/WorksDashboard";
-import UsersDashboard from "../components/UsersDashboard";
+import ModerationDashboard from "../components/ModerationDashboard";
 import { Avatar } from "@mui/material";
 import imgDashboard from "../assets/dashboard.png";
 
 const cardObras =
     {
         id: 1,
-        title: "Obras",
+        title: "Seguimiento de Obras",
         numberDashboard: 5,
-        description: "Obras pendientes por aprobación.",
+        subTitle: "Obras",
+        subTitle2: "activas",
     }
 const cardUsuarios =
     {
         id: 2,
-        title: "Usuarios",
+        title: "Moderación de contenido",
         numberDashboard: 10,
-        description: "Reportes activos de usuarios en el sistema.",
+        subTitle: "Reportes",
+        subTitle2: "activos",
     }
 
 
@@ -26,18 +28,34 @@ export default function Dashboard() {
 
     return (
         <main className="flex flex-row h-full w-full p-6 box-border">
-            <div className="flex flex-[1]">
+            <div className="flex flex-[2]">
                 <div className="flex min-w-0  flex-col gap-4 overflow-hidden p-4">
                     <div className="flex flex-col gap-2 p-4">
                         <h1 className="font-space-mono text-[length:var(--app-font-size-second)] font-bold text-[var(--app-font-color-primary)]">
                             Panel de control
                         </h1>
                     </div>
-                    <CardsDashboard id={cardObras.id} title={cardObras.title} numberDashboard={cardObras.numberDashboard} description={cardObras.description} onSelect={()=>setSelectedCard(1)} />
-                    <CardsDashboard id={cardUsuarios.id} title={cardUsuarios.title} numberDashboard={cardUsuarios.numberDashboard} description={cardUsuarios.description} onSelect={()=>setSelectedCard(2)} />
+                    <CardsDashboard
+                        id={cardObras.id}
+                        title={cardObras.title}
+                        numberDashboard={cardObras.numberDashboard}
+                        subtitle={cardObras.subTitle}
+                        subtitle2={cardObras.subTitle2}
+                        selected={selectedCard === cardObras.id}
+                        onSelect={setSelectedCard}
+                    />
+                    <CardsDashboard
+                        id={cardUsuarios.id}
+                        title={cardUsuarios.title}
+                        numberDashboard={cardUsuarios.numberDashboard}
+                        subtitle={cardUsuarios.subTitle}
+                        subtitle2={cardUsuarios.subTitle2}
+                        selected={selectedCard === cardUsuarios.id}
+                        onSelect={setSelectedCard}
+                    />
                 </div>
             </div>
-            <div className="flex flex-[3] flex-col gap-4 overflow-hidden">
+            <div className="flex flex-[7] flex-col gap-4 overflow-hidden">
                 <div className="flex min-w-0 h-full border-[1.5px] border-box border-[var(--app-border-color)] rounded-xl gap-1">
                 {selectedCard === null && (
                     <div className="flex flex-col items-center justify-center w-full h-full gap-4">
@@ -52,7 +70,7 @@ export default function Dashboard() {
                     </div>
                 )}
                 {selectedCard === 1 && <WorksDashboard />}
-                {selectedCard === 2 && <UsersDashboard />}
+                {selectedCard === 2 && <ModerationDashboard />}
                 </div>
             </div>
         </main>

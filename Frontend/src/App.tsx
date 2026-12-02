@@ -1,6 +1,5 @@
 import MainPage from "./pages/MainPage";
 import Profile from "./pages/Profile";
-import Petitions from "./pages/Petitions";
 import Works from "./pages/Works";
 import MainLayout from "./layout/MainLayout";
 import AuthLayout from "./layout/AuthLayout";

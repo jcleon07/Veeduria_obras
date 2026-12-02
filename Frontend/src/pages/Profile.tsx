@@ -14,7 +14,7 @@ export default function Profile() {
     const [editing, setEditing] = useState<boolean | null>(null);
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
-    const [date, setDate] = useState('');
+    // const [date, setDate] = useState('');
     const [avatarSrc, setAvatarSrc] = useState<string | undefined>(undefined);
     const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -100,9 +100,9 @@ export default function Profile() {
                                 validate={true}/>
                         </div>
                         <div className="flex flex-col items-center p-2 gap-4">
-                            <InputBox name="Correo electrónico" label="email" type="email" value="ejemplo@correo.com" onChange={setDate} isDisabled 
+                            <InputBox name="Correo electrónico" label="email" type="email" value="ejemplo@correo.com" onChange={()=>null} isDisabled 
                             validate={true}/>
-                            <InputBox name="Fecha de registro" label="date" type="date" value="01-01-2023" onChange={setDate} isDisabled 
+                            <InputBox name="Fecha de registro" label="date" type="date" value="01-01-2023" onChange={()=>null} isDisabled 
                             validate={true}/>
                             <InputBox name="Descripción" label="description" placeholder="Añade una descripción" type="text" value={description} onChange={setDescription} maxLength={200} isDisabled={!editing} multiLine={true}
                             validate={true}/>
