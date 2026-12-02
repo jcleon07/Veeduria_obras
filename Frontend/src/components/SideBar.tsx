@@ -3,7 +3,6 @@ import IconButton from '@mui/material/IconButton';
 import { MenuIcon,
     AccountCircleIcon,
     DashboardIcon,
-    LibraryBooksIcon,
     NotificationsIcon,
     SettingsIcon,
     HelpIcon,
@@ -18,6 +17,11 @@ type SideBarProps = {
     route?: string;
     icon: ReactNode;
     name: string;
+};
+
+type SideBarComponentProps = {
+    expanded: boolean;
+    setExpanded: (value: boolean) => void;
 };
 
 const SideBarItems: SideBarProps[] = [
@@ -47,7 +51,8 @@ const SideBarItems: SideBarProps[] = [
         name: 'Notificaciones',
     }]
 
-function SideBar({expanded, setExpanded}:any ){
+
+function SideBar({expanded, setExpanded}:SideBarComponentProps){
     const navigate = useNavigate();
     return (
         <aside className={`relative box border-gray-300 h-screen flex flex-col transition-all ${expanded ? 'w-50 sm:w-50' : 'w-0 sm:w-20'}`}>
@@ -63,7 +68,7 @@ function SideBar({expanded, setExpanded}:any ){
                 <ul className={`flex flex-col ${expanded ? 'items-start' : 'items-center'} justify-start gap-2 p-2`}>
                 <div className={`flex flex-col ${expanded ? 'items-start' : 'items-center'} justify-start gap-2 p-2`}>
                 <li role="complementary" className={`${expanded ? 'p-1' : 'p-0'}`}>
-                    <IconButton onClick={() => setExpanded((value: boolean) => !value)} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}}>
+                    <IconButton onClick={(expanded)=>setExpanded(!expanded)} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}}>
                         <MenuIcon sx={{ color: "var(--app-icon-color)", fontSize: "26px" }} />
                     </IconButton>
                 </li>
@@ -199,7 +204,7 @@ function SideBar({expanded, setExpanded}:any ){
 export default function SideBarNav() {
     const [expanded, setExpanded] = useState(false);
     return (
-        <SideBar role="" expanded={expanded} setExpanded={setExpanded}>
+        <SideBar expanded={expanded} setExpanded={setExpanded}>
 
         </SideBar>
     );
