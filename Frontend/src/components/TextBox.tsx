@@ -17,16 +17,10 @@ type TextBoxProps = {
 
 export default function TextBox({ 
     name, 
-    placeholder, 
-    type, 
-    isDisabled, 
-    maxLength,
     label,
     value,
     onChange,
-    validate,
-    onBlur,
-    message,}: TextBoxProps) {
+    }: TextBoxProps) {
     return (
         <div className="flex flex-col w-full">
             <label
