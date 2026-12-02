@@ -67,6 +67,10 @@ class SiteListViewTests(APITestCase):
             responsible_entity=cls.entity, budget=Decimal("9000000.00"),
             physical_progress=Decimal("10"),
         )
+        # Inactive sites (BR-15): must never appear in the list.
+        cls.finished = make_site(name="C finished", status="FINISHED", physical_progress=Decimal("100"))
+        cls.not_started = make_site(name="D not started", status="PLANNED", start_date=None)
+        cls.complete = make_site(name="E complete", status="IN_PROGRESS", physical_progress=Decimal("100"))
         cls.url = reverse("sites:site-list")
 
     def test_is_public_and_paginated(self):
@@ -120,6 +124,14 @@ class SiteListViewTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual([s["name"] for s in response.data["results"]], ["A school", "B road"])
 
+    def test_only_active_sites_are_listed(self):  # BR-15, BR-16
+        ids = [s["id"] for s in self.client.get(self.url).data["results"]]
+        self.assertCountEqual(ids, [self.road.id, self.school.id])
+
+    def test_search_and_filters_never_return_inactive_sites(self):  # BR-16
+        self.assertEqual(self.client.get(self.url, {"status": "FINISHED"}).data["count"], 0)
+        self.assertEqual(self.client.get(self.url, {"search": "finished"}).data["count"], 0)
+
     def test_invalid_filter_value_returns_400(self):
         response = self.client.get(self.url, {"status": "NOT_A_STATUS"})
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
@@ -146,9 +158,17 @@ class SiteMapViewTests(APITestCase):
 
     def test_applies_filters(self):
         make_site(status="PLANNED")
-        finished = make_site(status="FINISHED")
-        response = self.client.get(reverse("sites:site-map"), {"status": "FINISHED"})
-        self.assertEqual([s["id"] for s in response.data], [finished.id])
+        suspended = make_site(status="SUSPENDED")
+        response = self.client.get(reverse("sites:site-map"), {"status": "SUSPENDED"})
+        self.assertEqual([s["id"] for s in response.data], [suspended.id])
+
+    def test_only_active_sites_are_shown(self):  # BR-15
+        active = make_site(status="IN_PROGRESS")
+        make_site(status="FINISHED", physical_progress=Decimal("100"))
+        make_site(status="PLANNED", start_date=None)
+        make_site(status="IN_PROGRESS", physical_progress=Decimal("100"))
+        response = self.client.get(reverse("sites:site-map"))
+        self.assertEqual([s["id"] for s in response.data], [active.id])
 
     def test_search(self):
         target = make_site(name="Hospital norte")
@@ -204,6 +224,12 @@ class SiteDetailViewTests(APITestCase):
         self.assertEqual(set(data["responsible_entity"]), ENTITY_FIELDS)
         self.assertEqual(set(data["milestones"][0]), MILESTONE_FIELDS)
         self.assertEqual(set(data["active_road_closures"][0]), CLOSURE_FIELDS)
+
+    def test_inactive_site_detail_is_still_available(self):
+        # BR-15 limits the map and the search results, not direct access to a site.
+        finished = make_site(status="FINISHED", physical_progress=Decimal("100"))
+        response = self.client.get(reverse("sites:site-detail", args=[finished.id]))
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
 
     def test_missing_site_returns_404(self):
         response = self.client.get(reverse("sites:site-detail", args=[999999]))

@@ -51,6 +51,33 @@ def list_sites_for_map(
         )
 
 
+# BR-15: a site is active when it has a start date, is not finished and its progress is below 100%.
+ACTIVE_SITE_FILTER = (
+    Q(start_date__isnull=False)
+    & ~Q(status=ConstructionSite.Status.FINISHED)
+    & Q(physical_progress__lt=100)
+)
+
+
+def list_active_sites(**filters) -> QuerySet[ConstructionSite]:
+    """Same filters as list_sites(), restricted to active sites (BR-15, BR-16)."""
+    return list_sites(**filters).filter(ACTIVE_SITE_FILTER)
+
+
+def list_active_sites_for_map(**filters):
+    """Same as list_sites_for_map(), restricted to active sites (BR-15)."""
+    return list_sites_for_map(**filters).filter(ACTIVE_SITE_FILTER)
+
+
+def is_site_active(site: ConstructionSite) -> bool:
+    """BR-15 for one already loaded site (no query)."""
+    return (
+        site.start_date is not None
+        and site.status != ConstructionSite.Status.FINISHED
+        and site.physical_progress < 100
+    )
+
+
 def get_site(site_id: int) -> ConstructionSite:
     return ConstructionSite.objects.select_related("locality", "contractor", "responsible_entity").get(pk=site_id)
 

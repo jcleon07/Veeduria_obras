@@ -332,6 +332,12 @@ class SiteImageServiceTests(TestCase):
         with self.assertRaises(ValidationError):
             services.add_site_image(site=self.site, image=upload)
 
+    def test_rejects_fake_image_with_image_extension(self):
+        upload = SimpleUploadedFile("photo.gif", b"this is not an image", content_type="image/gif")
+        with self.assertRaises(ValidationError) as ctx:
+            services.add_site_image(site=self.site, image=upload)
+        self.assertIn("image", ctx.exception.message_dict)
+
     def test_rejects_files_over_5_mb(self):
         upload = SimpleUploadedFile("big.gif", b"0" * (services.MAX_IMAGE_SIZE + 1))
         with self.assertRaises(ValidationError):

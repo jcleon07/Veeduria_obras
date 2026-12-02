@@ -6,6 +6,7 @@ from apps.sites import selectors
 from apps.sites.models import ConstructionSite
 
 from .factories import (
+    days,
     make_closure,
     make_contractor,
     make_entity,
@@ -98,6 +99,42 @@ class MapSelectorTests(TestCase):
         finished = make_site(status="FINISHED")
         rows = list(selectors.list_sites_for_map(status="FINISHED"))
         self.assertEqual([r["id"] for r in rows], [finished.id])
+
+
+class ActiveSitesTests(TestCase):
+    """BR-15: active = has a start date, is not finished and its progress is below 100%."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.in_progress = make_site(name="A in progress", status="IN_PROGRESS")
+        cls.planned_with_start = make_site(name="B planned", status="PLANNED", start_date=days(10))
+        cls.suspended = make_site(name="C suspended", status="SUSPENDED")
+        cls.not_started = make_site(name="D no start", status="PLANNED", start_date=None)
+        cls.finished = make_site(name="E finished", status="FINISHED")
+        cls.at_100 = make_site(name="F at 100", status="IN_PROGRESS", physical_progress=Decimal("100"))
+        cls.active = [cls.in_progress, cls.planned_with_start, cls.suspended]
+        cls.inactive = [cls.not_started, cls.finished, cls.at_100]
+
+    def test_list_active_sites(self):
+        self.assertEqual(list(selectors.list_active_sites()), self.active)
+
+    def test_list_active_sites_keeps_filters(self):
+        result = selectors.list_active_sites(status="PLANNED")
+        self.assertEqual(list(result), [self.planned_with_start])
+
+    def test_list_active_sites_for_map(self):
+        ids = [row["id"] for row in selectors.list_active_sites_for_map()]
+        self.assertEqual(ids, [s.id for s in self.active])
+
+    def test_is_site_active_matches_the_queryset(self):
+        for site in self.active:
+            self.assertTrue(selectors.is_site_active(site), site.name)
+        for site in self.inactive:
+            self.assertFalse(selectors.is_site_active(site), site.name)
+
+    def test_progress_just_below_100_is_active(self):
+        site = make_site(status="IN_PROGRESS", physical_progress=Decimal("99.99"))
+        self.assertIn(site, selectors.list_active_sites())
 
 
 class GetSiteTests(TestCase):

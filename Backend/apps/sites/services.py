@@ -9,8 +9,10 @@ Rules:
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError
+from django.core.validators import validate_image_file_extension
 from django.db import transaction
 from django.utils import timezone
+from PIL import Image
 
 from .models import (
     ConstructionSite,
@@ -59,12 +61,6 @@ def _validate_geometry(kind, geometry, field):
         raise ValidationError({field: "A line needs at least two points."})
 
 
-def _validate_active_needs_start_date(site):
-    """BR-15: an active (in progress) site must have a start date."""
-    if site.status == Status.IN_PROGRESS and site.start_date is None:
-        raise ValidationError({"start_date": "An in-progress site must have a start date."})
-
-
 def _touch(site, data_source=None):
     """BR-21: record the date (and optionally the source) of the last data update."""
     site.last_data_update = timezone.localdate()
@@ -80,6 +76,54 @@ def _delete_file_after_commit(field_file):
     if field_file:
         storage, name = field_file.storage, field_file.name
         transaction.on_commit(lambda: storage.delete(name))
+
+
+# ---------------------------------------------------------------------------
+# Public validators (used by the services below and by the admin forms)
+# ---------------------------------------------------------------------------
+
+def validate_site_rules(*, status, start_date, geometry_kind, geometry) -> None:
+    """Rules of a site that the database constraints cannot express.
+
+    - The GeoJSON geometry must match its kind.
+    - BR-15: an in-progress site must have a start date.
+    """
+    _validate_geometry(geometry_kind, geometry, "geometry")
+    if status == Status.IN_PROGRESS and start_date is None:
+        raise ValidationError({"start_date": "An in-progress site must have a start date."})
+
+
+def validate_road_section(*, road_section_kind, road_section) -> None:
+    _validate_geometry(road_section_kind, road_section, "road_section")
+
+
+def validate_completion_date(actual_date) -> None:
+    """BR-23: a milestone cannot be completed in the future."""
+    if actual_date and actual_date > timezone.localdate():
+        raise ValidationError({"actual_date": "The completion date cannot be in the future."})
+
+
+def validate_image(image) -> None:
+    """Size limit, image extension and real image content.
+
+    The model's ImageField does not check any of this (only the form field does),
+    so services must do it explicitly.
+    """
+    if not image:
+        return
+    if image.size > MAX_IMAGE_SIZE:
+        raise ValidationError({"image": "The image cannot be larger than 5 MB."})
+    try:
+        validate_image_file_extension(image)
+    except ValidationError as error:
+        raise ValidationError({"image": error.messages})
+    try:
+        image.seek(0)
+        Image.open(image).verify()  # rejects files renamed to .jpg/.png that are not images
+    except Exception:
+        raise ValidationError({"image": "The file is not a valid image."})
+    finally:
+        image.seek(0)
 
 
 # ---------------------------------------------------------------------------
@@ -99,8 +143,10 @@ def create_site(*, data_source: str, **fields) -> ConstructionSite:
         data_source=data_source,
         last_data_update=timezone.localdate(),
     )
-    _validate_geometry(site.geometry_kind, site.geometry, "geometry")
-    _validate_active_needs_start_date(site)
+    validate_site_rules(
+        status=site.status, start_date=site.start_date,
+        geometry_kind=site.geometry_kind, geometry=site.geometry,
+    )
     site.full_clean()  # field types, choices and CHECK constraints
     site.save()
     return site
@@ -120,8 +166,10 @@ def update_site(*, site: ConstructionSite, data_source: str, **fields) -> Constr
     site.data_source = data_source
     site.last_data_update = timezone.localdate()
 
-    _validate_geometry(site.geometry_kind, site.geometry, "geometry")
-    _validate_active_needs_start_date(site)
+    validate_site_rules(
+        status=site.status, start_date=site.start_date,
+        geometry_kind=site.geometry_kind, geometry=site.geometry,
+    )
     site.full_clean()
     site.save()
     return site
@@ -223,8 +271,7 @@ def complete_milestone(*, milestone: Milestone, actual_date=None) -> Milestone:
     if milestone.is_completed:
         raise ValidationError({"actual_date": "This milestone is already completed."})
     actual_date = actual_date or timezone.localdate()
-    if actual_date > timezone.localdate():
-        raise ValidationError({"actual_date": "The completion date cannot be in the future."})
+    validate_completion_date(actual_date)
 
     milestone.actual_date = actual_date
     milestone.save(update_fields=["actual_date"])
@@ -256,7 +303,7 @@ def create_road_closure(
         start_date=start_date,
         end_date=end_date,
     )
-    _validate_geometry(road_section_kind, road_section, "road_section")
+    validate_road_section(road_section_kind=road_section_kind, road_section=road_section)
     closure.full_clean()  # includes end_date >= start_date
     closure.save()
     _touch(site)
@@ -284,11 +331,10 @@ def end_road_closure(*, closure: RoadClosure, end_date=None) -> RoadClosure:
 
 @transaction.atomic
 def add_site_image(*, site: ConstructionSite, image, caption=None) -> SiteImage:
-    if image.size > MAX_IMAGE_SIZE:
-        raise ValidationError({"image": "The image cannot be larger than 5 MB."})
+    validate_image(image)
 
     site_image = SiteImage(construction_site=site, image=image, caption=caption)
-    site_image.full_clean()  # includes the allowed image extensions
+    site_image.full_clean()
     site_image.save()
     _touch(site)
     return site_image
