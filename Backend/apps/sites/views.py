@@ -32,7 +32,7 @@ from .serializers import (
 # ---------------------------------------------------------------------------
 
 class SiteListView(ListAPIView):
-    """GET /api/v1/sites/  — paginated list with filters, search and ordering."""
+    """GET /api/v1/sites/  — paginated list of active sites (BR-15, BR-16) with filters, search and ordering."""
     permission_classes = [AllowAny]
     serializer_class = SiteListSerializer
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
@@ -42,11 +42,11 @@ class SiteListView(ListAPIView):
     ordering = ["name"]
 
     def get_queryset(self):
-        return selectors.list_sites()
+        return selectors.list_active_sites()
 
 
 class SiteMapView(ListAPIView):
-    """GET /api/v1/sites/map/  — every site with its geometry, not paginated."""
+    """GET /api/v1/sites/map/  — every active site (BR-15) with its geometry, not paginated."""
     permission_classes = [AllowAny]
     serializer_class = SiteMapSerializer
     pagination_class = None
@@ -55,7 +55,7 @@ class SiteMapView(ListAPIView):
     search_fields = ["name", "description"]
 
     def get_queryset(self):
-        return selectors.list_sites_for_map()
+        return selectors.list_active_sites_for_map()
 
 
 class SiteDetailView(RetrieveAPIView):
