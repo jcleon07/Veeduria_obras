@@ -68,7 +68,7 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
                 <ul className={`flex flex-col ${expanded ? 'items-start' : 'items-center'} justify-start gap-2 p-2`}>
                 <div className={`flex flex-col ${expanded ? 'items-start' : 'items-center'} justify-start gap-2 p-2`}>
                 <li role="complementary" className={`${expanded ? 'p-1' : 'p-0'}`}>
-                    <IconButton onClick={(expanded)=>setExpanded(!expanded)} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}}>
+                    <IconButton onClick={()=>setExpanded(!expanded)} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}}>
                         <MenuIcon sx={{ color: "var(--app-icon-color)", fontSize: "26px" }} />
                     </IconButton>
                 </li>
@@ -202,9 +202,9 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
 }    
 
 export default function SideBarNav() {
-    const [expanded, setExpanded] = useState(false);
+    const [expandedState, setExpandedState] = useState(false);
     return (
-        <SideBar expanded={expanded} setExpanded={setExpanded}>
+        <SideBar expanded={expandedState} setExpanded={setExpandedState}>
 
         </SideBar>
     );

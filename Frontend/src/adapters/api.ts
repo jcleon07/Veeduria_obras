@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const basePath = '/api';
+const basePath = '/api/v1';
 
 const api = {
 
