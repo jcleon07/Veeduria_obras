@@ -9,9 +9,11 @@ import { MenuIcon,
     LoginIcon,  
     HomeIcon} from '../utils/Icons';
 import { useNavigate, NavLink } from 'react-router-dom';
-import type { ReactNode } from 'react';
+import type { ReactNode, MouseEvent } from 'react';
 import logo from '../assets/logo.svg';
 import WorkIcon from '../assets/engineer.svg';
+import SettingsMenu from './SettingsMenu';
+
 
 type SideBarProps = {
     route?: string;
@@ -37,7 +39,7 @@ const SideBarItems: SideBarProps[] = [
     },
     {
         route: '/works',
-        icon: <img src={WorkIcon} alt="Obras" style={{ width: '26px', height: '26px' }} />,
+        icon: <img src={WorkIcon} alt="Obras" style={{ width: '26px', height: '26px', filter: "var(--app-logo-filter)" }} />,
         name: 'Obras',
     },
     {
@@ -54,13 +56,19 @@ const SideBarItems: SideBarProps[] = [
 
 function SideBar({expanded, setExpanded}:SideBarComponentProps){
     const navigate = useNavigate();
+    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+        const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+            setAnchorEl(event.currentTarget);
+        };
     return (
         <aside className={`relative box border-gray-300 h-screen flex flex-col transition-all ${expanded ? 'w-50 sm:w-50' : 'w-0 sm:w-20'}`}>
             <div role="banner" className="flex items-center justify-between p-2 pb-2 cursor-pointer"
             onClick={() => navigate('/')}>
                 <img className="h-16 w-16 md:h-16 md:w-16" 
                 src={logo} 
-                alt="Logo"/>
+                alt="Logo"
+                style={{ filter: "var(--app-logo-filter)" }}
+                />
                 <p className={`p-2 text-black font-space-mono font-bold text-[15px] ${expanded ? 'block' : 'hidden'}`}>
                     DistriMaps
                 </p>
@@ -168,9 +176,10 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
                 </li>
                 <li role="complementary">
                     {expanded ?
+                    <div>
                     <button
                         type="button"
-                        onClick={() => null}
+                        onClick={handleClick}
                         className={`
                         h-10 flex items-center gap-3 rounded-2xl
                         transition-all duration-200
@@ -182,17 +191,22 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
                         `}
                     >
                         <SettingsIcon sx={{ color: "var(--app-icon-color)", fontSize: "26px" }} />
-
+                        
                         {expanded && (
                         <span className="whitespace-nowrap font-space-mono text-[13px]">
                             Configuración
                         </span>
                         )}
                     </button>
+                    <SettingsMenu anchorEl={anchorEl} setAnchorEl={setAnchorEl} />
+                    </div>
                     :
-                    <IconButton onClick={() => null} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}} >
+                    <div>
+                    <IconButton onClick={handleClick} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}} >
                         <SettingsIcon sx={{ color: "var(--app-icon-color)", fontSize: "26px" }} />
                     </IconButton>
+                    <SettingsMenu anchorEl={anchorEl} setAnchorEl={setAnchorEl} />
+                    </div>
                     }
                 </li>
                 </div>

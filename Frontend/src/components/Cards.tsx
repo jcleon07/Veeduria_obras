@@ -22,13 +22,14 @@ export default function Cards({ id, title, description, onSelect }: CardProps) {
                     alignItems: 'flex-start',
                     border: '1.5px solid',
                     borderColor: 'var(--app-border-color)',
+                    backgroundColor: 'var(--app-background-color)',
                     borderRadius: 3,
                     textAlign: 'left',
                     transition: 'border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease',
                     '&:hover': {
-                        borderColor: 'var(--app-link-color)',
+                        borderColor: 'var(--app-button-border-secondary)',
                         borderWidth: 2,
-                        backgroundColor: 'var(--app-icon-hover-color)',
+                        backgroundColor: 'var(--app-list-hover-color)',
                         boxShadow: 1,
                     },
                     '&.Mui-focusVisible': {

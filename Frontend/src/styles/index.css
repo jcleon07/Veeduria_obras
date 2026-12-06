@@ -6,27 +6,36 @@
 }
 
 :root{
-  --app-background-color: #f8f9fa;
-  --app-background-elements-color: #f8f9fa;
-  --app-border-color: #6c757d;
 
-  --app-icon-color: #1a1d1f;
-  --app-icon-hover-color: #ced4da;
-  --app-icon-selected-color: #dee2e6;
+  --app-logo-filter: none;
+  --app-icon-filter: invert(1) hue-rotate(180deg) saturate(0.5);
+  --app-font-family: "Space Mono", sans-serif;
+
+  --app-background-color: #f9fafb;
+  --app-background-elements-color: #f9fafb;
+  --app-border-color: #9d9d9d;
+
+  --app-icon-color: #111827;
+  --app-icon-hover-color: #cccccc;
+  --app-icon-selected-color: #d4d3d3;
 
   --app-icon-list-color: #f8f9fa;
   --app-icon-listo-background: #1a1d1f;
 
   --app-input-color: #adb5bd;
-  --app-input-rejected-color: #da1e37;
+  --app-input-rejected-color: #9B111E;
 
-  --app-button-color: #1a1d1f;
-  --app-button-hover-color: #464a4d;
+  --app-button-color: #111827;
+  --app-button-hover-color: #5c5c5c;
   --app-button-text-color: #ffffff;
 
   --app-list-border-color: #c8c8c8;
+  --app-list-hover-color: rgba(0,103,79,0.2);
 
-  --app-link-color: #1c6bd9;
+  --app-button-color-secondary: #00674F;
+  --app-button-border-secondary: #0A3C30;
+
+  --app-link-color: #11639B;
   --app-font-color-primary: #000000;
   --app-font-color-secondary: #353535;
   --app-font-color-tertiary: #626262;
@@ -37,6 +46,44 @@
   --app-font-size-third: 15px;
   --app-font-size-fourth: 13px;
   --app-font-size-fifth: 12px;
+
+}
+
+:root.tema-oscuro{
+
+  --app-logo-filter: invert(1) hue-rotate(180deg) saturate(0.5);
+  --app-icon-filter: none;
+  --app-font-family: "Space Mono", sans-serif;
+
+  --app-background-color: #0c0c0c;
+  --app-background-elements-color: #0c0c0c;
+  --app-border-color: #f9fafb;
+
+  --app-icon-color: #ffffff;
+  --app-icon-hover-color: #7c7c7c;
+  --app-icon-selected-color: #4e4e4e;
+
+  --app-icon-list-color: #f8f9fa;
+  --app-icon-listo-background: #1a1d1f;
+
+  --app-input-color: #c1c1c1;
+  --app-input-rejected-color: #b51424;
+
+  --app-button-color: #ffffff;
+  --app-button-hover-color: #555555;
+  --app-button-text-color: #000000;
+
+  --app-list-border-color: #c8c8c8;
+  --app-list-hover-color: rgba(0,103,79,0.2);
+
+  --app-button-color-secondary: #00674F;
+  --app-button-border-secondary: #0A3C30;
+
+  --app-link-color: #11639B;
+  --app-font-color-primary: #ffffff;
+  --app-font-color-secondary: #353535;
+  --app-font-color-tertiary: #626262;
+  --app-font-color-placeholder: #6c6c6c;
 
 }
 

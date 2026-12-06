@@ -53,7 +53,8 @@ export default function Register() {
                 <div className="flex flex-row items-center justify-center gap-2">
                         <img className="h-15 w-15 md:h-15 md:w-15" 
                         src={logo} 
-                        alt="Logo"/>
+                        alt="Logo"
+                        style={{ filter: "var(--app-logo-filter)" }}/>
                         <p className="p-2 text-[var(--app-font-color-primary)] font-space-mono font-bold text-[length:var(--app-font-size-second)]">
                             Bienvenido, regístrese para continuar
                         </p>
