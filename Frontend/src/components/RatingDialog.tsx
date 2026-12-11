@@ -35,14 +35,13 @@ export default function RatingDialog({ open, onClose }: RatingDialogProps) {
     const theme = useTheme();
     const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
     return (
-        <div className="flex h-screen bg-[var(--app-background-color)]">
-            <Dialog
-                    fullScreen={fullScreen}
-                    open={open}
-                    onClose={onClose}
-                    aria-labelledby="responsive-dialog-title"
-                    sx={{ '& .MuiDialog-paper': { backgroundColor: 'var(--app-background-color)', borderRadius: '20px' } }}
-                  >
+        <Dialog
+                fullScreen={fullScreen}
+                open={open}
+                onClose={onClose}
+                aria-labelledby="responsive-dialog-title"
+                sx={{ '& .MuiDialog-paper': { backgroundColor: 'var(--app-background-color)', borderRadius: '20px' } }}
+                >
             <DialogTitle id="responsive-dialog-title" sx={{ fontFamily: 'Space Mono', fontSize: 'var(--app-font-size-second)', color: 'var(--app-font-color-primary)' }}>
                 {"Califica la obra"}
             </DialogTitle>
@@ -80,7 +79,6 @@ export default function RatingDialog({ open, onClose }: RatingDialogProps) {
                 Guardar
                 </Button>
             </DialogActions>
-            </Dialog>
-        </div>
+        </Dialog>
     );
 }

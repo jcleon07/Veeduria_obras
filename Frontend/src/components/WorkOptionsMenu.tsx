@@ -15,13 +15,13 @@ export default function WorkOptionsMenu({ anchorEl, setAnchorEl, setOpenCommentD
         setAnchorEl(null);
     };
     return (
-        <div className="flex flex-col">
+        <>
         <Menu
         id='settings-menu'
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
-        anchorOrigin={{ vertical: "top", horizontal: "left" }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
         transformOrigin={{ vertical: "top", horizontal: "right" }}
         slotProps={{
         list: {
@@ -144,6 +144,6 @@ export default function WorkOptionsMenu({ anchorEl, setAnchorEl, setOpenCommentD
             </Button>
         </div>
         </Menu>
-        </div>
+        </>
     );
 }

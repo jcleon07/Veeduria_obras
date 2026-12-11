@@ -12,7 +12,7 @@ export default function CommentDialog({ open, onClose }: { open: boolean; onClos
             <DialogTitle sx={{ color: 'var(--app-font-color-primary)', fontFamily: 'Space Mono', fontSize: 'var(--app-font-size-second)' }}>
                 Agregar comentario
             </DialogTitle>
-            <DialogActions sx={{ display: 'flex', alignItems: 'center', padding: '8px', justifyContent: 'center' }}>
+            <DialogActions sx={{ display: 'flex', alignItems: 'center', padding: 2, justifyContent: 'center' }}>
                 <TextField
                 id="filled-multiline-static"
                 multiline

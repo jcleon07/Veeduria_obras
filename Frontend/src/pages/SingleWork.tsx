@@ -1,15 +1,16 @@
-import SmallLists from "../components/SmallLists";
-import { StarIcon, CommentIcon, ArrowBackIosIcon, MoreVertIcon } from "../utils/Icons";
-import { LineChart } from "@mui/x-charts/LineChart";
-import Avatar from '@mui/material/Avatar';
-import Button from '@mui/material/Button';
-import obraImage from '../assets/obras.jpg';
+import { useState, type MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
-import RatingDialog from "../components/RatingDialog";
+import Avatar from "@mui/material/Avatar";
+import Button from "@mui/material/Button";
+import { LineChart } from "@mui/x-charts/LineChart";
+
 import CommentDialog from "../components/CommentDialog";
-import type { MouseEvent } from "react";
+import RatingDialog from "../components/RatingDialog";
+import SmallLists from "../components/SmallLists";
 import WorkOptionsMenu from "../components/WorkOptionsMenu";
+
+import { StarIcon, CommentIcon, ArrowBackIosIcon, MoreVertIcon } from "../utils/Icons";
+import obraImage from "../assets/obras.jpg";
 
 export default function SingleWork() {
     const navigate = useNavigate();
@@ -37,7 +38,7 @@ export default function SingleWork() {
                         <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">Descripción secundaria de la obra</p>
                     </div>
                 </div>
-                <div className="flex flex-[2] flex-col items-end gap-4 px-2">
+                <div className="flex flex-[2] flex-row gap-4 items-start justify-end p-2">
                 <Button
                 onClick={() => navigate(-1)}
                 sx={{
@@ -171,7 +172,7 @@ export default function SingleWork() {
                     <div className="flex relative min-h-0 w-full flex-1 box-border border-[1.5px] border-[var(--app-border-color)] rounded-2xl overflow-hidden">
                         <SmallLists
                             name="Calificaciones"
-                            description="La satisfacción de los ciudadanos sobre esta obra."
+                            description="Percepción de los ciudadanos."
                             values={[0, 1, 2, 3, 4, 5, 6]}
                             onClick={() => {}}
                             icon={<StarIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
@@ -183,7 +184,7 @@ export default function SingleWork() {
                     <div className="flex relative min-h-0 min-w-0 w-full flex-1 box-border border-[1.5px] border-[var(--app-border-color)] rounded-2xl overflow-hidden">
                         <SmallLists
                             name="Comentarios"
-                            description="La opinión de los ciudadanos sobre esta obra."
+                            description="Opinión de los ciudadanos."
                             values={[0, 1, 2, 3, 4, 5, 6]}
                             onClick={() => {}}
                             icon={<CommentIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
