@@ -166,3 +166,12 @@ SESSION_COOKIE_HTTPONLY = True     # JavaScript no puede leer la cookie de sesi√
 CSRF_COOKIE_HTTPONLY = False       # React s√≠ debe leer el token CSRF para enviarlo
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")  # Nginx maneja TLS
 
+# Email: password recovery codes (BR-13) and notifications.
+# Without DJANGO_EMAIL_BACKEND, emails are printed in the backend logs (docker compose logs backend).
+EMAIL_BACKEND = os.environ.get("DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = os.environ.get("DJANGO_EMAIL_HOST", "")
+EMAIL_PORT = int(os.environ.get("DJANGO_EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("DJANGO_EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("DJANGO_EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("DJANGO_EMAIL_USE_TLS", "True") == "True"
+DEFAULT_FROM_EMAIL = os.environ.get("DJANGO_DEFAULT_FROM_EMAIL", "DistriMaps <no-reply@distrimaps.local>")
