@@ -1,6 +1,9 @@
+from decimal import Decimal
+
 from django.conf import settings
 from django.db import models
 from django.db.models import Q, F
+from django.utils import timezone
 
 
 class GeometryKind(models.TextChoices):
@@ -120,6 +123,33 @@ class ConstructionSite(models.Model):
 
     def __str__(self):
         return self.name
+
+    def planned_progress(self, on=None):
+        """BR-20: progress (%) the schedule expects on a date (default: today).
+
+        Linear between start_date (0%) and contractual_end_date (100%).
+        None when the site has no start date.
+        """
+        if self.start_date is None:
+            return None
+        on = on or timezone.localdate()
+        if on <= self.start_date:
+            return Decimal("0")
+        if on >= self.contractual_end_date:
+            return Decimal("100")
+        elapsed = (on - self.start_date).days
+        total = (self.contractual_end_date - self.start_date).days
+        return (Decimal(elapsed) / Decimal(total) * 100).quantize(Decimal("0.01"))
+
+    def performance_index(self, on=None):
+        """BR-20: actual progress / planned progress. 1 or more means on schedule.
+
+        None while nothing is planned yet (no start date, or the start date has not passed).
+        """
+        planned = self.planned_progress(on)
+        if not planned:
+            return None
+        return (self.physical_progress / planned).quantize(Decimal("0.01"))
 
 
 class ProgressRecord(models.Model):

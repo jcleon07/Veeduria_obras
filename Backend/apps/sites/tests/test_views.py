@@ -30,7 +30,8 @@ SITE_DETAIL_FIELDS = {
     "id", "name", "description", "type", "status",
     "geometry_kind", "geometry",
     "budget", "start_date", "contractual_end_date", "estimated_end_date",
-    "physical_progress", "data_source", "last_data_update",
+    "physical_progress", "planned_progress", "performance_index",
+    "data_source", "last_data_update",
     "locality", "contractor", "responsible_entity",
     "milestones", "images", "active_road_closures",
 }

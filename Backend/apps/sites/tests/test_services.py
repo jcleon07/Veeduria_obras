@@ -1,5 +1,6 @@
 import shutil
 import tempfile
+from unittest import mock
 from datetime import timedelta
 from decimal import Decimal
 
@@ -8,7 +9,7 @@ from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 
-from apps.sites import services
+from apps.sites import events, services
 from apps.sites.models import ConstructionSite, Milestone, ProgressRecord, RoadClosure, SiteImage
 
 from .factories import (
@@ -212,6 +213,57 @@ class RegisterProgressTests(TestCase):
     def test_validate_new_progress_does_not_write(self):
         services.validate_new_progress(site=self.site, progress=60, estimated_end_date=days(100))
         self.assertFalse(ProgressRecord.objects.exists())
+
+    def test_reaching_100_finishes_the_site(self):
+        self.register(100)
+        self.site.refresh_from_db()
+        self.assertEqual(self.site.status, "FINISHED")
+        self.assertEqual(self.site.physical_progress, Decimal("100"))
+
+    def test_planned_site_reaching_100_is_finished_with_a_start_date(self):
+        planned = make_site(status="PLANNED", start_date=None)
+        self.register(100, site=planned)
+        planned.refresh_from_db()
+        self.assertEqual(planned.status, "FINISHED")
+        self.assertEqual(planned.start_date, today())
+
+    def test_progress_below_100_keeps_the_site_in_progress(self):
+        self.register(99.99)
+        self.site.refresh_from_db()
+        self.assertEqual(self.site.status, "IN_PROGRESS")
+
+    def test_finished_site_rejects_more_progress(self):
+        self.register(100)
+        self.site.refresh_from_db()
+        with self.assertRaises(ValidationError):
+            self.register(100)
+
+    def test_progress_event_is_published_after_commit(self):  # Observer
+        received = []
+        with mock.patch.object(events, "_progress_listeners", [received.append]):
+            with self.captureOnCommitCallbacks(execute=True):
+                record = self.register(50)
+        self.assertEqual(received, [record])
+
+    def test_no_event_when_progress_is_rejected(self):
+        received = []
+        with mock.patch.object(events, "_progress_listeners", [received.append]):
+            with self.captureOnCommitCallbacks(execute=True):
+                with self.assertRaises(ValidationError):
+                    self.register(10)  # lower than the current 30%
+        self.assertEqual(received, [])
+
+    def test_a_failing_listener_does_not_stop_the_others(self):
+        received = []
+
+        def broken(record):
+            raise RuntimeError("listener failure")
+
+        with mock.patch.object(events, "_progress_listeners", [broken, received.append]):
+            with self.assertLogs("apps.sites.events", level="ERROR"):
+                with self.captureOnCommitCallbacks(execute=True):
+                    record = self.register(60)
+        self.assertEqual(received, [record])
 
 
 # ---------------------------------------------------------------------------

@@ -14,6 +14,7 @@ from django.db import transaction
 from django.utils import timezone
 from PIL import Image
 
+from . import events
 from .models import (
     ConstructionSite,
     GeometryKind,
@@ -222,6 +223,8 @@ def register_progress(*, site: ConstructionSite, progress, estimated_end_date, a
 
     A planned site becomes active (IN_PROGRESS) with its first progress record;
     if it had no start date, today becomes its start date (BR-15).
+    A site that reaches 100% becomes FINISHED.
+    Once the transaction commits, the progress event is published (Observer, events.py).
     """
     # Lock the row so two simultaneous registrations cannot both pass the "not lower" check.
     site = ConstructionSite.objects.select_for_update().get(pk=site.pk)
@@ -240,13 +243,16 @@ def register_progress(*, site: ConstructionSite, progress, estimated_end_date, a
     fields = ["physical_progress", "estimated_end_date", "last_data_update"]
     if site.status == Status.PLANNED:
         site.status = Status.IN_PROGRESS
-        fields.append("status")
         if site.start_date is None:
             site.start_date = timezone.localdate()
             fields.append("start_date")
+    if progress == Decimal("100"):
+        site.status = Status.FINISHED
+    if site.status != Status.PLANNED and "status" not in fields:
+        fields.append("status")
     site.save(update_fields=fields)
 
-    # TODO: notify subscribers once the Observer (sites/events.py) is in place.
+    transaction.on_commit(lambda: events.notify_progress_registered(record))
     return record
 
 

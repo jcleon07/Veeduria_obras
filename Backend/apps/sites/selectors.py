@@ -133,6 +133,10 @@ def list_milestones(site_id: int, *, completed: bool | None = None) -> QuerySet[
         qs = qs.filter(actual_date__isnull=True)
     return qs.order_by("planned_date")
 
+def get_milestone(milestone_id: int) -> Milestone:
+    """Raises Milestone.DoesNotExist."""
+    return Milestone.objects.select_related("construction_site").get(pk=milestone_id)
+
 # ---------------------------------------------------------------------------
 # Road closures
 # ---------------------------------------------------------------------------
@@ -152,12 +156,20 @@ def list_active_road_closures(*, locality_id: int | None = None) -> QuerySet[Roa
 def list_road_closures(site_id: int) -> QuerySet[RoadClosure]:
     return RoadClosure.objects.filter(construction_site_id=site_id).order_by("-start_date")
 
+def get_road_closure(closure_id: int) -> RoadClosure:
+    """Raises RoadClosure.DoesNotExist."""
+    return RoadClosure.objects.select_related("construction_site").get(pk=closure_id)
+
 # ---------------------------------------------------------------------------
 # Images
 # ---------------------------------------------------------------------------
 
 def list_site_images(site_id: int) -> QuerySet[SiteImage]:
     return SiteImage.objects.filter(construction_site_id=site_id).order_by("-uploaded_at")
+
+def get_site_image(image_id: int) -> SiteImage:
+    """Raises SiteImage.DoesNotExist."""
+    return SiteImage.objects.select_related("construction_site").get(pk=image_id)
 
 # ---------------------------------------------------------------------------
 # Catalogs (for filter dropdowns)
