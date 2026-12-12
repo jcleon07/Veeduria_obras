@@ -93,3 +93,23 @@ class AccountProfileSerializer(serializers.ModelSerializer):
 			user_fields=user_fields,
 			profile_fields=validated_data,
 		)
+
+
+# ---------------------------------------------------------------------------
+# Password recovery (BR-13): identify -> verify code -> new password
+# ---------------------------------------------------------------------------
+
+class PasswordResetRequestSerializer(serializers.Serializer):
+	email = serializers.EmailField()
+
+
+class PasswordResetVerifySerializer(serializers.Serializer):
+	email = serializers.EmailField()
+	code = serializers.RegexField(
+		r"^\d{6}$",
+		error_messages={"invalid": "El código debe tener 6 dígitos."},
+	)
+
+
+class PasswordResetConfirmSerializer(PasswordResetVerifySerializer):
+	new_password = serializers.CharField(write_only=True, trim_whitespace=False)
