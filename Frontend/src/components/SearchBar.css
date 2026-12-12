@@ -16,7 +16,7 @@
     position: relative;
   }
   .search-bar:focus-within {
-  border-color: var(--app-link-color);
+  border-color: var(--app-button-color-secondary);
   box-shadow: 0 0 0 2px rgb(28 107 217 / 20%);
 }
 }

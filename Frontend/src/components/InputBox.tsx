@@ -1,4 +1,5 @@
-import type { HTMLInputTypeAttribute } from "react";
+import { TextField } from "@mui/material";
+import { useId, type HTMLInputTypeAttribute } from "react";
 
 type TextBoxProps = {
     name?: string;
@@ -27,38 +28,57 @@ export default function InputBox({
     validate,
     onBlur,
     message,}: TextBoxProps) {
+    const inputId = `${label}-${useId()}`;
+    const inputBorderColor = validate === false
+        ? "var(--app-input-rejected-color)"
+        : "var(--app-input-color)";
+
     return (
         <div className="flex flex-col w-full">
             <label
-                htmlFor={label}
+                htmlFor={inputId}
                 className="ml-4 text-[var(--app-font-color-primary)] font-space-mono text-[15px]"
             >
                 {name}
             </label>
-            <input
-                id={name}
+            <TextField
+                id={inputId}
                 type={type}
-                maxLength={maxLength}
                 placeholder={placeholder}
                 disabled={isDisabled}
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 onBlur={(e) => onBlur && onBlur(e.target.value)}
-                className={`${
-                    validate ? "border-[var(--app-input-color)]" : "border-[var(--app-input-rejected-color)]"
-                }
-                    p-2 
-                    border 
-                    rounded-xl 
-                    placeholder:text-[var(--app-font-color-placeholder)] 
-                    placeholder:font-space-mono 
-                    placeholder:text-[15px] 
-                    font-space-mono 
-                    text-[15px]
-                    text-[var(--app-font-color-primary)]`}
+                variant="outlined"
+                size="small"
+                slotProps={{htmlInput: {maxLength: maxLength}}}
+                fullWidth
+                sx={{
+                    "& .MuiOutlinedInput-root": {
+                        borderRadius: "12px",
+                        color: "var(--app-font-color-primary)",
+                        fontFamily: "var(--app-font-family)",
+                        fontSize: "15px",
+                    },
+                    "& .MuiOutlinedInput-input::placeholder": {
+                        color: "var(--app-font-color-primary)",
+                        opacity: 1,
+                    },
+                    "& .MuiOutlinedInput-notchedOutline": {
+                        borderRadius: "12px",
+                        borderColor: inputBorderColor,
+                        
+                    },
+                    "& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline": {
+                        borderColor: inputBorderColor,
+                    },
+                    "& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                        borderColor: inputBorderColor,
+                    },
+                }}
             />
-            {!validate && message && (
-                <span className="ml-4 text-[var(--app-font-color-primary)] font-space-mono text-[13px]">
+            {validate === false && message && (
+                <span className="ml-4 text-[var(--app-input-rejected-color)] font-space-mono text-[13px]">
                     {message}
                 </span>
             )}

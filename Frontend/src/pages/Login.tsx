@@ -23,7 +23,9 @@ export default function Login() {
                     <div className="flex flex-row items-center justify-center gap-2">
                         <img className="h-20 w-20 md:h-20 md:w-20" 
                         src={logo} 
-                        alt="Logo"/>
+                        alt="Logo"
+                        style={{ filter: "var(--app-logo-filter)" }}
+                        />
                         <p className="p-2 text-[var(--app-font-color-primary)] font-space-mono font-bold text-[length:var(--app-font-size-first)]">
                             Iniciar sesión
                         </p>

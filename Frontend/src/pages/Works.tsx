@@ -5,6 +5,7 @@ import type { WorkProps } from "../types/user.types";
 import { useState } from "react";
 import Cards from "../components/Cards";
 import { useNavigate } from "react-router-dom";
+import { getSiteListView } from "../services/sitesViews";
 
 const cardAgregar =
     {
@@ -121,7 +122,7 @@ export default function Works() {
                     </div>
                 </div>
                 <div className="flex flex-[2] flex-row gap-3 sm:ml-auto sm:justify-end">
-                    <Cards id={cardAgregar.id} title={cardAgregar.title} description={cardAgregar.description} onSelect={() => null} />
+                    <Cards id={cardAgregar.id} title={cardAgregar.title} description={cardAgregar.description} onSelect={() => console.log(getSiteListView)} />
                     <Cards id={cardFavorite.id} title={favoritesButtonClicked ? "Volver" : cardFavorite.title } description={favoritesButtonClicked ? "Vuelve a la búsqueda de todas las obras" : cardFavorite.description } onSelect={() => setFavoritesButtonClicked((current) => !current)} />
                 </div>
             </div>

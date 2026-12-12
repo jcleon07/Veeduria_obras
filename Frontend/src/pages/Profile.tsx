@@ -7,7 +7,7 @@ import { BookmarkBorderIcon,
     FileUploadIcon } from "../utils/Icons";
 import Avatar from '@mui/material/Avatar';
 import { useState } from "react";
-import { ButtonBase } from "@mui/material";
+import { ButtonBase, TextField } from "@mui/material";
 
 export default function Profile() {
     const navigate = useNavigate();
@@ -104,8 +104,45 @@ export default function Profile() {
                             validate={true}/>
                             <InputBox name="Fecha de registro" label="date" type="date" value="01-01-2023" onChange={()=>null} isDisabled 
                             validate={true}/>
-                            <InputBox name="Descripción" label="description" placeholder="Añade una descripción" type="text" value={description} onChange={setDescription} maxLength={200} isDisabled={!editing} multiLine={true}
-                            validate={true}/>
+                            <div className="flex flex-col w-full">
+                            <label
+                                htmlFor={"description"}
+                                className="ml-4 text-[var(--app-font-color-primary)] font-space-mono text-[15px]"
+                            >
+                                Descripción
+                            </label>
+                            <TextField
+                            id="filled-multiline-static"
+                            disabled={!editing}
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            multiline
+                            rows={4}
+                            variant="outlined"
+                            fullWidth
+                            placeholder="Escribe tu comentario aquí..."
+                            slotProps={{htmlInput: {maxLength: 200}}}
+                            sx={{
+                                fontFamily: 'Space Mono',
+                                "& .MuiOutlinedInput-root": {
+                                    borderRadius: "12px",
+                                    color: "var(--app-font-color-primary)",
+                                    fontFamily: "var(--app-font-family)",
+                                    fontSize: "15px",
+                                },
+                                "& .MuiOutlinedInput-input::placeholder": {
+                                    color: "var(--app-font-color-primary)",
+                                    opacity: 1,
+                                },
+                                "& .MuiOutlinedInput-notchedOutline": {
+                                    borderRadius: "12px",
+                                    borderColor: "var(--app-input-color)",
+                                    
+                                },
+                                
+                            }}
+                            />
+                            </div>
                         </div>
                         <div className="flex flex-row items-center justify-center gap-4 p-2">
                             <Buttons text={editing ? "Guardar cambios" : "Editar perfil"} onClick={() => setEditing((current) => !current)} />

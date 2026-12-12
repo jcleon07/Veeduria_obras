@@ -39,7 +39,7 @@ export default function ListProfile({ name, description, values, onClick, icon}:
                         gap: 2,
                         transition: '0.3s',
                         '&:hover': {
-                            backgroundColor: 'var(--app-icon-hover-color)',
+                            backgroundColor: 'var(--app-list-hover-color)',
                             transform: 'scale(1.02)',
                         }
                     }}
@@ -47,7 +47,8 @@ export default function ListProfile({ name, description, values, onClick, icon}:
                     <ListItemIcon>
                         <Avatar
                         sx={{
-                            bgcolor: 'var(--app-icon-color)',}}
+                            bgcolor: 'var(--app-icon-color)',
+                        }}
                         >
                             {icon}
                         </Avatar>
