@@ -4,7 +4,17 @@ from decimal import Decimal
 
 from django.test import TestCase
 
+from apps.sites.models import Contractor
+
 from .factories import make_site
+
+
+class ContractorTests(TestCase):
+    def test_tax_id_is_optional_and_not_unique_when_missing(self):
+        Contractor.objects.create(name="Consorcio A")
+        Contractor.objects.create(name="Consorcio B")
+        self.assertEqual(Contractor.objects.filter(tax_id__isnull=True).count(), 2)
+        self.assertEqual(str(Contractor.objects.get(name="Consorcio A")), "Consorcio A")
 
 
 class PlannedProgressTests(TestCase):

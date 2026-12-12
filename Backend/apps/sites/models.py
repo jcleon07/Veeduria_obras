@@ -26,14 +26,15 @@ class Locality(models.Model):
 
 class Contractor(models.Model):
     name = models.CharField(max_length=200)
-    tax_id = models.CharField(max_length=20, unique=True)
+    # NIT. Optional: SECOP does not publish the NIT of consortia and temporary unions.
+    tax_id = models.CharField(max_length=20, unique=True, null=True, blank=True)
 
     class Meta:
         db_table = "contractor"
         ordering = ["name"]
 
     def __str__(self):
-        return f"{self.name} ({self.tax_id})"
+        return f"{self.name} ({self.tax_id})" if self.tax_id else self.name
 
 
 class PublicEntity(models.Model):

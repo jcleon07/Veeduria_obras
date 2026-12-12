@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-74.1560, 4.6290], [-74.1480, 4.6320]]
+      },
+      "properties": {
+        "name": "Nombre del proyecto vial (reemplazar)",
+        "description": "Objeto del contrato tal como aparece en la fuente",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": 1000000000,
+        "start_date": "2026-01-15",
+        "contractual_end_date": "2027-06-30",
+        "estimated_end_date": "2027-09-30",
+        "physical_progress": 35.5,
+        "locality": "Kennedy",
+        "contractor_name": "Nombre del contratista o consorcio",
+        "contractor_tax_id": "NIT del contratista",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Dirección de radicación de la entidad",
+        "entity_petition_email": "correo-de-peticiones@entidad.gov.co",
+        "entity_petition_url": "",
+        "data_source": "",
+        "last_data_update": "2026-12-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-74.0630, 4.6480]
+      },
+      "properties": {
+        "name": "Nombre del proyecto de edificación (reemplazar)",
+        "description": "Objeto del contrato tal como aparece en la fuente",
+        "type": "BUILDING",
+        "status": "PLANNED",
+        "budget": 500000000,
+        "start_date": "",
+        "contractual_end_date": "2028-03-31",
+        "estimated_end_date": "2028-03-31",
+        "locality": "Chapinero",
+        "contractor_name": "Nombre del contratista o consorcio",
+        "contractor_tax_id": "NIT del contratista",
+        "entity_acronym": "IDU",
+        "data_source": ""
+      }
+    }
+  ]
+}

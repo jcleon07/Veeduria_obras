@@ -1,0 +1,1220 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.139,
+            4.596
+          ],
+          [
+            -74.132,
+            4.6115
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Troncal Av. Carrera 68 – Grupo 1 (Autopista Sur a Calle 18 Sur)",
+        "description": "Contrato de obra IDU-345-2020: adecuación de la Av. 68 al sistema TransMilenio entre la Autopista Sur y la Calle 18 Sur (2,83 km; incluye ramales del puente de Venecia). Localidades adicionales: Puente Aranda.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": 421968664906,
+        "start_date": "2020-05-20",
+        "contractual_end_date": "2032-10-24",
+        "estimated_end_date": "2032-10-24",
+        "physical_progress": 79.95,
+        "locality": "Kennedy",
+        "contractor_name": "Consorcio Eucarístico Carrera 68",
+        "contractor_tax_id": "9013602600",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co; SECOP II contrato IDU-345-2020 (2026-12-12)",
+        "last_data_update": "2026-11-30",
+        "verification_notes": [
+          "NIT tomado de anexo IDU; sin verificar RUES",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.idu.gov.co/page/avenida-68",
+          "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-345-2020, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.132,
+            4.6115
+          ],
+          [
+            -74.1215,
+            4.6295
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Troncal Av. Carrera 68 – Grupo 2 (Calle 18 Sur a Av. de Las Américas)",
+        "description": "Contrato de obra IDU-346-2020: adecuación de la Av. 68 al sistema TransMilenio entre la Calle 18 Sur y la Av. de Las Américas (incluye puente vehicular de la Calle 3). Localidades adicionales: Puente Aranda.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": 309797542889,
+        "start_date": "2020-05-20",
+        "contractual_end_date": "2031-10-25",
+        "estimated_end_date": "2031-10-25",
+        "physical_progress": 94.03,
+        "locality": "Kennedy",
+        "contractor_name": "Consorcio Eucarístico Carrera 68",
+        "contractor_tax_id": "9013602600",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co; SECOP II contrato IDU-346-2020 (2026-12-12)",
+        "last_data_update": "2026-11-30",
+        "verification_notes": [
+          "NIT tomado de anexo IDU; sin verificar RUES",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.idu.gov.co/page/avenida-68",
+          "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-346-2020, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.1215,
+            4.6295
+          ],
+          [
+            -74.115,
+            4.639
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Troncal Av. Carrera 68 – Grupo 3 (Av. de Las Américas a Calle 13)",
+        "description": "Contrato de obra IDU-347-2020: adecuación de la Av. 68 al sistema TransMilenio entre la Av. de Las Américas y la Calle 13 (incluye deprimido exclusivo de TransMilenio). Habilitación para TransMilenio proyectada a finales de diciembre de 2026. Localidades adicionales: Kennedy.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": 211074468174,
+        "start_date": "2020-05-20",
+        "contractual_end_date": "2031-06-24",
+        "estimated_end_date": "2031-06-24",
+        "physical_progress": 98.88,
+        "locality": "Puente Aranda",
+        "contractor_name": "Consorcio Eucarístico Carrera 68",
+        "contractor_tax_id": "9013602600",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co; eltiempo.com; SECOP II contrato IDU-347-2020 (2026-12-12)",
+        "last_data_update": "2026-11-30",
+        "verification_notes": [
+          "NIT tomado de anexo IDU; sin verificar RUES",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.idu.gov.co/page/avenida-68",
+          "https://www.eltiempo.com/bogota/obras-de-la-avenida-68-en-bogota-idu-confirma-que-solo-tres-tramos-de-transmilenio-abriran-en-diciembre-cuando-entregaran-todo-el-proyecto-3606421",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-347-2020, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.059,
+            4.688
+          ],
+          [
+            -74.056,
+            4.687
+          ],
+          [
+            -74.042,
+            4.684
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Troncal Av. Carrera 68 – Grupo 9 (Calle 100 entre Carrera 48 y Carrera 9)",
+        "description": "Contrato de obra IDU-353-2020: adecuación al sistema TransMilenio del corredor Calle 100 entre la Carrera 48 y la Carrera 9 (incluye dos estaciones). Localidades adicionales: Usaquén, Barrios Unidos, Suba.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": 296292166806,
+        "start_date": "2020-05-20",
+        "contractual_end_date": "2031-10-25",
+        "estimated_end_date": "2031-10-25",
+        "physical_progress": 92.96,
+        "locality": "Chapinero",
+        "contractor_name": "Consorcio Eucarístico Carrera 68",
+        "contractor_tax_id": "9013602600",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co; SECOP II contrato IDU-353-2020 (2026-12-12)",
+        "last_data_update": "2026-11-30",
+        "verification_notes": [
+          "NIT tomado de anexo IDU; sin verificar RUES",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.idu.gov.co/page/avenida-68",
+          "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-353-2020, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.0955,
+            4.57
+          ],
+          [
+            -74.086,
+            4.561
+          ],
+          [
+            -74.079,
+            4.553
+          ]
+        ]
+      },
+      "properties": {
+        "name": "TransMiCable San Cristóbal",
+        "description": "Construcción del cable aéreo de San Cristóbal: 2,87 km, 21 torres, 3 estaciones (20 de Julio, La Victoria, Senderos de Altamira), 4.000 pasajeros/hora/sentido. Operación prevista entre dic-2026 y ene-2027. Contrato IDU-1319-2023.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": 363376302213,
+        "start_date": "2023-06-01",
+        "contractual_end_date": "2027-09-01",
+        "estimated_end_date": "2027-09-01",
+        "physical_progress": 97.12,
+        "locality": "San Cristóbal",
+        "contractor_name": "Unión Temporal Cable San Cristóbal",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "calidad.idu.gov.co; bogota.gov.co; eltiempo.com; SECOP II contrato IDU-1319-2023 (2026-12-12)",
+        "last_data_update": "2026-11-16",
+        "verification_notes": [
+          "Sin dato en las fuentes: contractor_tax_id",
+          "Contratista: Doppelmayr Colombia 59,9 %, CyG Ingeniería y Construcciones 24,06 %, Proing S.A., ALCA Ingeniería",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://calidad.idu.gov.co/page/cable-aereo-san-cristobal",
+          "https://bogota.gov.co/mi-ciudad/movilidad/datos-clave-del-transmicable-de-san-cristobal-bogota-caracteristicas",
+          "https://www.eltiempo.com/bogota/finalizo-el-izaje-de-las-21-torres-del-transmicable-de-san-cristobal-asi-avanza-el-proyecto-3496415",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1319-2023, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.1445,
+            4.594
+          ],
+          [
+            -74.163,
+            4.552
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Cable Aéreo (TransMiCable) Potosí",
+        "description": "Contrato IDU-1752-2023: estudios, diseños, construcción y mantenimiento de una línea de cable aéreo de 3,3 km con cuatro estaciones (Portal Sur–barrio Potosí). Etapa de obra no iniciada; estudios y diseños al 98,03 %.",
+        "type": "ROAD",
+        "status": "SUSPENDED",
+        "budget": 529532194524,
+        "start_date": "2024-02-01",
+        "contractual_end_date": "2028-06-13",
+        "estimated_end_date": "2028-06-13",
+        "physical_progress": 0,
+        "locality": "Ciudad Bolívar",
+        "contractor_name": "Unión Temporal Ciudad Aérea",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "infobae.com; concejodebogota.gov.co; elespectador.com; SECOP II contrato IDU-1752-2023 (2026-12-12)",
+        "last_data_update": "2026-08-13",
+        "verification_notes": [
+          "Sin dato en las fuentes: contractor_tax_id",
+          "Contratista: Doppelmayr Colombia 49,32 %, CyG 25,34 %, Proing 7,60 %, ALCA 7,60 %, ANDCOL",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.infobae.com/colombia/2026/09/20/entre-lios-prediales-y-suspensiones-el-panorama-del-cable-aereo-potosi-a-meses-de-su-reanudacion/",
+          "https://concejodebogota.gov.co/transmicable-potosi-sigue-sin-arrancar-diana-diago-denuncio-que-obra-de/cbogota/2026-04-07/202816.php",
+          "https://www.elespectador.com/bogota/idu-responde-por-demoliciones-en-potosi-y-anuncia-cuando-comenzarian-las-obras/",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1752-2023, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0455,
+          4.7545
+        ]
+      },
+      "properties": {
+        "name": "Puente peatonal de acceso al Portal Norte (Calle 174 con Autopista Norte)",
+        "description": "Construcción de nuevo puente peatonal en la Autopista Norte con Calle 174 (Portal Norte). Tres prórrogas y adiciones por $1.327 millones; obra suspendida sin pilotajes. Localidades adicionales: Suba. Contrato IDU-1814-2021.",
+        "type": "ROAD",
+        "status": "SUSPENDED",
+        "budget": 26298165834,
+        "start_date": "2022-01-28",
+        "contractual_end_date": "2026-10-29",
+        "estimated_end_date": "2026-10-29",
+        "physical_progress": 15,
+        "locality": "Usaquén",
+        "contractor_name": "Consorcio San Victorino",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "semana.com; SECOP II contrato IDU-1814-2021 (2026-12-12)",
+        "last_data_update": "2026-10-16",
+        "verification_notes": [
+          "Sin dato en las fuentes: contractor_tax_id",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.semana.com/nacion/bogota/articulo/la-obra-del-nuevo-puente-del-portal-norte-que-costo-24000-millones-de-pesos-y-lleva-parada-5-anos-y-en-abandono-este-es-el-millonario-contrato/202626/",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1814-2021, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1035,
+          4.6305
+        ]
+      },
+      "properties": {
+        "name": "La Nueva Calle 13 – Lote 1 (Intersección de Puente Aranda)",
+        "description": "Construcción de la intersección a desnivel de tres niveles en Puente Aranda (Calle 13, Cra. 50, Av. de Las Américas, Av. Colón) y obras complementarias; plazo de 36 meses. Contrato IDU-1456-2023.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": 477834784322,
+        "start_date": "2023-06-22",
+        "contractual_end_date": "2027-03-28",
+        "estimated_end_date": "2027-03-28",
+        "physical_progress": 54.1,
+        "locality": "Puente Aranda",
+        "contractor_name": "Consorcio CC L1",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co; SECOP II contrato IDU-1456-2023 (2026-12-12)",
+        "last_data_update": "2026-11-16",
+        "verification_notes": [
+          "Sin dato en las fuentes: contractor_tax_id",
+          "Contratista: Constructora Conconcreto S.A. 75 %, Conconcreto Proyectos S.A.S. 25 %",
+          "NIT: integrante Constructora Conconcreto S.A.: 890.901.110-8",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.idu.gov.co/page/grandes-proyectos",
+          "https://www.idu.gov.co/blog/boletines-de-prensa-idu-1/post/grupo-conconcreto-construira-dos-tramos-de-la-nueva-calle-13-1657",
+          "https://www.idu.gov.co/blog/boletines-de-prensa-idu-1/post/se-declara-desierta-la-licitacion-para-los-lotes-3-y-4-de-la-nueva-calle-13-1751",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1456-2023, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1765,
+          4.5995
+        ]
+      },
+      "properties": {
+        "name": "Intersección a desnivel de la Autopista Sur (NQS) con Avenida Bosa",
+        "description": "Solución a desnivel Autopista Sur–Av. Bosa (Calle 59 Sur): puentes en calzadas oriental y occidental, ramales, acceso a la Terminal del Sur y ampliación de la Av. Las Torres (Tv. 77J) entre Calle 65 Sur y Av. Bosa. Localidades adicionales: Ciudad Bolívar. Contrato IDU-1013-2022.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": 223205680364,
+        "start_date": "2022-08-25",
+        "contractual_end_date": "2027-07-18",
+        "estimated_end_date": "2027-07-18",
+        "physical_progress": 50.82,
+        "locality": "Bosa",
+        "contractor_name": "Consorcio CC Intersección Avenida Bosa",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co; regaliasbogota.sdp.gov.co; SECOP II contrato IDU-1013-2022 (2026-12-12)",
+        "last_data_update": "2026-11-16",
+        "verification_notes": [
+          "Sin dato en las fuentes: contractor_tax_id",
+          "Contratista: Constructora Conconcreto S.A. 75 %, Conconcreto Proyectos S.A.S. 25 %",
+          "NIT: integrante Constructora Conconcreto S.A.: 890.901.110-8",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.idu.gov.co/page/grandes-proyectos",
+          "https://www.idu.gov.co/blog/boletines-de-prensa-idu-1/post/el-idu-y-el-consorcio-cc-interseccion-avenida-bosa-firman-acta-de-inicio-para-construir-interseccion-a-desnivel-en-la-autopista-sur-nqs-con-avenida-bosa-1524",
+          "https://regaliasbogota.sdp.gov.co/es/proyectos/fdr/2019000050067/general",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1013-2022, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.1905,
+            4.621
+          ],
+          [
+            -74.1855,
+            4.629
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Terminación Troncal Av. Ciudad de Cali – Grupo 2 (Av. Bosa a Av. Villavicencio)",
+        "description": "Terminación de la adecuación al sistema TransMilenio de la Av. Ciudad de Cali, Grupo 2, entre la Av. Bosa y la Av. Villavicencio, y obras complementarias (nuevo proceso tras la caducidad del contrato IDU-1647-2020). Localidades adicionales: Kennedy.",
+        "type": "ROAD",
+        "status": "PLANNED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 50.41,
+        "locality": "Bosa",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "elespectador.com; idu.gov.co; cablenoticias.com",
+        "last_data_update": "2026-05-11",
+        "verification_notes": [
+          "Contratista: contratista anterior caducado: Consorcio Santa María 004",
+          "Sin dato en las fuentes: budget, contractual_end_date, estimated_end_date",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar"
+        ],
+        "loadable": false,
+        "sources": [
+          "https://www.elespectador.com/bogota/av-ciudad-de-cali-idu-busca-contratista-para-terminar-tramo-frenado-en-bosa/",
+          "https://www.idu.gov.co/page/proyectos-en-licitacion",
+          "https://www.cablenoticias.com/noticias/la-avenida-ciudad-de-cali-acumula-sobrecostos-y-un-retraso-de-mas-de-dos-anos-en-su-tramo-mas-critico"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.0905,
+            4.63
+          ],
+          [
+            -74.088,
+            4.636
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Ciclorruta y espacio público Av. Pedro León Trabuchy (Carrera 40) entre calles 22 y 26",
+        "description": "Ajustes a estudios y diseños y construcción de la ciclorruta y el espacio público de la Carrera 40 (Av. Pedro León Trabuchy) entre la Av. Américas y la Calle 26, y conexión con la ciclorruta existente en el costado norte de la Calle 26. Contrato IDU-1787-2023.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": 30207358632,
+        "start_date": "2024-02-27",
+        "contractual_end_date": "2027-03-10",
+        "estimated_end_date": "2027-03-10",
+        "physical_progress": 57.63,
+        "locality": "Teusaquillo",
+        "contractor_name": "Consorcio CCA Vías",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co; SECOP II contrato IDU-1787-2023 (2026-12-12)",
+        "last_data_update": "2026-11-16",
+        "verification_notes": [
+          "Sin dato en las fuentes: contractor_tax_id",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.idu.gov.co/page/grandes-proyectos",
+          "https://www.idu.gov.co/page/proyectos-en-licitacion",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1787-2023, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.03,
+            4.7475
+          ],
+          [
+            -74.027,
+            4.766
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Avenida Laureano Gómez (Carrera 9) entre Calle 170 y Calle 193",
+        "description": "Contrato IDU-1551-2017: ajustes a estudios y diseños y construcción de la Av. Laureano Gómez (AK 9) desde la Av. San José (AC 170) hasta la Calle 193 (Acuerdo 646 de 2016). 2,3 km, seis carriles. Entregada el 4 de junio de 2026.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": 54422221866,
+        "start_date": "2018-02-21",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-06-04",
+        "physical_progress": 100,
+        "locality": "Usaquén",
+        "contractor_name": "Unión Temporal Murcon",
+        "contractor_tax_id": "9011411674",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co",
+        "last_data_update": "2026-06-04",
+        "verification_notes": [
+          "NIT tomado de anexo IDU",
+          "Sin dato en las fuentes: contractual_end_date",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor inicial del contrato (sin adición de $8.238 millones)"
+        ],
+        "loadable": false,
+        "sources": [
+          "https://www.idu.gov.co/blog/boletines-de-prensa-idu-1/post/promesa-cumplida-la-av-laureano-gomez-carrera-9-entre-calles-170-y-193-es-una-realidad-y-ya-esta-al-servicio-de-la-ciudadania-2257",
+          "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.1185,
+            4.705
+          ],
+          [
+            -74.125,
+            4.711
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Extensión Av. José Celestino Mutis (Calle 63) entre Carrera 114 y Carrera 122",
+        "description": "Contrato IDU-1397-2017: ajustes de estudios y diseños y construcción de la Av. José Celestino Mutis (AC 63) desde la Transversal 112B Bis A (Carrera 114) hasta la Carrera 122. Entregada en septiembre de 2025.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": 25154525916,
+        "start_date": "2017-12-27",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Engativá",
+        "contractor_name": "Consorcio Avenida Mutis",
+        "contractor_tax_id": "9013322056",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co",
+        "last_data_update": "2026-11-16",
+        "verification_notes": [
+          "NIT tomado de anexo IDU",
+          "Sin dato en las fuentes: contractual_end_date, estimated_end_date",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor inicial del contrato"
+        ],
+        "loadable": false,
+        "sources": [
+          "https://www.idu.gov.co/page/grandes-proyectos",
+          "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.088,
+            4.732
+          ],
+          [
+            -74.076,
+            4.7125
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Avenida El Rincón desde la Carrera 91 hasta la Av. Boyacá (Calle 127)",
+        "description": "Construcción de la Av. El Rincón entre la Carrera 91 y la Av. Boyacá con Calle 127, incluida la intersección con la Av. Boyacá. Habilitada en noviembre de 2025. Contrato IDU-1550-2018.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": 282040494010,
+        "start_date": "2019-01-09",
+        "contractual_end_date": "2025-10-25",
+        "estimated_end_date": "2025-10-25",
+        "physical_progress": 100,
+        "locality": "Suba",
+        "contractor_name": "Agrupación Guinovart Obras y Servicios Hispania S.A. Sucursal Colombia",
+        "contractor_tax_id": "9005958264",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co; xataka.com.co; SECOP II contrato IDU-1550-2018 (2026-12-12)",
+        "last_data_update": "2026-11-16",
+        "verification_notes": [
+          "Contratista: según Xataka Colombia; sin verificar en SECOP",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
+          "Contratista corregido con SECOP II (antes: Consorcio San Patricio)",
+          "NIT del registro de proveedores de SECOP II (conjunto qmzu-gj57)"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.idu.gov.co/page/grandes-proyectos",
+          "https://www.xataka.com.co/servicios/malas-noticias-para-movilidad-bogota-vilo-importante-obra-calle-127-boyaca-suspension-contrato",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1550-2018, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0445,
+          4.729
+        ]
+      },
+      "properties": {
+        "name": "Puente vehicular Calle 153 por Autopista Norte – costado norte",
+        "description": "Construcción del puente vehicular de la Calle 153 sobre la Autopista Norte (costado norte). Entregado en agosto de 2026. Localidades adicionales: Suba. Contrato IDU-1737-2021.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": 74841600149,
+        "start_date": "2021-12-02",
+        "contractual_end_date": "2026-07-31",
+        "estimated_end_date": "2026-07-31",
+        "physical_progress": 100,
+        "locality": "Usaquén",
+        "contractor_name": "Consorcio Vial Colombia 2021",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co; SECOP II contrato IDU-1737-2021 (2026-12-12)",
+        "last_data_update": "2026-11-16",
+        "verification_notes": [
+          "Sin dato en las fuentes: contractor_tax_id",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.idu.gov.co/page/grandes-proyectos",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1737-2021, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.116,
+          4.645
+        ]
+      },
+      "properties": {
+        "name": "Vías y espacio público zonas industriales de Montevideo y Puente Aranda – Grupo 4",
+        "description": "Obras a monto agotable de vías y espacio público en las zonas industriales de Montevideo y Puente Aranda, Grupo 4 (29 segmentos viales). Entregado en julio de 2026. Localidades adicionales: Fontibón. Contrato IDU-1847-2021.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": 63246117200,
+        "start_date": "2022-01-14",
+        "contractual_end_date": "2026-05-21",
+        "estimated_end_date": "2026-05-21",
+        "physical_progress": 100,
+        "locality": "Puente Aranda",
+        "contractor_name": "Consorcio Sabana Centro",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "idu.gov.co; SECOP II contrato IDU-1847-2021 (2026-12-12)",
+        "last_data_update": "2026-11-16",
+        "verification_notes": [
+          "Sin dato en las fuentes: contractor_tax_id",
+          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.idu.gov.co/page/grandes-proyectos",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1847-2021, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.137,
+          4.668
+        ]
+      },
+      "properties": {
+        "name": "Intersección a desnivel Av. Ciudad de Cali (AK 86) por Av. Ferrocarril de Occidente (AC 22)",
+        "description": "Construcción de la intersección a desnivel y obras complementarias en Fontibón, para dar continuidad a la Av. Ciudad de Cali y compatibilidad con el RegioTram de Occidente. Listado por el IDU como proyecto licitado.",
+        "type": "ROAD",
+        "status": "PLANNED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 0,
+        "locality": "Fontibón",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "data_source": "https://www.idu.gov.co/page/proyectos-en-licitacion",
+        "last_data_update": "NO ENCONTRADO",
+        "verification_notes": [
+          "Sin dato en las fuentes: budget, contractual_end_date, estimated_end_date, last_data_update",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar"
+        ],
+        "loadable": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.115,
+          4.5
+        ]
+      },
+      "properties": {
+        "name": "Nuevo Hospital de Usme (UMHE Usme – SER Hospital de Usme)",
+        "description": "Contrato de obra llave en mano No. 3843 de 2020: construcción y dotación del Nuevo Hospital de Usme (32.000 m²). Apertura parcial el 18-feb-2026; operación total proyectada para junio-julio de 2026.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": 258137161245,
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 97,
+        "locality": "Usme",
+        "contractor_name": "Consorcio Nuevo Hospital de Usme",
+        "contractor_tax_id": "",
+        "entity_acronym": "Subred Sur E.S.E.",
+        "entity_name": "Subred Integrada de Servicios de Salud Sur E.S.E. (con la Secretaría Distrital de Salud)",
+        "entity_address": "",
+        "entity_petition_email": "",
+        "entity_petition_url": "https://bogota.gov.co/sdqs/",
+        "data_source": "subredsur.gov.co; elnuevosiglo.com.co",
+        "last_data_update": "2026-03-02",
+        "verification_notes": [
+          "Contratista: Power China International Group Limited Sucursal Colombia 80 %, Suministros y Proyectos de Colombia 20 %",
+          "Sin dato en las fuentes: start_date, contractual_end_date, estimated_end_date, entity_address, entity_petition_email",
+          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial",
+          "presupuesto = contrato con adición (2024); otras fuentes: más de $280.000, $292.000 y $318.555 millones",
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+        ],
+        "loadable": false,
+        "sources": [
+          "https://www.subredsur.gov.co/inicio/noticias/noticias-superior/comunicado/23/02/2026",
+          "https://www.subredsur.gov.co/wp-content/uploads/2025/04/INF-SEG-PROYECTOS-INFRAESTRUCTURA.pdf",
+          "https://www.elnuevosiglo.com.co/nacion/alertan-nuevamente-por-incumplimiento-en-entrega-de-hospital-de-usme"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.13,
+          4.574
+        ]
+      },
+      "properties": {
+        "name": "Torre de Urgencias del Hospital El Tunal",
+        "description": "Adecuación, ampliación, reforzamiento, reordenamiento y dotación de los servicios de urgencias, hospitalarios, quirúrgicos y de apoyo diagnóstico de la USS El Tunal (12.318 m²; contrato llave en mano No. 5008 de 2022). Contrato 5008-2022.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": 89323181304,
+        "start_date": "2022-05-20",
+        "contractual_end_date": "2027-01-31",
+        "estimated_end_date": "2027-01-31",
+        "physical_progress": 27,
+        "locality": "Tunjuelito",
+        "contractor_name": "Consorcio Hospital",
+        "contractor_tax_id": "",
+        "entity_acronym": "Subred Sur E.S.E.",
+        "entity_name": "Subred Integrada de Servicios de Salud Sur E.S.E. (con la Secretaría Distrital de Salud)",
+        "entity_address": "Carrera 24C # 54-47 Sur (sede administrativa), Bogotá D.C.",
+        "entity_petition_email": "ventanilla.srs@subredsur.gov.co",
+        "entity_petition_url": "https://bogota.gov.co/sdqs/",
+        "data_source": "subredsur.gov.co; concejodebogota.gov.co; elnuevosiglo.com.co; SECOP II contrato 5008-2022 (2026-12-12)",
+        "last_data_update": "2026-10-28",
+        "verification_notes": [
+          "Sin dato en las fuentes: contractor_tax_id",
+          "Contratista: cedido el 26-feb-2024 a Consorcio Hospital",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = valor inicial del contrato; inversión total llave en mano $100.446 millones",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
+          "Contratista corregido con SECOP II (antes: Consorcio Tunal 2022)",
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update",
+          "Dirección de la entidad: bogota.gov.co (ficha de la Subred Sur); correo: ventanilla.srs@subredsur.gov.co, citado en informes de la Secretaría General 2022-2023"
+        ],
+        "loadable": true,
+        "sources": [
+          "https://www.subredsur.gov.co/wp-content/uploads/2023/08/INFORME-FINAL-EGAT-VIGENCIA-2021-2022.pdf",
+          "https://concejodebogota.gov.co/obra-del-hospital-tunal-en-riesgo-de-ser-un-elefante-blanco-la/cbogota/2025-05-13/162259.php",
+          "https://www.elnuevosiglo.com.co/bogota/bajo-revision-fiscal-queda-contrato-de-torre-de-urgencias-del-tunal",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato 5008-2022, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0835,
+          4.6025
+        ]
+      },
+      "properties": {
+        "name": "Bronx Distrito Creativo – Etapa 1",
+        "description": "Restauración de tres edificios patrimoniales (entre ellos La Flauta y La Facultad) y habilitación de espacio público para industrias culturales y creativas entre La Estanzuela y el Voto Nacional (Av. Caracas con calles 9 y 10). Terminada en noviembre de 2026.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 176000000000,
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-11-14",
+        "physical_progress": 100,
+        "locality": "Los Mártires",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FUGA / RenoBo",
+        "entity_name": "Fundación Gilberto Alzate Avendaño, en convenio con la Empresa de Renovación y Desarrollo Urbano de Bogotá",
+        "entity_address": "",
+        "entity_petition_email": "",
+        "entity_petition_url": "https://bogota.gov.co/sdqs/",
+        "data_source": "bogota.gov.co; minuto60.com",
+        "last_data_update": "2026-11-27",
+        "verification_notes": [
+          "Sin dato en las fuentes: start_date, contractual_end_date, entity_address, entity_petition_email",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "presupuesto = inversión anunciada, no valor contractual"
+        ],
+        "loadable": false,
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/bronx-distrito-creativo-de-bogota-llega-98-de-avance-de-obras-2026",
+          "https://www.minuto60.com/bogota/bronx-bogota-cambia-rostro-asi-quedo-primera-etapa/19744"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.083,
+          4.602
+        ]
+      },
+      "properties": {
+        "name": "Bronx Distrito Creativo – Etapa 2",
+        "description": "Intervención de 13.109 m² en la antigua calle del Bronx: dos sótanos con 181 parqueaderos, plazoleta pública, bloque de circulación vertical y restauración estructural del edificio La Esquina Redonda.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "2026-02-24",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 13,
+        "locality": "Los Mártires",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FUGA / RenoBo",
+        "entity_name": "Fundación Gilberto Alzate Avendaño, en convenio con la Empresa de Renovación y Desarrollo Urbano de Bogotá",
+        "entity_address": "",
+        "entity_petition_email": "",
+        "entity_petition_url": "https://bogota.gov.co/sdqs/",
+        "data_source": "bogota.gov.co; minuto60.com",
+        "last_data_update": "2026-10-31",
+        "verification_notes": [
+          "Sin dato en las fuentes: budget, contractual_end_date, estimated_end_date, entity_address, entity_petition_email",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar"
+        ],
+        "loadable": false,
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/bogota-firma-acta-para-obras-etapa-ii-del-bronx-distrito-creativo-2026",
+          "https://www.minuto60.com/bogota/bronx-bogota-cambia-rostro-asi-quedo-primera-etapa/19744"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.117,
+          4.574
+        ]
+      },
+      "properties": {
+        "name": "Colegio Distrital Alexander Fleming – Sede A (restitución)",
+        "description": "Restitución de la sede A del colegio distrital Alexander Fleming, con comedor escolar y energía solar; 21 meses de obra. Inaugurado el 20 de febrero de 2026.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 37000000000,
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-02-20",
+        "physical_progress": 100,
+        "locality": "Rafael Uribe Uribe",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "SED",
+        "entity_name": "Secretaría de Educación del Distrito",
+        "entity_address": "",
+        "entity_petition_email": "",
+        "entity_petition_url": "https://bogota.gov.co/sdqs/",
+        "data_source": "https://construnoticias.com/2026/02/23/inauguran-en-bogota-colegio-de-37-000-millones-que-funcionara-con-energia-solar/",
+        "last_data_update": "2026-02-23",
+        "verification_notes": [
+          "Sin dato en las fuentes: start_date, contractual_end_date, entity_address, entity_petition_email",
+          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial",
+          "presupuesto = inversión anunciada, no valor contractual"
+        ],
+        "loadable": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.11,
+          4.7
+        ]
+      },
+      "properties": {
+        "name": "Colegio Antonio Villavicencio (construcción)",
+        "description": "Convocatoria PAF-ATSED-O-025-2026 (asistencia técnica Findeter–SED): construcción del Colegio Antonio Villavicencio en la localidad de Engativá. Adjudicado; precio global fijo sin fórmula de reajuste.",
+        "type": "BUILDING",
+        "status": "PLANNED",
+        "budget": 40982860118,
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 0,
+        "locality": "Engativá",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "SED",
+        "entity_name": "Secretaría de Educación del Distrito (gerencia: Findeter)",
+        "entity_address": "",
+        "entity_petition_email": "",
+        "entity_petition_url": "https://bogota.gov.co/sdqs/",
+        "data_source": "https://www.findeter.gov.co/convocatorias/paf-atsed-o-025-2026",
+        "last_data_update": "2026-10-19",
+        "verification_notes": [
+          "Sin dato en las fuentes: contractual_end_date, estimated_end_date, entity_address, entity_petition_email",
+          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial"
+        ],
+        "loadable": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.15,
+          4.63
+        ]
+      },
+      "properties": {
+        "name": "Colegio María Betsabé Espinal IED",
+        "description": "Construcción de colegio nuevo de más de 9.000 m² para 1.040 estudiantes (incluidos los del colegio Jackeline de Kennedy), con gerencia integral de EnTerritorio.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 77,
+        "locality": "Kennedy",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "SED",
+        "entity_name": "Secretaría de Educación del Distrito",
+        "entity_address": "",
+        "entity_petition_email": "",
+        "entity_petition_url": "https://bogota.gov.co/sdqs/",
+        "data_source": "https://bogota.gov.co/mi-ciudad/educacion/obra-del-colegio-maria-betsabe-espinal-en-la-localidad-de-kennedy",
+        "last_data_update": "NO ENCONTRADO",
+        "verification_notes": [
+          "Sin dato en las fuentes: budget, start_date, contractual_end_date, estimated_end_date, entity_address, entity_petition_email, last_data_update",
+          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial"
+        ],
+        "loadable": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.145,
+          4.565
+        ]
+      },
+      "properties": {
+        "name": "Colegio San Francisco – Sede B (terminación)",
+        "description": "Terminación de la obra del Colegio San Francisco sede B mediante el contrato de obra No. 372-2024 celebrado por RenoBo el 25-jul-2024; el plazo pasó de 8 a 19 meses y la entrega se aplazó hasta septiembre de 2026.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": 15766680847,
+        "start_date": "2024-08-30",
+        "contractual_end_date": "2027-01-12",
+        "estimated_end_date": "2027-01-12",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Ciudad Bolívar",
+        "contractor_name": "Consorcio Nova Urbano RenoBo",
+        "contractor_tax_id": "",
+        "entity_acronym": "SED",
+        "entity_name": "Secretaría de Educación del Distrito (ejecución delegada a RenoBo)",
+        "entity_address": "",
+        "entity_petition_email": "",
+        "entity_petition_url": "https://bogota.gov.co/sdqs/",
+        "data_source": "concejodebogota.gov.co; SECOP II contrato 372-2024 (2026-12-12)",
+        "last_data_update": "2026-06-16",
+        "verification_notes": [
+          "Sin dato en las fuentes: contractor_tax_id, physical_progress",
+          "Contratista: contratante: RenoBo",
+          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial",
+          "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
+          "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+        ],
+        "loadable": false,
+        "sources": [
+          "https://concejodebogota.gov.co/obra-de-mas-de-21-000-millones-del-colegio-san-francisco-en-ciudad/cbogota/2026-06-16/142406.php",
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato 372-2024, consultado el 2026-12-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.189,
+          4.617
+        ]
+      },
+      "properties": {
+        "name": "Multiservicios de Bosa (antiguo Hospital de Bosa)",
+        "description": "Adecuación de 3.502 m² en la Calle 65D Sur # 79C-90 (predio del antiguo Hospital de Bosa) para cinco servicios sociales y un espacio de Salud Extramural: cubierta, accesos, fachada y sistemas eléctrico e hidrosanitario. Apertura prevista en el primer trimestre de 2027.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Bosa",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "SDIS",
+        "entity_name": "Secretaría Distrital de Integración Social (con la Secretaría Distrital de Salud)",
+        "entity_address": "",
+        "entity_petition_email": "",
+        "entity_petition_url": "https://bogota.gov.co/sdqs/",
+        "data_source": "https://bogota.gov.co/mi-ciudad/integracion-social/que-habra-en-el-antiguo-hospital-de-bosa-nuevo-espacio-social-bogota",
+        "last_data_update": "2026-10-07",
+        "verification_notes": [
+          "Sin dato en las fuentes: budget, start_date, contractual_end_date, estimated_end_date, physical_progress, entity_address, entity_petition_email",
+          "Coordenadas aproximadas por intersección (100-500 m): verificar"
+        ],
+        "loadable": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.16,
+          4.64
+        ]
+      },
+      "properties": {
+        "name": "Colegio Teresa Martínez de Varela (fase final de construcción)",
+        "description": "Terminación del Colegio Teresa Martínez de Varela de la SED en El Tintal (48 aulas, laboratorios, biblioteca, auditorio; 1.680 estudiantes). La primera etapa (módulos A–E) se entregó en dic-2023; la fase final, ejecutada por RenoBo, superaba el 95 % en feb-2026.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 95,
+        "locality": "Kennedy",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "SED",
+        "entity_name": "Secretaría de Educación del Distrito (ejecución RenoBo)",
+        "entity_address": "",
+        "entity_petition_email": "",
+        "entity_petition_url": "https://bogota.gov.co/sdqs/",
+        "data_source": "bogota.gov.co; renobo.com.co",
+        "last_data_update": "2026-02-11",
+        "verification_notes": [
+          "Contratista: ejecutor: RenoBo",
+          "Sin dato en las fuentes: budget, start_date, contractual_end_date, estimated_end_date, entity_address, entity_petition_email",
+          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial"
+        ],
+        "loadable": false,
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/habitat/avanza-la-construccion-del-colegio-teresa-martinez-de-varela-en-bogota",
+          "https://renobo.com.co/es/noticias/kennedy-estrena-colegio-que-beneficiara-mas-de-1600-ninos-y-ninas"
+        ]
+      }
+    }
+  ]
+}
