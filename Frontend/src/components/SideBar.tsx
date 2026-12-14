@@ -15,6 +15,7 @@ import type { ReactNode, MouseEvent } from 'react';
 import logo from '../assets/logo.svg';
 import WorkIcon from '../assets/engineer.svg';
 import SettingsMenu from './SettingsMenu';
+import HelpDialog from './HelpDialog';
 import { useAuth } from '../hooks/useAuth';
 
 type Role = "administrator" | "citizen" | "GUEST";
@@ -44,6 +45,7 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
     const role = user?.role || "GUEST";
 
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+    const [openHelp, setOpenHelp] = useState(false);
 
     const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
@@ -218,7 +220,7 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
                     {expanded ?
                     <button
                         type="button"
-                        onClick={() => null}
+                        onClick={() => setOpenHelp(true)}
                         className={`
                         h-10 flex items-center gap-3 rounded-2xl
                         transition-all duration-200
@@ -238,7 +240,7 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
                         )}
                     </button>
                     :
-                    <IconButton onClick={() => null} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}}>
+                    <IconButton onClick={() => setOpenHelp(true)} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}}>
                         <HelpIcon sx={{ color: "var(--app-icon-color)", fontSize: "26px" }} />
                     </IconButton>
                     }
@@ -280,6 +282,7 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
                 </li>
                 </div>
             </ul>
+            <HelpDialog open={openHelp} onClose={() => setOpenHelp(false)} />
         </aside>
     )
 }    
