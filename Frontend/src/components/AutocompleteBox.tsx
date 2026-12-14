@@ -30,6 +30,8 @@ export default function AutocompleteBox<T extends { id: number }>({
     message,
 }: AutocompleteBoxProps<T>) {
     const inputId = `${label}-${useId()}`;
+    const errorId = `${inputId}-error`;
+    const invalid = validate === false;
 
     return (
         <div className="flex flex-col w-full">
@@ -50,11 +52,23 @@ export default function AutocompleteBox<T extends { id: number }>({
                 fullWidth
                 slotProps={{ paper: { sx: optionSx } }}
                 renderInput={(params) => (
-                    <TextField {...params} placeholder={placeholder} sx={fieldSx(validate === false)} />
+                    <TextField
+                    {...params}
+                    placeholder={placeholder}
+                    sx={fieldSx(invalid)}
+                    slotProps={{
+                        ...params.slotProps, // conserva input e inputLabel del Autocomplete
+                        htmlInput: {
+                            ...params.slotProps.htmlInput,
+                            "aria-invalid": invalid || undefined,
+                            "aria-describedby": invalid && message ? errorId : undefined,
+                        },
+                    }}
+                    />
                 )}
             />
-            {validate === false && message && (
-                <span className={fieldErrorClass}>{message}</span>
+            {invalid && message && (
+                <span id={errorId} className={fieldErrorClass}>{message}</span>
             )}
         </div>
     );

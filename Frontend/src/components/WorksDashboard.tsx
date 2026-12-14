@@ -126,7 +126,7 @@ export default function WorksDashboard({ onUnfinishedCountChange }: WorksDashboa
                                         No se pudieron cargar las obras. Intenta de nuevo más tarde.
                                     </p>
                                 ) : chartData === null ? (
-                                    <p className={messageClass}>Cargando obras...</p>
+                                    <p role="status" className={messageClass}>Cargando obras...</p>
                                 ) : data.length === 0 ? (
                                     <p className={messageClass}>
                                         No hay obras en estado "{STATUS_LABELS[status].toLowerCase()}".

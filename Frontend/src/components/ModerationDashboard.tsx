@@ -196,7 +196,7 @@ export default function ModerationDashboard({ onPendingCountChange }: Moderation
             {list.error && list.items.length === 0 ? (
                 <p className={`${textClass} text-[var(--app-input-rejected-color)]`}>No se pudieron cargar los reportes. Intenta de nuevo más tarde.</p>
             ) : list.count === null ? (
-                <p className={textClass}>Cargando reportes...</p>
+                <p role="status" className={textClass}>Cargando reportes...</p>
             ) : list.items.length === 0 ? (
                 <p className={textClass}>{emptyMessage}</p>
             ) : (
@@ -275,6 +275,7 @@ export default function ModerationDashboard({ onPendingCountChange }: Moderation
                                 <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[var(--app-accent-blue)]">Este mes: {latestMonthTotal ?? "—"}</p>
                             </div>
                         </div>
+                        <div aria-hidden="true">
                         <LineChart
                             height={330}
                             loading={monthly === null && !monthlyError}
@@ -311,6 +312,16 @@ export default function ModerationDashboard({ onPendingCountChange }: Moderation
                             grid={{ horizontal: true }}
                             yAxis={[{ label: 'N de reportes', min: 0, tickMinStep: 1, labelStyle: axisLabelStyle }]}
                         />
+                        </div>
+                        <table className="sr-only">
+                            <caption>Reportes recibidos y pendientes por mes</caption>
+                            <thead><tr><th scope="col">Mes</th><th scope="col">Recibidos</th><th scope="col">Siguen pendientes</th></tr></thead>
+                            <tbody>
+                                {(monthly ?? []).map((row) => (
+                                    <tr key={row.month}><td>{formatMonth(row.month)}</td><td>{row.total}</td><td>{row.pending}</td></tr>
+                                ))}
+                            </tbody>
+                        </table>
                     </section>
                     <div className="flex flex-[1] justify-center flex-col gap-3">
                         {[

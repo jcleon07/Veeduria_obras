@@ -12,6 +12,7 @@ import AutocompleteBox from "../components/AutocompleteBox";
 import { createSite, getContractors, getEntities, getLocalities } from "../services/sitesServices";
 import { EMPTY_ROW, rowsToPoints, toGeoJSON, validateLat, validateLng, type CoordRow } from "../utils/geometry";
 import Buttons from "../components/Buttons";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 const SITE_TYPE_LABELS: Record<SiteType, string> = {
     ROAD: "Vial",
@@ -46,6 +47,7 @@ function formatApiError(error: unknown): string {
 }
 
 export default function AddNewWork() {
+    usePageTitle("Agregar obra");
     const navigate = useNavigate();
     const [name, setName] = useState('');
     const [validName, setValidName] = useState<boolean | null>(null);
@@ -150,7 +152,7 @@ export default function AddNewWork() {
     return(
         // Como Registro: en móvil sin cuadro, campos uno debajo del otro y la página hace scroll.
         // Desde sm: el cuadro centrado, con el formulario de dos columnas y su propio scroll.
-        <main className="flex h-full w-full items-start justify-center overflow-y-auto sm:items-center sm:overflow-hidden sm:p-4">
+        <div className="flex h-full w-full items-start justify-center overflow-y-auto sm:items-center sm:overflow-hidden sm:p-4">
             <div className="flex w-full flex-col px-4 py-6 sm:h-170 sm:max-h-full sm:max-w-300 sm:flex-1 sm:rounded-3xl sm:border-[1.5px] sm:border-[var(--app-border-color)] sm:p-1">
                 <div className="flex justify-start items-center flex-row">
                     <Button
@@ -176,9 +178,9 @@ export default function AddNewWork() {
                         src={logo} 
                         alt="Logo"
                         style={{ filter: "var(--app-logo-filter)" }}/>
-                        <p className="p-2 text-[var(--app-font-color-primary)] font-space-mono font-bold text-[length:var(--app-font-size-second)]">
+                        <h1 className="p-2 text-[var(--app-font-color-primary)] font-space-mono font-bold text-[length:var(--app-font-size-second)]">
                             Agrega una obra nueva
-                        </p>
+                        </h1>
                 </div>
                 <div className="flex flex-col gap-4 py-4 sm:p-4 sm:flex-1 sm:min-h-0 sm:overflow-y-auto">
                     <div className="flex w-full flex-col gap-4 sm:flex-row sm:justify-center sm:items-center sm:gap-8">
@@ -332,6 +334,6 @@ export default function AddNewWork() {
                     </div>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

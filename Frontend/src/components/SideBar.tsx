@@ -144,7 +144,7 @@ function NavContent({ expanded, onToggle, toggleLabel, toggleIcon, onNavigate, o
                     label="Configuración"
                     expanded={expanded}
                     onClick={onOpenSettings}
-                    ariaProps={{ 'aria-haspopup': 'menu', 'aria-expanded': settingsOpen }}
+                    ariaProps={{ 'aria-haspopup': 'dialog', 'aria-expanded': settingsOpen }}
                     />
                 </li>
             </ul>

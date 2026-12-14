@@ -31,6 +31,8 @@ export default function SelectBox({
 }: SelectBoxProps) {
     const inputId = `${label}-${useId()}`;
     const labelId = `${inputId}-label`;
+    const errorId = `${inputId}-error`;
+    const invalid = validate === false;
 
     return (
         <div className="flex flex-col w-full">
@@ -46,10 +48,12 @@ export default function SelectBox({
                 variant="outlined"
                 size="small"
                 fullWidth
-                sx={fieldSx(validate === false)}
+                sx={fieldSx(invalid)}
                 slotProps={{
                     select: {
                         labelId,
+                        "aria-invalid": invalid || undefined,
+                        "aria-describedby": invalid && message ? errorId : undefined,
                         displayEmpty: true,
                         renderValue: (selected) =>
                             selected === ""
@@ -62,8 +66,8 @@ export default function SelectBox({
                     <MenuItem key={o.value} value={o.value} sx={optionSx}>{o.label}</MenuItem>
                 ))}
             </TextField>
-            {validate === false && message && (
-                <span className={fieldErrorClass}>{message}</span>
+            {invalid && message && (
+                <span id={errorId} className={fieldErrorClass}>{message}</span>
             )}
         </div>
     );

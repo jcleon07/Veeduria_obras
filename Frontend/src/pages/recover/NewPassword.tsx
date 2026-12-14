@@ -8,8 +8,12 @@ import Button from '@mui/material/Button';
 import { passwordResetConfirm } from "../../services/accountsServices";
 import { useAuth } from "../../hooks/useAuth";
 import { authCardClass, authMainClass } from "../../layout/authStyles";
+import { usePageTitle } from "../../hooks/usePageTitle";
+import FormError from "../../components/FormError";
+import { apiErrorMessage } from "../../utils/apiErrors";
 
 export default function NewPassword() {
+    usePageTitle("Nueva contraseña");
     const navigate = useNavigate();
     const [password, setPassword] = useState('');
     const [validPassword, setValidPassword] = useState<boolean | null>(null);
@@ -17,23 +21,24 @@ export default function NewPassword() {
     const [validConfirmPassword, setValidConfirmPassword] = useState<boolean | null>(null);
     const { setUser } = useAuth();
     const { email, code } = useLocation().state ?? {};
+    const [changeError, setChangeError] = useState<string | null>(null);
     const handleChangePassword = async () => {
+        setChangeError(null);
         try {
             await passwordResetConfirm({
                 email: email,
                 code: code,
                 new_password: password
             });
-            console.log("Contraseña cambiada satisfactoriamente");
             setUser(null);
             navigate('/login');
         } catch (error) {
-            console.error("Error al cambiar la contraseña:", error);
+            setChangeError(apiErrorMessage(error, "No se pudo cambiar la contraseña. Intenta de nuevo."));
         }
     }
                 
     return (
-        <main className={authMainClass}>
+        <div className={authMainClass}>
             <div className={authCardClass}>
                 <div className="flex justify-start items-center flex-row">
                     <Button
@@ -63,19 +68,20 @@ export default function NewPassword() {
                     </h2>
                 </div>
                 <div className="flex flex-col mt-4 gap-4 w-full sm:w-1/2 mx-auto">
-                    <InputBox placeholder="Ingrese su nueva contraseña" label="password" type="password" maxLength={40} value={password} onChange={setPassword}
+                    <InputBox name="Nueva contraseña" placeholder="Ingrese su nueva contraseña" label="password" type="password" autoComplete="new-password" maxLength={40} value={password} onChange={setPassword}
                         onBlur={(password)=>setValidPassword(validatePassword(password))}
                         validate={validPassword !== false}
                         message="Contraseña debe ser mayor a 10 caracteres, usar una mayuscula, un símbolo y un número como mínimo"/>
-                    <InputBox placeholder="Confirme su nueva contraseña" label="password" type="password" maxLength={40} value={confirmPassword} onChange={setConfirmPassword}
+                    <InputBox name="Confirmar contraseña" placeholder="Confirme su nueva contraseña" label="confirm-password" type="password" autoComplete="new-password" maxLength={40} value={confirmPassword} onChange={setConfirmPassword}
                         onBlur={(confirmPassword)=>setValidConfirmPassword(validateEqual(password,confirmPassword))}
                         validate={validConfirmPassword !== false}
                         message="Contraseña es distinta"/>
                 </div>
+                <FormError message={changeError} />
                 <div className="flex flex-row justify-center items-center mt-4">
                     <Buttons text="Cambiar contraseña" onClick={handleChangePassword} size='55' />
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

@@ -14,9 +14,11 @@ import { getUserComments, getUserSubscriptions } from "../services/participation
 import { usePaginatedList } from "../hooks/usePaginatedList";
 import { fieldSx } from "../components/inputStyles";
 import { formatDate } from "../utils/dates";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 
 export default function Profile() {
+    usePageTitle("Mi cuenta");
     const { user, setUser } = useAuth();
     const [avatarFile, setAvatarFile] = useState<File | null>(null);
     const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
@@ -113,7 +115,8 @@ export default function Profile() {
     }
     return (
         // Móvil y tablet: perfil, luego Obras y Actividad, y la página hace scroll. Escritorio (lg): dos columnas.
-        <main className="h-full w-full overflow-y-auto p-3 sm:p-6 box-border lg:overflow-hidden">
+        <div className="h-full w-full overflow-y-auto p-3 sm:p-6 box-border lg:overflow-hidden">
+            <h1 className="sr-only">Mi cuenta</h1>
             <div className="flex w-full flex-col gap-4 lg:h-full lg:flex-row lg:overflow-hidden">
                 <div className="flex min-w-0 flex-col lg:flex-[2]">
                     <div className="flex flex-col border-[1.5px] border-box border-[var(--app-border-color)] p-4 rounded-xl gap-1 lg:h-full lg:overflow-y-auto">
@@ -122,7 +125,7 @@ export default function Profile() {
                             component="label"
                             role={undefined}
                             tabIndex={-1}
-                            aria-label="Avatar image"
+                            aria-label="Cambiar foto de perfil"
                             disabled={editing ? false : true}
                             sx={{
                                 borderRadius: '100px',
@@ -196,7 +199,7 @@ export default function Profile() {
                                 Descripción
                             </label>
                             <TextField
-                            id="filled-multiline-static"
+                            id="description"
                             disabled={!editing}
                             value={editing ? description : user?.description || ''}
                             onChange={(e) => setDescription(e.target.value)}
@@ -241,6 +244,6 @@ export default function Profile() {
                     </div>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

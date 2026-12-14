@@ -21,7 +21,7 @@ export default function MainLayout(){
                     <HelpIcon sx={{ color:"var(--app-icon-color)", fontSize: "26px" }} />
                 </IconButton>
                 <div>
-                <IconButton aria-label="Configuración" aria-haspopup="menu" onClick={handleClick} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}}>
+                <IconButton aria-label="Configuración" aria-haspopup="dialog" onClick={handleClick} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}}>
                     <SettingsIcon sx={{ color: "var(--app-icon-color)", fontSize: "26px" }} />
                 </IconButton>
                 <SettingsMenu anchorEl={anchorEl} setAnchorEl={setAnchorEl} />

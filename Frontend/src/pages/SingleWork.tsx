@@ -29,6 +29,7 @@ import { blobErrorMessage, saveBlob } from "../utils/download";
 import { useCssVariables } from "../hooks/useCssVariables";
 import { formatDate } from "../utils/dates";
 import { formatCurrency } from "../utils/currency";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 const PROGRESS_COLOR_VARS = ["--app-accent-blue"];
 
@@ -58,6 +59,7 @@ export default function SingleWork() {
         setAnchorEl(event.currentTarget);
     };
     const [obraDetails, setObraDetails] = useState<SingleSite | null>(null);
+    usePageTitle(obraDetails?.name ?? "Obra"); // antes de los return tempranos (reglas de los hooks)
     const [loading, setLoading] = useState(true);
     const [notFound, setNotFound] = useState(false);
     const [progress, setProgress] = useState<ProgressRecord[]>([]);
@@ -317,22 +319,22 @@ export default function SingleWork() {
         name: `${rating.score} / 5`,
         description: formatDate(rating.created_at),
     }));
-    if (loading) return <p className="m-auto font-space-mono">Cargando obra...</p>;
+    if (loading) return <p role="status" className="m-auto font-space-mono">Cargando obra...</p>;
     if (notFound || !obraDetails) return <p className="m-auto font-space-mono">No se encontró la obra.</p>;
 
     return (
         // Móvil y tablet: Atrás/Opciones, encabezado, detalles, avance, calificaciones y comentarios, uno debajo de otro,
         // y la página hace scroll. Escritorio (lg): el diseño de dos columnas que ocupa toda la pantalla.
-        <main className="flex h-full min-h-0 w-full flex-col gap-4 overflow-y-auto p-3 sm:p-6 lg:overflow-hidden">
+        <div className="flex h-full min-h-0 w-full flex-col gap-4 overflow-y-auto p-3 sm:p-6 lg:overflow-hidden">
             <div className="flex shrink-0 flex-col-reverse gap-3 sm:flex-row lg:min-h-0 lg:flex-[2] lg:shrink">
                 <div className="flex min-h-0 min-w-0 flex-[6] box-border border-[1.5px] border-[var(--app-border-color)] rounded-2xl p-3 sm:p-4 items-center">
                     <Avatar
-                    alt="Foto de perfil"
+                    alt="" // ilustración genérica, igual para todas las obras: decorativa
                     src={obraImage}
                     sx={{ width: { xs: 72, sm: 110 }, height: { xs: 72, sm: 110 }, flexShrink: 0, border: '1.5px solid var(--app-border-color)' }}
                     />
                     <div className="flex min-w-0 flex-1 flex-col gap-2 pl-3 sm:pl-4">
-                        <h2 className="break-words font-space-mono text-[length:var(--app-font-size-second)] text-[var(--app-font-color-primary)] font-bold">{obraDetails.name}</h2>
+                        <h1 className="break-words font-space-mono text-[length:var(--app-font-size-second)] text-[var(--app-font-color-primary)] font-bold">{obraDetails.name}</h1>
                         <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">{obraDetails.description}</p>
                         <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">{STATUS_LABELS[obraDetails.status]}</p>
                     </div>
@@ -495,6 +497,8 @@ export default function SingleWork() {
                                 )}
                             </div>
                         </div>
+                        {/* La gráfica es solo visual; la tabla oculta da los mismos datos al lector de pantalla (WCAG 1.1.1) */}
+                        <div aria-hidden="true">
                         <LineChart
                             height={150}
                             slotProps={{
@@ -522,6 +526,18 @@ export default function SingleWork() {
                             grid={{ horizontal: true }}
                             yAxis={[{ label: 'Avance (%)', min: 0, max: 100, labelStyle: { fontFamily: 'Space Mono, monospace', fontSize: 'var(--app-font-size-fourth)' } }]}
                         />
+                        </div>
+                        <table className="sr-only">
+                            <caption>Avance de la obra por fecha de registro</caption>
+                            <thead><tr><th scope="col">Fecha</th><th scope="col">Avance</th></tr></thead>
+                            <tbody>
+                                {progress.length === 0 ? (
+                                    <tr><td colSpan={2}>Sin registros de avance</td></tr>
+                                ) : progress.map((record) => (
+                                    <tr key={record.id}><td>{formatDate(record.recorded_at)}</td><td>{record.physical_progress}%</td></tr>
+                                ))}
+                            </tbody>
+                        </table>
                     </section>
                 </div>
                 <div className="flex min-w-0 flex-col gap-4 lg:min-h-0 lg:flex-1">
@@ -567,6 +583,6 @@ export default function SingleWork() {
                     </div>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

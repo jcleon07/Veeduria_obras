@@ -1,7 +1,9 @@
 import {useNavigate} from "react-router-dom";
 import olruggioImage from "../assets/olruggio.jpg";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export default function NotFound() {
+    usePageTitle("Página no encontrada");
     const navigate = useNavigate();
 
     return (

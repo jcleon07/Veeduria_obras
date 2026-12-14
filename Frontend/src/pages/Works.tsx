@@ -9,9 +9,11 @@ import { getSiteListView, getSiteStatusCounts } from "../services/sitesServices"
 import type { SiteStatusCounts } from "../services/sitesServices";
 import StatCard from "../components/StatCard";
 import Pagination from "@mui/material/Pagination";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 
 export default function Works() {
+    usePageTitle("Obras");
     const PAGE_SIZE = 20;
     const navigate = useNavigate();
     const [works, setWorks] = useState<SiteListItem[]>([]);
@@ -59,7 +61,7 @@ export default function Works() {
         // Orden en todas las pantallas: título, tres cuadros informativos, búsqueda, lista y paginación.
         // Móvil y tablet: todo apilado y la página hace scroll. Escritorio (lg): título y cuadros en una fila,
         // y la lista ocupa el alto restante con su propio scroll.
-        <main className="flex h-full w-full flex-col gap-3 overflow-y-auto p-3 sm:p-6 lg:overflow-hidden">
+        <div className="flex h-full w-full flex-col gap-3 overflow-y-auto p-3 sm:p-6 lg:overflow-hidden">
             <section className="flex shrink-0 flex-col gap-3 lg:flex-row lg:items-stretch">
                 <div className="flex min-w-0 flex-col justify-center gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] p-4 lg:flex-[4]">
                     <h1 className="font-space-mono text-[length:var(--app-font-size-second)] font-bold text-[var(--app-font-color-primary)]">
@@ -81,15 +83,15 @@ export default function Works() {
             {/* En móvil y tablet un alto mínimo para que la lista no quede aplastada; en lg llena el resto */}
             <div className="flex min-h-[24rem] shrink-0 overflow-hidden rounded-2xl border-[1.5px] border-[var(--app-border-color)] lg:min-h-0 lg:flex-1 lg:shrink">
                 {loading
-                    ? <p className="m-auto font-space-mono text-[var(--app-font-color-secondary)]">Cargando obras...</p>
+                    ? <p role="status" className="m-auto font-space-mono text-[var(--app-font-color-secondary)]">Cargando obras...</p>
                     : works.length === 0
                     ? <p className="m-auto font-space-mono text-[var(--app-font-color-secondary)]">No se encontraron obras con esos filtros.</p>
                     : <Lists values={listItems} onClick={(id) => navigate(`/works/${id}`, {state: id})}
-                    icon={<img src={WorkIcon} alt="Obras" style={{ width: '26px', height: '26px', filter: "var(--app-avatar-img-filter)" }} />} />}
+                    icon={<img src={WorkIcon} alt="" style={{ width: '26px', height: '26px', filter: "var(--app-avatar-img-filter)" }} />} />}
             </div>
             <div className="flex shrink-0 items-center justify-center p-1 sm:justify-end">
                 <Pagination page={page} count={totalPages} size="small" onChange={(_, value) => setPage(value)} />
             </div>
-        </main>
+        </div>
     );
 }

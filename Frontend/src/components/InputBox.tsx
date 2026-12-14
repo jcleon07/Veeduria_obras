@@ -15,6 +15,7 @@ type TextBoxProps = {
     onBlur?: (value: string) => void;
     message?: string;
     multiLine?: boolean;
+    autoComplete?: string;  // WCAG 1.3.5: "email", "current-password", "new-password", "given-name"...
 };
 
 export default function InputBox({ 
@@ -29,8 +30,11 @@ export default function InputBox({
     validate,
     onBlur,
     message,
-    multiLine,}: TextBoxProps) {
+    multiLine,
+    autoComplete,}: TextBoxProps) {
     const inputId = `${label}-${useId()}`;
+    const errorId = `${inputId}-error`;
+    const invalid = validate === false;
 
     return (
         <div className="flex flex-col w-full">
@@ -52,12 +56,18 @@ export default function InputBox({
                 size="small"
                 multiline={multiLine}
                 rows={multiLine ? 4 : undefined}
-                slotProps={{htmlInput: {maxLength: maxLength}}}
+                autoComplete={autoComplete}
+                slotProps={{htmlInput: {
+                    maxLength: maxLength,
+                    // El lector anuncia que el campo es inválido y lee el mensaje de error (WCAG 3.3.1)
+                    "aria-invalid": invalid || undefined,
+                    "aria-describedby": invalid && message ? errorId : undefined,
+                }}}
                 fullWidth
-                sx={fieldSx(validate === false)}
+                sx={fieldSx(invalid)}
             />
-            {validate === false && message && (
-                <span className={fieldErrorClass}>
+            {invalid && message && (
+                <span id={errorId} className={fieldErrorClass}>
                     {message}
                 </span>
             )}

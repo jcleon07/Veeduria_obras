@@ -5,7 +5,7 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Divider from '@mui/material/Divider';
 import Avatar from '@mui/material/Avatar';
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 // Una fila de la lista. Cada pantalla arma sus filas con sus datos:
 // calificaciones (name: "4 / 5", description: fecha), comentarios (name: autor, description: texto), etc.
@@ -56,15 +56,17 @@ export default function SmallLists({ name, description, values, onClick, icon, e
         </>
     );
 
+    const headingId = useId();
+
     return (
-        <main className="flex h-full min-w-0 w-full flex-col overflow-hidden">
+        <section aria-labelledby={headingId} className="flex h-full min-w-0 w-full flex-col overflow-hidden">
             <div className="flex  flex-col shrink-0 p-4 gap-1">
-                <h1 className="font-space-mono text-[length:var(--app-font-size-third)] font-bold text-[var(--app-font-color-primary)]">
+                <h2 id={headingId} className="font-space-mono text-[length:var(--app-font-size-third)] font-bold text-[var(--app-font-color-primary)]">
                     {name}
-                </h1>
-                <h2 className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] w-full max-w-100 pr-28 text-start sm:pr-0">
-                    {description}
                 </h2>
+                <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] w-full max-w-100 pr-28 text-start sm:pr-0">
+                    {description}
+                </p>
             </div>
             <Divider sx={{ borderTop: '1.5px solid var(--app-border-color)' }} />
             <div className="min-h-0 w-full flex-1 overflow-y-auto [scrollbar-gutter:stable]">
@@ -105,6 +107,6 @@ export default function SmallLists({ name, description, values, onClick, icon, e
                 )}
                 {footer}
             </div>
-        </main>
+        </section>
     );
 }

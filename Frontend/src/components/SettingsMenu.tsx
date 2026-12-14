@@ -1,4 +1,4 @@
-import Menu from '@mui/material/Menu';
+import Popover from '@mui/material/Popover';
 import Divider from '@mui/material/Divider';
 import { BrushIcon, AddIcon, RemoveIcon, AccessibilityNewIcon } from "../utils/Icons";
 import { Button, ButtonGroup, Switch } from '@mui/material';
@@ -51,7 +51,9 @@ export default function SettingsMenu({ anchorEl, setAnchorEl }: SettingsMenuProp
 
   return (
     <div className="settings-menu">
-      <Menu
+      {/* Es un panel de ajustes (botones, interruptor), no una lista de opciones: Popover con rol de diálogo
+          en lugar de Menu (role="menu" solo admite menuitems). Escape y clic fuera lo cierran; el foco vuelve al botón. */}
+      <Popover
         id='settings-menu'
         anchorEl={anchorEl}
         open={open}
@@ -59,9 +61,7 @@ export default function SettingsMenu({ anchorEl, setAnchorEl }: SettingsMenuProp
         anchorOrigin={{ vertical: "center", horizontal: "right" }}
         transformOrigin={{ vertical: "center", horizontal: "left" }}
         slotProps={{
-        list: {
-            'aria-labelledby': 'settings-options',
-        },
+          paper: { role: "dialog", "aria-labelledby": "settings-title" },
         }}
         sx={{
         '& .MuiPaper-root': {
@@ -71,16 +71,16 @@ export default function SettingsMenu({ anchorEl, setAnchorEl }: SettingsMenuProp
         }}}
         >
         <div>
-          <h2 className="text-[var(--app-text-color)] text-[length:var(--app-font-size-third)] font-space-mono font-bold px-4 py-2">Configuración</h2>
+          <h2 id="settings-title" className="text-[var(--app-text-color)] text-[length:var(--app-font-size-third)] font-space-mono font-bold px-4 py-2">Configuración</h2>
         </div>
         <Divider sx={{ borderColor: 'var(--app-divider-color)', width: "80%", mx: "auto" }} />
         <div className="flex items-center py-1 px-2">
           <BrushIcon sx={{ color: "var(--app-icon-color)", fontSize: "20px" }} />
-          <h2 className="text-[var(--app-text-color)] text-[length:var(--app-font-size-fourth)] font-space-mono font-bold px-4 py-2">Tema y apariencia</h2>
+          <h3 className="text-[var(--app-text-color)] text-[length:var(--app-font-size-fourth)] font-space-mono font-bold px-4 py-2">Tema y apariencia</h3>
         </div>
         <div className="flex justify-between px-2 py-1">
-          <h2 className="text-[var(--app-text-color)] text-[length:var(--app-font-size-fourth)] font-space-mono font-bold px-4 py-1">Modo</h2>
-          <ButtonGroup variant="outlined" aria-label="Tema de color" sx={{ borderColor: "var(--app-button-color)", borderRadius: "8px" }}>
+          <span id="settings-theme-label" className="text-[var(--app-text-color)] text-[length:var(--app-font-size-fourth)] font-space-mono font-bold px-4 py-1">Modo</span>
+          <ButtonGroup variant="outlined" role="group" aria-labelledby="settings-theme-label" sx={{ borderColor: "var(--app-button-color)", borderRadius: "8px" }}>
             {THEME_OPTIONS.map((option) => {
               const selected = preferences.theme === option.value;
               return (
@@ -98,11 +98,11 @@ export default function SettingsMenu({ anchorEl, setAnchorEl }: SettingsMenuProp
         </div>
         <div className="flex items-center py-1 px-2">
           <AccessibilityNewIcon sx={{ color: "var(--app-icon-color)", fontSize: "20px" }} />
-          <h2 className="text-[var(--app-text-color)] text-[length:var(--app-font-size-fourth)] font-space-mono font-bold px-4 py-2">Accesibilidad</h2>
+          <h3 className="text-[var(--app-text-color)] text-[length:var(--app-font-size-fourth)] font-space-mono font-bold px-4 py-2">Accesibilidad</h3>
         </div>
         <div className="flex justify-between px-2 py-1">
-          <h2 className="text-[var(--app-text-color)] text-[length:var(--app-font-size-fourth)] font-space-mono font-bold px-4 py-1">Tamaño de letra</h2>
-          <ButtonGroup variant="outlined" aria-label="Tamaño de letra" sx={{ borderColor: "var(--app-button-color)", borderRadius: "8px" }}>
+          <span id="settings-font-label" className="text-[var(--app-text-color)] text-[length:var(--app-font-size-fourth)] font-space-mono font-bold px-4 py-1">Tamaño de letra</span>
+          <ButtonGroup variant="outlined" role="group" aria-labelledby="settings-font-label" sx={{ borderColor: "var(--app-button-color)", borderRadius: "8px" }}>
             <Button
             aria-label="Reducir tamaño de letra"
             onClick={() => setPreferences(decreaseFontSize())}
@@ -125,7 +125,7 @@ export default function SettingsMenu({ anchorEl, setAnchorEl }: SettingsMenuProp
           </ButtonGroup>
         </div>
         <div className="flex justify-between px-2 py-1">
-          <h2 className="text-[var(--app-text-color)] text-[length:var(--app-font-size-fourth)] font-space-mono font-bold px-4 py-1">Alto contraste</h2>
+          <span aria-hidden="true" className="text-[var(--app-text-color)] text-[length:var(--app-font-size-fourth)] font-space-mono font-bold px-4 py-1">Alto contraste</span>
           <Switch
           color="default"
           checked={preferences.highContrast}
@@ -133,7 +133,7 @@ export default function SettingsMenu({ anchorEl, setAnchorEl }: SettingsMenuProp
           slotProps={{ input: { 'aria-label': 'Alto contraste' } }}
           />
         </div>
-    </Menu>
+    </Popover>
     </div>
   );
 }

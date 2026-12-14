@@ -60,7 +60,6 @@ export default function CardsDashboard({ id, title, subtitle, subtitle2, numberD
                             {title}
                         </Typography>
                         <div
-                            aria-label={`${numberDashboard} en total`}
                             className="flex shrink-0 flex-col items-center rounded-xl border border-[var(--app-accent-blue-soft)] bg-[var(--app-accent-blue-soft)] px-4 py-2 text-[var(--app-accent-blue)]"
                         >
                             <span className="font-space-mono text-[length:var(--app-font-size-first)] font-bold leading-tight">

@@ -7,6 +7,7 @@ import imgDashboard from "../assets/dashboard.png";
 import { getSiteStatsByLocality } from "../services/sitesServices";
 import { getReports } from "../services/participationServices";
 import type { SiteStatus } from "../types/api.types";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 const cardObras =
     {
@@ -27,6 +28,7 @@ const UNFINISHED_STATUSES: SiteStatus[] = ["PLANNED", "IN_PROGRESS", "SUSPENDED"
 
 
 export default function Dashboard() {
+    usePageTitle("Panel de control");
     const [selectedCard, setSelectedCard] = useState<number | null>(null);
     // null mientras carga o si falla: la tarjeta muestra "—"
     const [unfinishedSites, setUnfinishedSites] = useState<number | null>(null);
@@ -54,7 +56,7 @@ export default function Dashboard() {
     return (
         // Arriba el título y las tarjetas; abajo el panel de la tarjeta elegida.
         // En escritorio (lg) el panel llena el alto restante; en pantallas menores la página hace scroll.
-        <main className="flex h-full w-full flex-col gap-4 overflow-y-auto p-3 sm:p-6 lg:overflow-hidden">
+        <div className="flex h-full w-full flex-col gap-4 overflow-y-auto p-3 sm:p-6 lg:overflow-hidden">
             <h1 className="shrink-0 px-1 font-space-mono text-[length:var(--app-font-size-second)] font-bold text-[var(--app-font-color-primary)]">
                 Panel de control
             </h1>
@@ -96,6 +98,6 @@ export default function Dashboard() {
                 {selectedCard === 2 && <ModerationDashboard onPendingCountChange={setPendingReports} />}
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

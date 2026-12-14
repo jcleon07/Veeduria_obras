@@ -7,21 +7,26 @@ import {validateEmail}  from "../../utils/validate";
 import Button from '@mui/material/Button';
 import { passwordResetRequest } from "../../services/accountsServices";
 import { authCardClass, authMainClass } from "../../layout/authStyles";
+import { usePageTitle } from "../../hooks/usePageTitle";
+import FormError from "../../components/FormError";
+import { apiErrorMessage } from "../../utils/apiErrors";
 export default function Identify() {
+    usePageTitle("Recuperar contraseña");
     const navigate = useNavigate();
     const [email, setEmail] = useState('');
     const [emailValido, setEmailValido] = useState<boolean | null>(null);
+    const [requestError, setRequestError] = useState<string | null>(null);
     const handleConfirmEmail = async () => {
+        setRequestError(null);
         try {
             await passwordResetRequest(email);
-            console.log("Correo de recuperación enviado satisfactoriamente");
             navigate('/recover/verify-code', {state: { email: email }});
         } catch (error) {
-            console.error("Error al enviar el correo de recuperación:", error);
+            setRequestError(apiErrorMessage(error, "No se pudo enviar el código. Intenta de nuevo."));
         }
     }
     return (
-        <main className={authMainClass}>
+        <div className={authMainClass}>
             <div className={authCardClass}>
                 <div className="flex justify-start items-center flex-row">
                     <Button
@@ -52,16 +57,17 @@ export default function Identify() {
                         </h2>
                     </div>
                     <div className="mx-auto flex w-full sm:w-1/2 items-center justify-center">
-                        <InputBox placeholder="Ingrese su correo electrónico" label="email" type="email" maxLength={40} value={email} onChange={setEmail} 
+                        <InputBox name="Correo electrónico" placeholder="Ingrese su correo electrónico" label="email" type="email" autoComplete="email" maxLength={40} value={email} onChange={setEmail} 
                         onBlur={(email) => setEmailValido(validateEmail(email))} 
                         validate={emailValido !== false} 
                         message="Ingresa un correo válido."/>
                     </div>
+                    <FormError message={requestError} />
                     <div className="flex justify-center items-center">
                         <Buttons text="Enviar código" onClick={handleConfirmEmail} size='45' />
                     </div>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

@@ -4,8 +4,10 @@ import {
   useRouteError,
 } from "react-router-dom";
 import Buttons from "../components/Buttons";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export default function RouteError() {
+    usePageTitle("Error");
   const error = useRouteError();
   const navigate = useNavigate();
 

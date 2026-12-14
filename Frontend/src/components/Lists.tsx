@@ -6,16 +6,17 @@ import Avatar from '@mui/material/Avatar';
 import type { WorkProps } from '../types/user.types';
 
 type ListProps = {
+    label?: string;     // nombre de la lista para lectores de pantalla
     values: WorkProps[];
     onClick:(value:number) => void;
     icon: React.ReactNode;
 };
 
-export default function Lists({ values, onClick, icon}: ListProps) {
+export default function Lists({ label = "Obras", values, onClick, icon}: ListProps) {
     return (
-        <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col">
+        <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col">
             <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
-                <List component="nav" aria-label="main mailbox folders">
+                <List aria-label={label}>
                 {values.map((value) => (
                     <ListItemButton
                     key={value.id}
@@ -68,6 +69,6 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                 }
                 </List>
             </div>
-        </main>
+        </div>
     );
 }
