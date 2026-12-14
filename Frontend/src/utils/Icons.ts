@@ -26,6 +26,7 @@ import EditSquareIcon from '@mui/icons-material/EditSquare';
 import DeleteIcon from '@mui/icons-material/Delete';
 import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import DonutLargeIcon from '@mui/icons-material/DonutLarge';
+import FilterListAltIcon from '@mui/icons-material/FilterListAlt';
 export {
     MenuIcon,
     AccountCircleIcon,
@@ -54,5 +55,6 @@ export {
     EditSquareIcon,
     DeleteIcon,
     FileDownloadIcon,
-    DonutLargeIcon
+    DonutLargeIcon,
+    FilterListAltIcon
 };

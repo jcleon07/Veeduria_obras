@@ -11,7 +11,7 @@ const httpBackend = axios.create({
 
 const apiBackend = {
 
-    get: <T>(endpoint: string) => httpBackend.get<T>(endpoint),
+    get: <T>(endpoint: string, params?: object) => httpBackend.get<T>(endpoint, { params }),
 
     patch: <T, B = unknown>(endpoint:string, body: B) => httpBackend.patch<T>(endpoint, body),
 

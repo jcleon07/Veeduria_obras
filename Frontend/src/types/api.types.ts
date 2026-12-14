@@ -33,24 +33,105 @@ export type PasswordResetConfirm = {
     code: string;
     new_password: string;
 };
-export type SiteListView = {
-    id: string
-    name: string
-    starDate: string
-    type:'PLANNED' | 'IN_PROGRESS' | 'SUSPENDED' | 'FINISHED'
-    status:'ROAD' | 'BUILDING'
-    locality: string
-    physicalProgress: string
-    startDate: string
-    estimatedEndDate: string
-}
-    
-export type SiteMapView = {
-    id: string;
+
+export type SiteType = 'ROAD' | 'BUILDING';
+export type SiteStatus = 'PLANNED' | 'IN_PROGRESS' | 'SUSPENDED' | 'FINISHED';
+export type GeometryKind = 'POINT' | 'LINE';
+export type Locality = {
+    id: number;
     name: string;
-    type:'PLANNED' | 'IN_PROGRESS' | 'SUSPENDED' | 'FINISHED'
-    status:'ROAD' | 'BUILDING'
-    geometryKind: string;
-    geometry: string;
-    physicalProgress: string;
+    code: string;
+};
+// site_count cuenta todas las obras de la localidad, también las finalizadas
+export type LocalityWithCount = Locality & {
+    site_count: number;
+};
+export type Contractor = {
+    id:number;
+    name:string;
+    tax_id: string;
+}
+export type Geometry = 
+    | { type: 'Point'; coordinates: [number, number] }
+    | { type:'LineString'; coordinates: [number, number][] };
+export type Milestone = {
+    id: number;
+    name:string;
+    planned_date:string;
+    actual_date:string | null;
+    is_completed: boolean;
+}
+export type SiteImage = {
+    id: number;
+    image: string;
+    caption: string | null;
+    uploaded_at: string;
+}
+export type RoadClosure = {
+    id: number;
+    road_section_kind: GeometryKind;
+    road_section: Geometry;
+    description: string;
+    start_date: string;
+    end_date: string | null;
+}
+export type ResponsibleEntity = {
+    id: number;
+    name: string;
+    acronym: string;
+    address: string;
+    petition_email: string;
+    petition_url: string;
+}
+export type SiteListItem = {
+    id: number;
+    name:string;
+    type: SiteType;
+    status: SiteStatus;
+    locality: Locality;
+    physical_progress: number;
+    start_date: string | null;
+    estimated_end_date: string;
+}
+export type Paginated<T> = {
+    count: number;
+    next: string | null;
+    previous: string | null;
+    results: T[];
+}
+// Campos por los que se puede ordenar la lista (con "-" delante es descendente)
+export type SiteOrderingField = 'name' | 'start_date' | 'estimated_end_date' | 'physical_progress' | 'budget';
+export type SiteOrdering = SiteOrderingField | `-${SiteOrderingField}`;
+
+export type SiteFilters = {
+    locality?: number;
+    status?: SiteStatus;
+    type?:SiteType;
+    contractor?: number;
+    responsible_entity?: number;
+    search?: string;
+    ordering?: SiteOrdering;
+    page?: number;
+}
+export type SingleSite = SiteListItem & {
+    budget: number;
+    contractor: Contractor;
+    contractual_end_date: string;
+    description: string;
+    geometry_kind: GeometryKind;
+    geometry: Geometry;
+    performance_index: number | null;
+    data_source: string;
+    last_data_update: string;
+    planned_progress: number | null;
+    responsible_entity: ResponsibleEntity;
+    milestones: Milestone[];
+    images: SiteImage[];
+    active_road_closures: RoadClosure[];
+}
+export type ProgressRecord = {
+    id: number;
+    recorded_at: string;
+    physical_progress: number;
+    estimated_end_cate: string;
 }

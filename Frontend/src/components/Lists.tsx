@@ -43,7 +43,7 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                     <div className="flex min-w-0 flex-1 flex-row gap-2 items-center">
                         <div className="min-w-0 flex-1">
                         <ListItemText 
-                        primary={value.name}
+                        primary={value.title}
                         sx={{
                             '& .MuiListItemText-primary': {
                                 fontFamily: 'Space Mono, monospace',

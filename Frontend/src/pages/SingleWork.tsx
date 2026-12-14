@@ -1,5 +1,5 @@
-import { useState, type MouseEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect, type MouseEvent } from "react";
+import { useNavigate, useParams} from "react-router-dom";
 import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
 import { LineChart } from "@mui/x-charts/LineChart";
@@ -12,16 +12,57 @@ import WorkOptionsMenu from "../components/WorkOptionsMenu";
 import { StarIcon, CommentIcon, ArrowBackIosIcon, MoreVertIcon } from "../utils/Icons";
 import obraImage from "../assets/obras.jpg";
 
+import type { SingleSite, ProgressRecord } from "../types/api.types";
+import { getSingleSite, geSiteProgress } from "../services/sitesServices";
+import { STATUS_LABELS } from "../utils/labels";
+
+
 export default function SingleWork() {
+    const { id } = useParams();
+    const siteId = Number(id);
     const navigate = useNavigate();
-    const progressByMonth = [2, 5.5, 12.5, 28.5, 31.5, 55];
-    const latestProgress = progressByMonth[progressByMonth.length - 1];
     const [openRatingDialog, setOpenRatingDialog] = useState(false);
     const [openCommentDialog, setOpenCommentDialog] = useState(false);
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
     };
+    const [obraDetails, setObraDetails] = useState<SingleSite | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [notFound, setNotFound] = useState(false);
+    const [progress, setProgress] = useState<ProgressRecord[]>([]);
+
+    useEffect(() => {
+        let ignore = false;
+        getSingleSite(siteId)
+            .then((data) => {
+                if (!ignore) {
+                    setObraDetails(data);
+                    setNotFound(false);
+                }})
+            .catch((error) => {
+                if (!ignore) {
+                    console.error("Error fetching obra details:", error);
+                    setObraDetails(null);
+                    setNotFound(true);
+                }})
+            .finally(() => { if (!ignore) setLoading(false); });
+        return () => { ignore = true; };
+    }, [siteId]);
+
+    useEffect(() => {
+        let ignore = false;
+        geSiteProgress(siteId)
+            .then((data) => { if (!ignore) setProgress(data); })
+            .catch((error) => console.error("Error fetching progress data:", error));
+        return () => { ignore = true; };
+    }, [siteId]);
+
+    const progressDates = progress.map((record) => new Date(record.recorded_at));
+    const progressValues = progress.map((record) => record.physical_progress);
+    const latestProgress = progressValues[progressValues.length - 1] || 0;
+    if (loading) return <p className="m-auto font-space-mono">Cargando obra...</p>;
+    if (notFound || !obraDetails) return <p className="m-auto font-space-mono">No se encontró la obra.</p>;
 
     return (
         <main className="flex h-screen min-h-0 w-full flex-col gap-4 overflow-hidden p-6">
@@ -33,9 +74,9 @@ export default function SingleWork() {
                     sx={{ width: 110, height: 110, border: '1.5px solid var(--app-border-color)' }}
                     />
                     <div className="flex min-w-0 flex-1 flex-col gap-2 pl-4">
-                        <h2 className="font-space-mono text-[length:var(--app-font-size-second)] text-[var(--app-font-color-primary)] font-bold">Adecuación Avenida Cra 68 para Transmilenio Grupo 4</h2>
-                        <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">Descripción primaria de la obra</p>
-                        <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">Descripción secundaria de la obra</p>
+                        <h2 className="font-space-mono text-[length:var(--app-font-size-second)] text-[var(--app-font-color-primary)] font-bold">{obraDetails.name}</h2>
+                        <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">{obraDetails.description}</p>
+                        <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">{STATUS_LABELS[obraDetails.status]}</p>
                     </div>
                 </div>
                 <div className="flex flex-[2] flex-row gap-4 items-start justify-end p-2">
@@ -90,19 +131,19 @@ export default function SingleWork() {
                             <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Localidad</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">Localidad de la obra</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.locality.name}</dd>
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Última actualización</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">26/11/2026</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.last_data_update}</dd>
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Fecha de inicio</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">26/11/2026</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.start_date}</dd>
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Fecha de entrega</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">26/11/2026</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.estimated_end_date}</dd>
                                 </div>
                             </dl>
                         </section>
@@ -111,19 +152,19 @@ export default function SingleWork() {
                             <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Entidad encargada</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">IDU</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.responsible_entity.name}</dd>
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Presupuesto</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">$1.000.000.000</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{"$"+obraDetails.budget}</dd>
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Constructora</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">DMG</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.contractor.name}</dd>
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Vigencia del contrato</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">Hasta el 30/01/2027</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.contractual_end_date}</dd>
                                 </div>
                             </dl>
                         </section>
@@ -151,10 +192,10 @@ export default function SingleWork() {
                                     },
                                 },
                             }}
-                            xAxis={[{ data: [1, 2, 3, 5, 8, 10], scaleType: 'linear', label: 'Mes del proyecto', labelStyle: { fontFamily: 'Space Mono, monospace', fontSize: 'var(--app-font-size-fourth)' } }]}
+                            xAxis={[{ data: progressDates, scaleType: 'time', label: 'Fecha de registro', valueFormatter: (date: Date) => date.toLocaleDateString('es-CO', { month: 'short', year: '2-digit' }), labelStyle: { fontFamily: 'Space Mono, monospace', fontSize: 'var(--app-font-size-fourth)' } }]}
                             series={[
                                 {
-                                    data: progressByMonth,
+                                    data: progressValues,
                                     curve: 'natural',
                                     showMark: true,
                                     shape: 'circle',

@@ -1,6 +1,6 @@
 export type WorkProps = {
     id: number;
-    name: string;
+    title: string;
     primaryDescription: string;
     secondaryDescription: string;
 };
