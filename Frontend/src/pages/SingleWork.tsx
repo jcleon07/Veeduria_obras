@@ -1,10 +1,12 @@
 import { useState, useEffect, type MouseEvent } from "react";
 import { useNavigate, useParams} from "react-router-dom";
+import { isAxiosError } from "axios";
 import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
 import { LineChart } from "@mui/x-charts/LineChart";
 
 import CommentDialog from "../components/CommentDialog";
+import DeleteSiteDialog from "../components/DeleteSiteDialog";
 import RatingDialog from "../components/RatingDialog";
 import SmallLists from "../components/SmallLists";
 import WorkOptionsMenu from "../components/WorkOptionsMenu";
@@ -13,7 +15,7 @@ import { StarIcon, CommentIcon, ArrowBackIosIcon, MoreVertIcon } from "../utils/
 import obraImage from "../assets/obras.jpg";
 
 import type { SingleSite, ProgressRecord } from "../types/api.types";
-import { getSingleSite, geSiteProgress } from "../services/sitesServices";
+import { getSingleSite, geSiteProgress, deleteSites } from "../services/sitesServices";
 import { STATUS_LABELS } from "../utils/labels";
 
 
@@ -31,6 +33,26 @@ export default function SingleWork() {
     const [loading, setLoading] = useState(true);
     const [notFound, setNotFound] = useState(false);
     const [progress, setProgress] = useState<ProgressRecord[]>([]);
+    const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+    const [deleting, setDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState<string | null>(null);
+
+    const handleDelete = async () => {
+        setDeleting(true);
+        setDeleteError(null);
+        try {
+            await deleteSites(siteId);
+            navigate("/works", { replace: true }); // replace: "Atrás" no vuelve a la obra borrada
+        } catch (error) {
+            const status = isAxiosError(error) ? error.response?.status : undefined;
+            setDeleteError(
+                status === 403 ? "Solo los administradores pueden eliminar obras."
+                : status === 404 ? "La obra ya no existe."
+                : "No se pudo eliminar la obra. Intenta de nuevo."
+            );
+            setDeleting(false);
+        }
+    };
 
     useEffect(() => {
         let ignore = false;
@@ -118,7 +140,16 @@ export default function SingleWork() {
                     <MoreVertIcon sx={{ color: "var(--app-icon-color)", fontSize: "24px" }} />
                     Opciones
                 </Button>
-                <WorkOptionsMenu anchorEl={anchorEl} setAnchorEl={setAnchorEl} setOpenRatingDialog={setOpenRatingDialog} setOpenCommentDialog={setOpenCommentDialog} />
+                <WorkOptionsMenu anchorEl={anchorEl} setAnchorEl={setAnchorEl} setOpenRatingDialog={setOpenRatingDialog} setOpenCommentDialog={setOpenCommentDialog}
+                onDelete={() => { setDeleteError(null); setOpenDeleteDialog(true); }} />
+                <DeleteSiteDialog
+                open={openDeleteDialog}
+                siteName={obraDetails.name}
+                deleting={deleting}
+                error={deleteError}
+                onConfirm={handleDelete}
+                onClose={() => setOpenDeleteDialog(false)}
+                />
                 <RatingDialog open={openRatingDialog} onClose={() => setOpenRatingDialog(false)} />
                 <CommentDialog open={openCommentDialog} onClose={() => setOpenCommentDialog(false)} />
                 </div>

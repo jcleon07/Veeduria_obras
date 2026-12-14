@@ -66,3 +66,7 @@ export const getSiteStatsByLocality = async (): Promise<LocalityStatusCount[]> =
     const response = await apiBackend.get<LocalityStatusCount[]>("sites/stats/by-locality/");
     return response.data;
 };
+
+export const deleteSites = async (id:number):Promise<void> => {
+    await apiBackend.delete(`sites/${id}/`);
+}
