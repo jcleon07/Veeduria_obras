@@ -12,6 +12,7 @@ import { useAuth } from "../hooks/useAuth";
 import { editProfile } from "../services/accountsServices";
 import { getUserComments, getUserSubscriptions } from "../services/participationServices";
 import { usePaginatedList } from "../hooks/usePaginatedList";
+import { fieldSx } from "../components/inputStyles";
 
 const formatDate = (iso: string) =>
     new Date(iso).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" });
@@ -185,7 +186,7 @@ export default function Profile() {
                         <div className="flex flex-col items-center p-2 gap-4">
                             <InputBox name="Correo electrónico" label="email" type="email" value={user?.email || ' '} onChange={()=>null} isDisabled 
                             validate={true}/>
-                            <InputBox name="Fecha de registro" label="date" type="date" value={user?.created_at || ' '} onChange={()=>null} isDisabled 
+                            <InputBox name="Fecha de registro" label="date" type="text" value={user?.created_at ? formatDate(user.created_at) : ''} onChange={()=>null} isDisabled 
                             validate={true}/>
                             <div className="flex flex-col w-full">
                             <label
@@ -205,25 +206,7 @@ export default function Profile() {
                             fullWidth
                             placeholder="Escribe tu comentario aquí..."
                             slotProps={{htmlInput: {maxLength: 400}}}
-                            sx={{
-                                fontFamily: 'Space Mono',
-                                "& .MuiOutlinedInput-root": {
-                                    borderRadius: "12px",
-                                    color: "var(--app-font-color-primary)",
-                                    fontFamily: "var(--app-font-family)",
-                                    fontSize: "15px",
-                                },
-                                "& .MuiOutlinedInput-input::placeholder": {
-                                    color: "var(--app-font-color-primary)",
-                                    opacity: 1,
-                                },
-                                "& .MuiOutlinedInput-notchedOutline": {
-                                    borderRadius: "12px",
-                                    borderColor: "var(--app-input-color)",
-                                    
-                                },
-                                
-                            }}
+                            sx={fieldSx(false)} // mismo estilo que InputBox, también deshabilitado y en modo oscuro
                             />
                             </div>
                         </div>
@@ -242,7 +225,7 @@ export default function Profile() {
                         onClick={(siteId) => navigate(`/works/${siteId}`)}
                         emptyMessage={subscriptionsEmptyMessage}
                         footer={loadMoreFooter(subscriptions)}
-                        icon={<BookmarkBorderIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
+                        icon={<BookmarkBorderIcon sx={{ color: "var(--app-background-color)", fontSize: "26px" }} />}
                     />
                     </div>
                     <div className="h-1/2 border-[1.5px] border-box border-[var(--app-border-color)] overflow-hidden rounded-xl">
@@ -253,7 +236,7 @@ export default function Profile() {
                         onClick={openCommentedSite}
                         emptyMessage={activityEmptyMessage}
                         footer={loadMoreFooter(activity)}
-                        icon={<LibraryBooksIcon sx={{ color: "var(--app-icon-list-color)", fontSize: "26px" }} />}
+                        icon={<LibraryBooksIcon sx={{ color: "var(--app-background-color)", fontSize: "26px" }} />}
                     />
                     </div>
                 </div>

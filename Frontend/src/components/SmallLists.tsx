@@ -30,10 +30,13 @@ type SmallListsProps = {
 
 const itemTextSx = {
     '& .MuiListItemText-primary': {
+        color: 'var(--app-font-color-primary)',
         fontFamily: 'Space Mono, monospace',
         fontSize: 'var(--app-font-size-fourth)',
     },
+    // MUI usa un gris fijo (text.secondary) que en oscuro casi no se ve
     '& .MuiListItemText-secondary': {
+        color: 'var(--app-font-color-secondary)',
         fontFamily: 'Space Mono, monospace',
         fontSize: 'var(--app-font-size-fifth)',
         whiteSpace: 'pre-line',     // respeta los saltos de línea de los comentarios
@@ -56,10 +59,10 @@ export default function SmallLists({ name, description, values, onClick, icon, e
     return (
         <main className="flex h-full min-w-0 w-full flex-col overflow-hidden">
             <div className="flex  flex-col shrink-0 p-4 gap-1">
-                <h1 className="font-space-mono text-[length:var(--app-font-size-third)] font-bold">
+                <h1 className="font-space-mono text-[length:var(--app-font-size-third)] font-bold text-[var(--app-font-color-primary)]">
                     {name}
                 </h1>
-                <h2 className=" text black font-space-mono text-[length:var(--app-font-size-fourth)] w-100 text-start">
+                <h2 className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] w-100 text-start">
                     {description}
                 </h2>
             </div>

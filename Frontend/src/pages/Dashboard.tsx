@@ -1,30 +1,55 @@
 import CardsDashboard from "../components/CardsDashboard";
-import {useState} from "react";
+import { useEffect, useState } from "react";
 import WorksDashboard from "../components/WorksDashboard";
 import ModerationDashboard from "../components/ModerationDashboard";
 import { Avatar } from "@mui/material";
 import imgDashboard from "../assets/dashboard.png";
+import { getSiteStatsByLocality } from "../services/sitesServices";
+import { getReports } from "../services/participationServices";
+import type { SiteStatus } from "../types/api.types";
 
 const cardObras =
     {
         id: 1,
         title: "Seguimiento de Obras",
-        numberDashboard: 5,
-        subTitle: "Obras",
-        subTitle2: "activas",
+        subTitle: "Obras sin",
+        subTitle2: "finalizar",
     }
 const cardUsuarios =
     {
         id: 2,
         title: "Moderación de contenido",
-        numberDashboard: 10,
         subTitle: "Reportes",
         subTitle2: "activos",
     }
 
+const UNFINISHED_STATUSES: SiteStatus[] = ["PLANNED", "IN_PROGRESS", "SUSPENDED"];
+
 
 export default function Dashboard() {
     const [selectedCard, setSelectedCard] = useState<number | null>(null);
+    // null mientras carga o si falla: la tarjeta muestra "—"
+    const [unfinishedSites, setUnfinishedSites] = useState<number | null>(null);
+    const [pendingReports, setPendingReports] = useState<number | null>(null);
+
+    useEffect(() => {
+        let ignore = false;
+        // Planeadas + en progreso + suspendidas, igual que "Total sin finalizar" en WorksDashboard
+        getSiteStatsByLocality()
+            .then((stats) => {
+                if (ignore) return;
+                setUnfinishedSites(stats.reduce(
+                    (sum, locality) => sum + UNFINISHED_STATUSES.reduce((acc, status) => acc + locality.counts[status], 0),
+                    0,
+                ));
+            })
+            .catch(() => { /* la tarjeta se queda en "—" */ });
+        // Solo hace falta el count de la primera página
+        getReports({ status: "PENDING", page: 1 })
+            .then((page) => { if (!ignore) setPendingReports(page.count); })
+            .catch(() => { /* la tarjeta se queda en "—" */ });
+        return () => { ignore = true; };
+    }, []);
 
     return (
         <main className="flex flex-row h-full w-full p-6 box-border">
@@ -38,7 +63,7 @@ export default function Dashboard() {
                     <CardsDashboard
                         id={cardObras.id}
                         title={cardObras.title}
-                        numberDashboard={cardObras.numberDashboard}
+                        numberDashboard={unfinishedSites ?? "—"}
                         subtitle={cardObras.subTitle}
                         subtitle2={cardObras.subTitle2}
                         selected={selectedCard === cardObras.id}
@@ -47,7 +72,7 @@ export default function Dashboard() {
                     <CardsDashboard
                         id={cardUsuarios.id}
                         title={cardUsuarios.title}
-                        numberDashboard={cardUsuarios.numberDashboard}
+                        numberDashboard={pendingReports ?? "—"}
                         subtitle={cardUsuarios.subTitle}
                         subtitle2={cardUsuarios.subTitle2}
                         selected={selectedCard === cardUsuarios.id}
@@ -69,8 +94,8 @@ export default function Dashboard() {
                         src={imgDashboard} />
                     </div>
                 )}
-                {selectedCard === 1 && <WorksDashboard />}
-                {selectedCard === 2 && <ModerationDashboard />}
+                {selectedCard === 1 && <WorksDashboard onUnfinishedCountChange={setUnfinishedSites} />}
+                {selectedCard === 2 && <ModerationDashboard onPendingCountChange={setPendingReports} />}
                 </div>
             </div>
         </main>

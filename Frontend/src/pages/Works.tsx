@@ -71,9 +71,9 @@ export default function Works() {
                     </div>
                 </div>
                 <div className="flex flex-[3] h-full flex-row gap-3 sm:ml-auto sm:justify-end">
-                    <StatCard title={STATUS_LABELS.PLANNED} value={statusCounts?.PLANNED ?? null} accentColor="#11639B" />
-                    <StatCard title={STATUS_LABELS.IN_PROGRESS} value={statusCounts?.IN_PROGRESS ?? null} accentColor="#00674F" />
-                    <StatCard title={STATUS_LABELS.SUSPENDED} value={statusCounts?.SUSPENDED ?? null} accentColor="#B45309" />
+                    <StatCard title={STATUS_LABELS.PLANNED} value={statusCounts?.PLANNED ?? null} accentColor="var(--app-accent-blue)" />
+                    <StatCard title={STATUS_LABELS.IN_PROGRESS} value={statusCounts?.IN_PROGRESS ?? null} accentColor="var(--app-accent-green)" />
+                    <StatCard title={STATUS_LABELS.SUSPENDED} value={statusCounts?.SUSPENDED ?? null} accentColor="var(--app-accent-amber)" />
                 </div>
             </div>
             <div className="flex flex-[2] shrink-0 p-1 items-center justify-center">

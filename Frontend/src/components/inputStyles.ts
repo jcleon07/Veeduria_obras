@@ -34,6 +34,15 @@ export function fieldSx(invalid: boolean): SxProps<Theme> {
         "& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline": {
             borderColor,
         },
+        // Deshabilitados (p. ej. los datos de Perfil): legibles en todos los temas.
+        // MUI fija el gris con -webkit-text-fill-color, por eso se reemplaza ese y no solo color.
+        "& .MuiInputBase-input.Mui-disabled": {
+            color: "var(--app-font-color-secondary)",
+            WebkitTextFillColor: "var(--app-font-color-secondary)",
+        },
+        "& .MuiOutlinedInput-root.Mui-disabled .MuiOutlinedInput-notchedOutline": {
+            borderColor: "var(--app-divider-color)",
+        },
         // Flecha del selector y botones del Autocomplete con el color del texto (visibles en modo oscuro)
         "& .MuiSelect-icon, & .MuiAutocomplete-popupIndicator, & .MuiAutocomplete-clearIndicator": {
             color: "var(--app-font-color-primary)",

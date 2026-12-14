@@ -149,7 +149,7 @@ export default function AddNewWork() {
 
     return(
         <main className="flex justify-center items-center h-screen w-full overflow-hidden">
-            <div className="flex justify-start flex-col flex-1 border-box max-w-300 h-170 border-2 border-gray-500 border-solid rounded-3xl p-1">
+            <div className="flex justify-start flex-col flex-1 border-box max-w-300 h-170 border-2 border-[var(--app-border-color)] border-solid rounded-3xl p-1">
                 <div className="flex justify-start items-center flex-row">
                     <Button
                     onClick={() => navigate(-1)}

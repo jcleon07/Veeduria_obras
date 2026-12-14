@@ -10,23 +10,25 @@ import type { SyntheticEvent } from "react";
 import type { LocalityStatusCount, SiteStatus } from "../types/api.types";
 import { getSiteStatsByLocality } from "../services/sitesServices";
 import { STATUS_LABELS } from "../utils/labels";
+import { useCssVariables } from "../hooks/useCssVariables";
 
 // Estados que muestra el panel (las finalizadas quedan fuera)
 type ActiveStatus = Exclude<SiteStatus, "FINISHED">;
 const ACTIVE_STATUSES: ActiveStatus[] = ["PLANNED", "IN_PROGRESS", "SUSPENDED"];
 
 const STATUS_METRIC_STYLE: Record<ActiveStatus, { color: string; background: string }> = {
-    PLANNED: { color: "text-blue-700", background: "bg-blue-50" },
-    IN_PROGRESS: { color: "text-green-700", background: "bg-green-50" },
-    SUSPENDED: { color: "text-amber-700", background: "bg-amber-50" },
+    PLANNED: { color: "text-[var(--app-accent-blue)]", background: "bg-[var(--app-accent-blue-soft)]" },
+    IN_PROGRESS: { color: "text-[var(--app-accent-green)]", background: "bg-[var(--app-accent-green-soft)]" },
+    SUSPENDED: { color: "text-[var(--app-accent-amber)]", background: "bg-[var(--app-accent-amber-soft)]" },
 };
 
-const chartColors = ["#e36414", "#2563eb", "#16a34a", "#9333ea", "#0891b2", "#db2777", "#ca8a04", "#4f46e5"];
+// Colores de las localidades, definidos por tema en index.css (--app-chart-1 ... --app-chart-8)
+const CHART_COLOR_VARS = Array.from({ length: 8 }, (_, index) => `--app-chart-${index + 1}`);
 
 type LocalitySlice = { id: string; label: string; value: number; color: string };
 
 // Una porción por localidad con obras en ese estado. Cada localidad conserva su color en las tres pestañas.
-function buildChartData(stats: LocalityStatusCount[]): Record<ActiveStatus, LocalitySlice[]> {
+function buildChartData(stats: LocalityStatusCount[], chartColors: string[]): Record<ActiveStatus, LocalitySlice[]> {
     const withSites = stats.filter((locality) => ACTIVE_STATUSES.some((status) => locality.counts[status] > 0));
     const sliceFor = (status: ActiveStatus) =>
         withSites
@@ -56,7 +58,12 @@ const tabSx = {
 
 const messageClass = "font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-secondary)]";
 
-export default function WorksDashboard() {
+type WorksDashboardProps = {
+    // Avisa al panel cuando carga el total, para que la tarjeta muestre la misma cifra
+    onUnfinishedCountChange?: (count: number) => void;
+};
+
+export default function WorksDashboard({ onUnfinishedCountChange }: WorksDashboardProps) {
     const [stats, setStats] = useState<LocalityStatusCount[] | null>(null);
     const [loadError, setLoadError] = useState(false);
     const [value, setValue] = useState(0);
@@ -75,12 +82,17 @@ export default function WorksDashboard() {
         void event; setValue(newValue);
     };
 
-    const chartData = stats ? buildChartData(stats) : null;
+    const chartColors = useCssVariables(CHART_COLOR_VARS);
+    const chartData = stats ? buildChartData(stats, chartColors) : null;
     // Obras planeadas, en progreso y suspendidas (sin las finalizadas)
     const totalUnfinished = (stats ?? []).reduce(
         (sum, locality) => sum + ACTIVE_STATUSES.reduce((acc, status) => acc + locality.counts[status], 0),
         0,
     );
+
+    useEffect(() => {
+        if (stats !== null) onUnfinishedCountChange?.(totalUnfinished);
+    }, [stats, totalUnfinished, onUnfinishedCountChange]);
 
     return (
         <section className="flex h-full min-h-0 w-full min-w-0 flex-col gap-4 overflow-x-hidden overflow-y-auto p-4 [scrollbar-gutter:stable]">
@@ -94,7 +106,7 @@ export default function WorksDashboard() {
             </header>
             <div className="grid w-full min-w-0 gap-3">
                 <Box sx={{ width: '100%' }}>
-                <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+                <Box sx={{ borderBottom: 1, borderColor: 'var(--app-divider-color)' }}>
                     <Tabs value={value} onChange={handleChange} aria-label="Estados de las obras">
                         {ACTIVE_STATUSES.map((status, index) => (
                             <Tab key={status} label={STATUS_LABELS[status]} {...a11yProps(index)} sx={tabSx} />
@@ -162,7 +174,7 @@ export default function WorksDashboard() {
                             <div className="flex flex-[1] justify-center flex-col gap-3">
                                 {[
                                     { label: STATUS_LABELS[status], value: statusTotal, ...STATUS_METRIC_STYLE[status] },
-                                    { label: "Total sin finalizar", value: totalUnfinished, color: "text-slate-700", background: "bg-slate-50" },
+                                    { label: "Total sin finalizar", value: totalUnfinished, color: "text-[var(--app-accent-neutral)]", background: "bg-[var(--app-accent-neutral-soft)]" },
                                 ].map((metric) => (
                                     <div
                                         key={metric.label}

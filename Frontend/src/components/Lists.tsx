@@ -46,6 +46,7 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                         primary={value.title}
                         sx={{
                             '& .MuiListItemText-primary': {
+                                color: 'var(--app-font-color-primary)',
                                 fontFamily: 'Space Mono, monospace',
                                 fontSize: 'var(--app-font-size-third)',
                                 

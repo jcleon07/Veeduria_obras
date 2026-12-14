@@ -13,6 +13,7 @@ import { usePaginatedList } from "../hooks/usePaginatedList";
 import { deleteComment, getReports, getReportsByMonth, resolveReport } from "../services/participationServices";
 import type { ModerationReport, ReportMonthCount } from "../types/api.types";
 import { REPORT_REASON_LABELS } from "../utils/labels";
+import { useCssVariables } from "../hooks/useCssVariables";
 import type { SyntheticEvent } from "react";
 
 // Cada pestaña pide su estado; funciones fijas para que usePaginatedList no vuelva a pedir en cada render
@@ -20,6 +21,8 @@ const getPendingReports = (page: number) => getReports({ status: "PENDING", page
 const getResolvedReports = (page: number) => getReports({ status: "RESOLVED", page });
 
 const CHART_MONTHS = 6;
+// Recibidos y pendientes; los valores reales dependen del tema (index.css)
+const SERIES_COLOR_VARS = ["--app-accent-blue", "--app-accent-amber"];
 const axisLabelStyle = { fontFamily: 'Space Mono, monospace', fontSize: 'var(--app-font-size-fourth)' };
 
 // "2026-07" -> "jul 2026" (se arma con año y mes para que la zona horaria no lo corra al mes anterior)
@@ -91,7 +94,12 @@ function a11yProps(index: number) {
   };
 }
 
-export default function ModerationDashboard() { 
+type ModerationDashboardProps = {
+    // Avisa al panel cada vez que cambia el número de pendientes (al cargar, descartar o eliminar)
+    onPendingCountChange?: (count: number) => void;
+};
+
+export default function ModerationDashboard({ onPendingCountChange }: ModerationDashboardProps) { 
 
     const [value, setValue] = useState(0);
     const handleChange = (event: SyntheticEvent, newValue: number) => {
@@ -100,6 +108,10 @@ export default function ModerationDashboard() {
 
     const navigate = useNavigate();
     const pending = usePaginatedList(getPendingReports, true);
+    const [receivedColor, pendingColor] = useCssVariables(SERIES_COLOR_VARS);
+    useEffect(() => {
+        if (pending.count !== null) onPendingCountChange?.(pending.count);
+    }, [pending.count, onPendingCountChange]);
     const resolved = usePaginatedList(getResolvedReports, true);
     const [actingReportId, setActingReportId] = useState<number | null>(null);
     const [reportToDeleteComment, setReportToDeleteComment] = useState<ModerationReport | null>(null);
@@ -242,7 +254,7 @@ export default function ModerationDashboard() {
             </header>
             <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col gap-3">
                 <Box sx={{ width: '100%', minHeight: 0, flex: 1, display: 'flex', flexDirection: 'column' }}>
-                <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+                <Box sx={{ borderBottom: 1, borderColor: 'var(--app-divider-color)' }}>
                     <Tabs value={value} onChange={handleChange} aria-label="Moderación de reportes">
                     <Tab label="Estadísticas" {...a11yProps(0)} sx={tabSx} />
                     <Tab label={`Pendientes${pending.count !== null ? ` (${pending.count})` : ""}`} {...a11yProps(1)} sx={tabSx} />
@@ -251,16 +263,16 @@ export default function ModerationDashboard() {
                 </Box>
                 <CustomTabPanel value={value} index={0}>
                 <div className="flex flex-row min-w-0 gap-3 sm:flex-col lg:flex-row">
-                    <section className="flex min-h-0 flex-[3] flex-col gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] bg-white p-4 shadow-sm">
+                    <section className="flex min-h-0 flex-[3] flex-col gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] bg-[var(--app-background-color)] p-4 shadow-sm">
                         <div className="flex items-center justify-between gap-3">
                             <div>
                                 <h2 className="font-space-mono text-[length:var(--app-font-size-third)] font-bold">Comentarios reportados</h2>
-                                <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-gray-500">
+                                <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-tertiary)]">
                                     {monthlyError ? "No se pudo cargar la gráfica. Intenta de nuevo más tarde." : `Reportes recibidos por mes (últimos ${CHART_MONTHS} meses)`}
                                 </p>
                             </div>
-                            <div className="shrink-0 rounded-xl bg-blue-50 px-3 py-2 text-right">
-                                <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-blue-700">Este mes: {latestMonthTotal ?? "—"}</p>
+                            <div className="shrink-0 rounded-xl border border-[var(--app-accent-blue-soft)] bg-[var(--app-accent-blue-soft)] px-3 py-2 text-right">
+                                <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[var(--app-accent-blue)]">Este mes: {latestMonthTotal ?? "—"}</p>
                             </div>
                         </div>
                         <LineChart
@@ -285,7 +297,7 @@ export default function ModerationDashboard() {
                                     showMark: true,
                                     shape: 'circle',
                                     label: 'Reportes recibidos',
-                                    color: '#2563eb',
+                                    color: receivedColor,
                                 },
                                 {
                                     data: (monthly ?? []).map((row) => row.pending),
@@ -293,7 +305,7 @@ export default function ModerationDashboard() {
                                     showMark: true,
                                     shape: 'circle',
                                     label: 'Siguen pendientes',
-                                    color: '#d97706',
+                                    color: pendingColor,
                                 },
                             ]}
                             grid={{ horizontal: true }}
@@ -302,13 +314,13 @@ export default function ModerationDashboard() {
                     </section>
                     <div className="flex flex-[1] justify-center flex-col gap-3">
                         {[
-                            { label: "Reportes pendientes", value: pending.count ?? "—", color: "text-amber-700", background: "bg-amber-50" },
-                            { label: "Reportes resueltos", value: resolved.count ?? "—", color: "text-blue-700", background: "bg-blue-50" },
+                            { label: "Reportes pendientes", value: pending.count ?? "—", color: "text-[var(--app-accent-amber)]", background: "bg-[var(--app-accent-amber-soft)]" },
+                            { label: "Reportes resueltos", value: resolved.count ?? "—", color: "text-[var(--app-accent-blue)]", background: "bg-[var(--app-accent-blue-soft)]" },
                             {
                                 label: "Total de reportes",
                                 value: pending.count !== null && resolved.count !== null ? pending.count + resolved.count : "—",
-                                color: "text-green-700",
-                                background: "bg-green-50",
+                                color: "text-[var(--app-accent-green)]",
+                                background: "bg-[var(--app-accent-green-soft)]",
                             },
                         ].map((metric) => (
                             <div

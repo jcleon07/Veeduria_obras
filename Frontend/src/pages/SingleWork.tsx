@@ -26,6 +26,9 @@ import { getSiteRatings, getSitesAverage, getSiteComments, getSubscriptionStatus
 import { useAuth } from "../hooks/useAuth";
 import { downloadSitePetition, downloadSiteSheet, type DownloadedFile } from "../services/documentsServices";
 import { blobErrorMessage, saveBlob } from "../utils/download";
+import { useCssVariables } from "../hooks/useCssVariables";
+
+const PROGRESS_COLOR_VARS = ["--app-accent-blue"];
 
 export default function SingleWork() {
     const { id } = useParams();
@@ -35,6 +38,7 @@ export default function SingleWork() {
     // Favoritos = suscripción a la obra (solo ciudadanos). null mientras no se sabe.
     const isCitizen = user?.role === "citizen";
     const isAdmin = user?.role === "administrator";
+    const [progressColor] = useCssVariables(PROGRESS_COLOR_VARS); // el color cambia con el tema
     const [isSubscribed, setIsSubscribed] = useState<boolean | null>(null);
     const [savingFavorite, setSavingFavorite] = useState(false);
     // Mensaje corto abajo de la pantalla (favoritos, descargas)
@@ -447,7 +451,7 @@ export default function SingleWork() {
                                 </div>
                             </dl>
                         </section>
-                        <section className="flex flex-col gap-3 border-t border-gray-200 pt-3">
+                        <section className="flex flex-col gap-3 border-t border-[var(--app-divider-color)] pt-3">
                             <h2 className="font-space-mono text-[length:var(--app-font-size-third)] font-bold">Información contractual</h2>
                             <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
                                 <div>
@@ -473,11 +477,11 @@ export default function SingleWork() {
                         <div className="flex items-center justify-between gap-1">
                             <div>
                                 <h2 className="font-space-mono text-[length:var(--app-font-size-third)] font-bold">Avance de la obra</h2>
-                                <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-gray-500">Progreso reportado por mes</p>
+                                <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-tertiary)]">Progreso reportado por mes</p>
                             </div>
-                            <div className="shrink-0 rounded-xl bg-[rgba(0,71,171,0.1)] px-3 py-2 text-right">
-                                <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[rgba(0,71,171,1)]">Último registro: {latestProgress}%</p>
-                                <p className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[rgba(0,71,171,1)]">12/11/2026</p>
+                            <div className="shrink-0 rounded-xl border border-[var(--app-accent-blue-soft)] bg-[var(--app-accent-blue-soft)] px-3 py-2 text-right">
+                                <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[var(--app-accent-blue)]">Último registro: {latestProgress}%</p>
+                                <p className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-accent-blue)]">12/11/2026</p>
                             </div>
                         </div>
                         <LineChart
@@ -500,7 +504,7 @@ export default function SingleWork() {
                                     showMark: true,
                                     shape: 'circle',
                                     label: 'Avance reportado',
-                                    color: 'rgba(0,71,171,1)',
+                                    color: progressColor,
         
                                 },
                             ]}
@@ -516,10 +520,10 @@ export default function SingleWork() {
                             description="Percepción de los ciudadanos."
                             values={ratingItems}
                             emptyMessage="Aún no hay calificaciones."
-                            icon={<StarIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
+                            icon={<StarIcon sx={{ color: "var(--app-background-color)", fontSize: "26px" }} />}
                         />
-                        <div className="flex flex-col absolute shrink-0 right-4 top-4 rounded-xl bg-[rgba(46,111,64,0.1)] p-4  text-right">
-                            <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[rgba(46,111,64,1)]">
+                        <div className="flex flex-col absolute shrink-0 right-4 top-4 rounded-xl border border-[var(--app-accent-green-soft)] bg-[var(--app-accent-green-soft)] p-4  text-right">
+                            <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[var(--app-accent-green)]">
                                 {ratingSummaryText}
                             </p>
                         </div>
@@ -542,10 +546,10 @@ export default function SingleWork() {
                                     </Button>
                                 </div>
                             )}
-                            icon={<CommentIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
+                            icon={<CommentIcon sx={{ color: "var(--app-background-color)", fontSize: "26px" }} />}
                         />
-                        <div className="flex flex-col right-4 absolute shrink-0 top-4 rounded-xl bg-[rgba(111,78,55,0.1)] p-4  text-right">
-                            <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[rgba(111,78,55,1)]">
+                        <div className="flex flex-col right-4 absolute shrink-0 top-4 rounded-xl border border-[var(--app-accent-brown-soft)] bg-[var(--app-accent-brown-soft)] p-4  text-right">
+                            <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[var(--app-accent-brown)]">
                                 Total: {commentsCount ?? "—"}
                             </p>
                         </div>

@@ -18,7 +18,7 @@ export default function NotFound() {
                 </div>
                 
                 <div className="flex flex-row justify-center items-center mt-10">
-                    <button className="cursor-pointer w-45 bg-[#000000] text-white font-space-mono text-[15px] py-2 px-4 rounded-xl hover:bg-gray-700"
+                    <button className="cursor-pointer w-45 bg-[var(--app-button-color)] text-[var(--app-button-text-color)] font-space-mono text-[15px] py-2 px-4 rounded-xl hover:bg-[var(--app-button-hover-color)]"
                             onClick={() => navigate('/')}>
                         Volver al inicio
                     </button>

@@ -25,7 +25,7 @@ export default function TextBox({
         <div className="flex flex-col w-full">
             <label
                 htmlFor={label}
-                className="ml-4 text-black font-space-mono text-[15px]"
+                className="ml-4 text-[var(--app-font-color-primary)] font-space-mono text-[15px]"
             >
                 {name}
             </label>

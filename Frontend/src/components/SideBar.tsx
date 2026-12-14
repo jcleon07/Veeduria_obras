@@ -72,7 +72,7 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
         },
         {
             hasRoute: true,
-            route: '/dashboard',
+            route: '/', // el panel de control es el inicio del administrador
             icon: <DashboardIcon sx={{ color:"var(--app-icon-color)", fontSize: "26px" }} />,
             name: 'Dashboard',
             role: ["administrator"]
@@ -100,7 +100,7 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
     const isLogged = role !== "GUEST";
 
     return (
-        <aside className={`relative box border-gray-300 h-screen flex flex-col transition-all ${expanded ? 'w-50 sm:w-50' : 'w-0 sm:w-20'}`}>
+        <aside className={`relative box border-[var(--app-divider-color)] h-screen flex flex-col transition-all ${expanded ? 'w-50 sm:w-50' : 'w-0 sm:w-20'}`}>
             <div role="banner" className="flex items-center justify-between p-2 pb-2 cursor-pointer"
             onClick={() => navigate('/')}>
                 <img className="h-16 w-16 md:h-16 md:w-16" 
@@ -108,7 +108,7 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
                 alt="Logo"
                 style={{ filter: "var(--app-logo-filter)" }}
                 />
-                <p className={`p-2 text-black font-space-mono font-bold text-[15px] ${expanded ? 'block' : 'hidden'}`}>
+                <p className={`p-2 text-[var(--app-font-color-primary)] font-space-mono font-bold text-[15px] ${expanded ? 'block' : 'hidden'}`}>
                     DistriMaps
                 </p>
             </div>

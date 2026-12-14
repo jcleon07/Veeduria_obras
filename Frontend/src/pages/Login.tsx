@@ -1,4 +1,4 @@
-import {Link, useNavigate} from "react-router-dom";
+import {Link, useLocation, useNavigate} from "react-router-dom";
 import logo from "../assets/logo.svg";
 import InputBox from "../components/InputBox";
 import Buttons from "../components/Buttons";
@@ -8,6 +8,9 @@ import { useAuth } from "../hooks/useAuth";
 
 export default function Login() {
     const navigate = useNavigate();
+    const location = useLocation();
+    // RequireRole guarda aquí la ruta privada que se intentó abrir sin sesión
+    const from = (location.state as { from?: string } | null)?.from;
     const [email, setEmail] = useState('');
     const [emailValido, setEmailValido] = useState<boolean | null>(null);
     const [password, setPassword] = useState('');
@@ -20,7 +23,7 @@ export default function Login() {
                 password: password
             });
             console.log("Usuario logueado satisfactoriamente");
-            navigate('/');
+            navigate(from ?? '/', { replace: true });
         }
         catch(error){
             console.log("Error de logüeo");
