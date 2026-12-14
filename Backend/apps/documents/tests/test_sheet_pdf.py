@@ -63,6 +63,13 @@ class SheetPdfTests(TestCase):
         make_closure(site, end=10)
         self.assert_pdf(site)
 
+    def test_site_with_missing_data(self):
+        """Unknown contractor, budget, end dates and progress are shown as not available."""
+        self.assert_pdf(make_site(
+            contractor=None, budget=None, contractual_end_date=None,
+            estimated_end_date=None, physical_progress=None,
+        ))
+
     def test_site_without_start_date(self):
         """A planned site has no start date."""
         self.assert_pdf(make_site(start_date=None, status="PLANNED"))

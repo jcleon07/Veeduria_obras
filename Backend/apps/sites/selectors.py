@@ -55,7 +55,7 @@ def list_sites_for_map(
 ACTIVE_SITE_FILTER = (
     Q(start_date__isnull=False)
     & ~Q(status=ConstructionSite.Status.FINISHED)
-    & Q(physical_progress__lt=100)
+    & (Q(physical_progress__lt=100) | Q(physical_progress__isnull=True))  # unknown progress counts as active
 )
 
 
@@ -74,7 +74,7 @@ def is_site_active(site: ConstructionSite) -> bool:
     return (
         site.start_date is not None
         and site.status != ConstructionSite.Status.FINISHED
-        and site.physical_progress < 100
+        and (site.physical_progress is None or site.physical_progress < 100)
     )
 
 

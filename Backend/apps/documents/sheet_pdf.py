@@ -18,6 +18,11 @@ def _percent(value) -> str:
     return NOT_AVAILABLE if value is None else f"{value}%".replace(".", ",")
 
 
+def _optional_date(value) -> str:
+    """Long date, or a notice when the source does not have it."""
+    return _long_date(value) if value else NOT_AVAILABLE
+
+
 def _location(site) -> str:
     """Latitude and longitude of the site: one point, or both ends of a line."""
     coordinates = site.geometry["coordinates"]
@@ -92,8 +97,8 @@ def _road_closures(closures) -> list:
 def generate_site_sheet(data: dict) -> bytes:
     """Site data sheet in PDF (BR-05). Receives the result of get_site_sheet_data."""
     site = data["site"]
-    budget = f"${site.budget:,.0f}".replace(",", ".")
-    start_date = _long_date(site.start_date) if site.start_date else NOT_AVAILABLE
+    budget = f"${site.budget:,.0f}".replace(",", ".") if site.budget is not None else NOT_AVAILABLE
+    start_date = _optional_date(site.start_date)
     source = (
         f"Fuente: {site.data_source}. Datos actualizados el {_long_date(site.last_data_update)}. "
         f"Ficha descargada de DistriMaps el {_long_date(timezone.localdate())}."
@@ -110,11 +115,11 @@ def generate_site_sheet(data: dict) -> bytes:
             ("Localidad", site.locality.name),
             ("Ubicación", _location(site)),
             ("Entidad responsable", site.responsible_entity.name),
-            ("Contratista", site.contractor.name),
+            ("Contratista", site.contractor.name if site.contractor else NOT_AVAILABLE),
             ("Presupuesto", budget),
             ("Fecha de inicio", start_date),
-            ("Fin según contrato", _long_date(site.contractual_end_date)),
-            ("Fin estimado", _long_date(site.estimated_end_date)),
+            ("Fin según contrato", _optional_date(site.contractual_end_date)),
+            ("Fin estimado", _optional_date(site.estimated_end_date)),
             ("Avance físico", _percent(site.physical_progress)),
             ("Avance planeado", _percent(data["planned_progress"])),
             ("Índice de desempeño", _performance(data["performance_index"])),

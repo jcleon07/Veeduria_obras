@@ -75,19 +75,28 @@ def _blank_lines(count: int) -> Table:
 
 def _site_facts(site) -> list:
     """First two facts of the petition, written with the data of the site."""
-    progress = str(site.physical_progress).replace(".", ",")
+    contractor = (
+        f"su contratista es {escape(site.contractor.name)}"
+        if site.contractor else "no tiene un contratista registrado en DistriMaps"
+    )
+    progress = (
+        "tiene un avance físico del " + str(site.physical_progress).replace(".", ",") + "%"
+        if site.physical_progress is not None else "no tiene un avance físico publicado"
+    )
+    end = (
+        f"su fecha estimada de terminación es el {_long_date(site.estimated_end_date)}"
+        if site.estimated_end_date else "no tiene una fecha estimada de terminación publicada"
+    )
     return [
         Paragraph(
             f"<b>1.</b> La obra “{escape(site.name)}”, ubicada en la localidad de "
-            f"{escape(site.locality.name)}, está a cargo de esa entidad y su contratista es "
-            f"{escape(site.contractor.name)}.",
+            f"{escape(site.locality.name)}, está a cargo de esa entidad y {contractor}.",
             BODY,
         ),
         Paragraph(
             f"<b>2.</b> Según la información publicada en DistriMaps, actualizada el "
             f"{_long_date(site.last_data_update)}, la obra está {STATUS_LABELS[site.status]}, "
-            f"tiene un avance físico del {progress}% y su fecha estimada de terminación es el "
-            f"{_long_date(site.estimated_end_date)}.",
+            f"{progress} y {end}.",
             BODY,
         ),
     ]
@@ -116,7 +125,7 @@ def generate_petition(*, site, requester_name: str, requester_email: str, discla
         Spacer(1, 0.3 * cm),
         Paragraph(
             f"<b>Señores<br/>{escape(entity.name)}</b><br/>"
-            f"{escape(entity.address)}<br/>{escape(entity.petition_email)}",
+            + "<br/>".join(escape(line) for line in (entity.address, entity.petition_email) if line),
             NORMAL,
         ),
         Spacer(1, 0.3 * cm),

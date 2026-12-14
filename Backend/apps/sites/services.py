@@ -204,7 +204,7 @@ def validate_new_progress(*, site: ConstructionSite, progress, estimated_end_dat
     progress = Decimal(str(progress))
     if not Decimal("0") <= progress <= Decimal("100"):
         raise ValidationError({"physical_progress": "Progress must be between 0 and 100."})
-    if progress < site.physical_progress:
+    if site.physical_progress is not None and progress < site.physical_progress:
         raise ValidationError(
             {"physical_progress": f"Progress cannot be lower than the current one ({site.physical_progress}%)."}
         )

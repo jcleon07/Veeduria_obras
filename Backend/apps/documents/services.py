@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.utils.text import slugify
 
 from .pdf import generate_petition
@@ -52,7 +53,14 @@ def build_filename(*, requester, site) -> str:
 
 
 def create_petition(*, site, requester) -> tuple[str, bytes]:
-    """File name and PDF of the petition letter, filled with the requester's data (BR-06)."""
+    """File name and PDF of the petition letter, filled with the requester's data (BR-06).
+
+    Raises ValidationError when the entity has no petition email to send it to.
+    """
+    if not site.responsible_entity.petition_email:
+        raise ValidationError(
+            "La entidad responsable de esta obra no tiene un correo de peticiones registrado."
+        )
     content = generate_petition(
         site=site,
         requester_name=requester.get_full_name() or "_" * 40,

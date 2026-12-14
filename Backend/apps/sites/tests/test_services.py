@@ -150,6 +150,13 @@ class RegisterProgressTests(TestCase):
             admin=self.admin,
         )
 
+    def test_first_progress_on_a_site_with_unknown_progress(self):
+        site = make_site(status="IN_PROGRESS", physical_progress=None, estimated_end_date=None)
+        self.register(10, site=site)
+        site.refresh_from_db()
+        self.assertEqual(site.physical_progress, Decimal("10"))
+        self.assertEqual(site.estimated_end_date, days(150))
+
     def test_creates_record_and_updates_site(self):  # BR-22
         record = self.register(45)
         self.site.refresh_from_db()

@@ -36,23 +36,31 @@ def _apply_progress(site, progress, estimated_end_date):
 
     It does not go through services.register_progress() because the source may
     describe a site that is already suspended or finished.
+    Unknown progress (None) leaves the site as it is. Without an estimated end date
+    the progress is stored on the site but no history record is created.
     """
-    if progress < site.physical_progress:
+    if progress is None:
+        return
+    current = site.physical_progress
+    if current is not None and progress < current:
         raise ValidationError(
-            {"physical_progress": f"Lower than the current progress ({site.physical_progress}%)."}
+            {"physical_progress": f"Lower than the current progress ({current}%)."}
         )
-    if progress == site.physical_progress and site.progress_records.exists():
+    has_history = site.progress_records.exists()
+    if progress == current and has_history:
         return
-    if progress == 0 and not site.progress_records.exists():
-        return
-    ProgressRecord.objects.create(
-        construction_site=site,
-        physical_progress=progress,
-        estimated_end_date=estimated_end_date,
-    )
+    fields = ["physical_progress"]
+    if estimated_end_date is not None:
+        if progress > 0 or has_history:
+            ProgressRecord.objects.create(
+                construction_site=site,
+                physical_progress=progress,
+                estimated_end_date=estimated_end_date,
+            )
+        site.estimated_end_date = estimated_end_date
+        fields.append("estimated_end_date")
     site.physical_progress = progress
-    site.estimated_end_date = estimated_end_date
-    site.save(update_fields=["physical_progress", "estimated_end_date"])
+    site.save(update_fields=fields)
 
 
 class Command(BaseCommand):
@@ -123,6 +131,9 @@ class Command(BaseCommand):
                 data_source=data.data_source, estimated_end_date=estimated_end_date, **fields
             )
             outcome = "created"
+            if data.physical_progress is None:
+                site.physical_progress = None  # unknown in the source: shown as "Sin dato"
+                site.save(update_fields=["physical_progress"])
         else:
             site = services.update_site(site=site, data_source=data.data_source, **fields)
             outcome = "updated"

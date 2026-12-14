@@ -1,6 +1,7 @@
 from django.core.exceptions import ObjectDoesNotExist
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.http import HttpResponse
-from rest_framework.exceptions import NotFound
+from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -41,7 +42,10 @@ class SitePetitionView(APIView):
             site = get_site(pk)
         except ObjectDoesNotExist as error:
             raise NotFound("La obra no existe.") from error
-        filename, content = services.create_petition(site=site, requester=request.user)
+        try:
+            filename, content = services.create_petition(site=site, requester=request.user)
+        except DjangoValidationError as error:
+            raise ValidationError(error.messages) from error
         return _pdf_response(filename, content)
 
 

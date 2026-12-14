@@ -132,6 +132,11 @@ class ActiveSitesTests(TestCase):
         for site in self.inactive:
             self.assertFalse(selectors.is_site_active(site), site.name)
 
+    def test_unknown_progress_is_active(self):
+        site = make_site(status="IN_PROGRESS", physical_progress=None)
+        self.assertIn(site, selectors.list_active_sites())
+        self.assertTrue(selectors.is_site_active(site))
+
     def test_progress_just_below_100_is_active(self):
         site = make_site(status="IN_PROGRESS", physical_progress=Decimal("99.99"))
         self.assertIn(site, selectors.list_active_sites())
