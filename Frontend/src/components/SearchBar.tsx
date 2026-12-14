@@ -10,9 +10,10 @@ type SearchBarProps = {
   // Opcionales: sin ellos la barra se muestra igual, pero no busca ni muestra el botón de filtros
   filters?: SiteFilters;
   onFiltersChange?: (filters: SiteFilters) => void;
+  showOrdering?: boolean; // false en el mapa: ahí el orden no tiene efecto
 };
 
-export default function SearchBar({ filters = {}, onFiltersChange }: SearchBarProps) {
+export default function SearchBar({ filters = {}, onFiltersChange, showOrdering = true }: SearchBarProps) {
   const [searchText, setSearchText] = useState(filters.search ?? "");
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -72,6 +73,7 @@ export default function SearchBar({ filters = {}, onFiltersChange }: SearchBarPr
               setAnchorEl={setAnchorEl}
               filters={filters}
               onChange={onFiltersChange}
+              showOrdering={showOrdering}
             />
           </>
         )}

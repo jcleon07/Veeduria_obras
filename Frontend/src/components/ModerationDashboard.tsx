@@ -241,7 +241,6 @@ export default function ModerationDashboard({ onPendingCountChange }: Moderation
     const monthLabels = (monthly ?? []).map((row) => formatMonth(row.month));
     const latestMonthTotal = monthly && monthly.length > 0 ? monthly[monthly.length - 1].total : null;
 
-    // overflow-y-auto p-4 [scrollbar-gutter:stable]
     return (
         <section className="flex h-full min-h-0 w-full min-w-0 flex-col gap-4 p-4">
             <header className="ml-4 flex flex-col gap-1">
@@ -262,11 +261,13 @@ export default function ModerationDashboard({ onPendingCountChange }: Moderation
                     </Tabs>
                 </Box>
                 <CustomTabPanel value={value} index={0}>
-                <div className="flex min-w-0 flex-col gap-3 lg:flex-row">
-                    <section className="flex min-h-0 flex-[3] flex-col gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] bg-[var(--app-background-color)] p-4 shadow-sm">
-                        <div className="flex items-center justify-between gap-3">
-                            <div>
-                                <h2 className="font-space-mono text-[length:var(--app-font-size-third)] font-bold">Comentarios reportados</h2>
+                {/* Scroll propio: en escritorio el panel de Dashboard tiene alto fijo y cortaba la gráfica */}
+                <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto [scrollbar-gutter:stable] lg:flex-row">
+                    {/* min-w-0: sin él la gráfica no puede encogerse y se sale a lo ancho */}
+                    <section className="flex min-w-0 flex-[3] flex-col gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] bg-[var(--app-background-color)] p-4 shadow-sm">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div className="min-w-0">
+                                <h3 className="font-space-mono text-[length:var(--app-font-size-third)] font-bold text-[var(--app-font-color-primary)]">Comentarios reportados</h3>
                                 <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-tertiary)]">
                                     {monthlyError ? "No se pudo cargar la gráfica. Intenta de nuevo más tarde." : `Reportes recibidos por mes (últimos ${CHART_MONTHS} meses)`}
                                 </p>
@@ -323,7 +324,7 @@ export default function ModerationDashboard({ onPendingCountChange }: Moderation
                             </tbody>
                         </table>
                     </section>
-                    <div className="flex flex-[1] justify-center flex-col gap-3">
+                    <div className="flex min-w-0 flex-[1] flex-col justify-center gap-3">
                         {[
                             { label: "Reportes pendientes", value: pending.count ?? "—", color: "text-[var(--app-accent-amber)]", background: "bg-[var(--app-accent-amber-soft)]" },
                             { label: "Reportes resueltos", value: resolved.count ?? "—", color: "text-[var(--app-accent-blue)]", background: "bg-[var(--app-accent-blue-soft)]" },

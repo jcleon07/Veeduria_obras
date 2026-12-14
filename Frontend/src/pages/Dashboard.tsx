@@ -54,13 +54,14 @@ export default function Dashboard() {
     }, []);
 
     return (
-        // Arriba el título y las tarjetas; abajo el panel de la tarjeta elegida.
-        // En escritorio (lg) el panel llena el alto restante; en pantallas menores la página hace scroll.
-        <div className="flex h-full w-full flex-col gap-4 overflow-y-auto p-3 sm:p-6 lg:overflow-hidden">
-            <h1 className="shrink-0 px-1 font-space-mono text-[length:var(--app-font-size-second)] font-bold text-[var(--app-font-color-primary)]">
-                Panel de control
-            </h1>
-            <div className="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-2">
+        // Escritorio (lg), como antes: a la izquierda el título y las tarjetas, a la derecha el panel de la tarjeta elegida.
+        // Móvil y tablet: todo apilado (título, tarjetas, panel) y la página hace scroll.
+        <div className="flex h-full w-full flex-col gap-4 overflow-y-auto p-3 sm:p-6 lg:flex-row lg:overflow-hidden">
+            <div className="flex shrink-0 flex-col gap-3 lg:min-w-56 lg:flex-[2] lg:overflow-y-auto">
+                <h1 className="px-1 font-space-mono text-[length:var(--app-font-size-second)] font-bold text-[var(--app-font-color-primary)] lg:p-4">
+                    Panel de control
+                </h1>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
                     <CardsDashboard
                         id={cardObras.id}
                         title={cardObras.title}
@@ -79,8 +80,9 @@ export default function Dashboard() {
                         selected={selectedCard === cardUsuarios.id}
                         onSelect={setSelectedCard}
                     />
+                </div>
             </div>
-            <div className="flex min-h-[32rem] shrink-0 flex-col overflow-hidden lg:min-h-0 lg:flex-1 lg:shrink">
+            <div className="flex min-h-[32rem] shrink-0 flex-col overflow-hidden lg:min-h-0 lg:min-w-0 lg:flex-[7] lg:shrink">
                 <div className="flex min-w-0 h-full border-[1.5px] border-box border-[var(--app-border-color)] rounded-xl gap-1">
                 {selectedCard === null && (
                     <div className="flex flex-col items-center justify-center w-full h-full gap-4 p-4 text-center">
