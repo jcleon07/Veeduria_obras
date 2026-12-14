@@ -13,9 +13,8 @@ import { editProfile } from "../services/accountsServices";
 import { getUserComments, getUserSubscriptions } from "../services/participationServices";
 import { usePaginatedList } from "../hooks/usePaginatedList";
 import { fieldSx } from "../components/inputStyles";
+import { formatDate } from "../utils/dates";
 
-const formatDate = (iso: string) =>
-    new Date(iso).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" });
 
 export default function Profile() {
     const { user, setUser } = useAuth();
@@ -113,11 +112,12 @@ export default function Profile() {
         setEditing(false);
     }
     return (
-        <main className="h-full w-full p-6 box-border">
-            <div className="flex h-full w-full gap-4 overflow-hidden">
-                <div className="flex min-w-0 flex-[2] flex-col">
-                    <div className="flex h-full flex-col border-[1.5px] border-box border-[var(--app-border-color)] p-4 rounded-xl gap-1">
-                        <div className="flex flex-row items-center gap-8 p-2">
+        // Móvil y tablet: perfil, luego Obras y Actividad, y la página hace scroll. Escritorio (lg): dos columnas.
+        <main className="h-full w-full overflow-y-auto p-3 sm:p-6 box-border lg:overflow-hidden">
+            <div className="flex w-full flex-col gap-4 lg:h-full lg:flex-row lg:overflow-hidden">
+                <div className="flex min-w-0 flex-col lg:flex-[2]">
+                    <div className="flex flex-col border-[1.5px] border-box border-[var(--app-border-color)] p-4 rounded-xl gap-1 lg:h-full lg:overflow-y-auto">
+                        <div className="flex flex-col items-center gap-4 p-2 sm:flex-row sm:gap-8">
                             <ButtonBase
                             component="label"
                             role={undefined}
@@ -186,7 +186,7 @@ export default function Profile() {
                         <div className="flex flex-col items-center p-2 gap-4">
                             <InputBox name="Correo electrónico" label="email" type="email" value={user?.email || ' '} onChange={()=>null} isDisabled 
                             validate={true}/>
-                            <InputBox name="Fecha de registro" label="date" type="text" value={user?.created_at ? formatDate(user.created_at) : ''} onChange={()=>null} isDisabled 
+                            <InputBox name="Fecha de registro" label="date" type="text" value={formatDate(user?.created_at, '')} onChange={()=>null} isDisabled 
                             validate={true}/>
                             <div className="flex flex-col w-full">
                             <label
@@ -210,14 +210,14 @@ export default function Profile() {
                             />
                             </div>
                         </div>
-                        <div className="flex flex-row items-center justify-center gap-4 p-2">
+                        <div className="flex flex-row flex-wrap items-center justify-center gap-4 p-2">
                             <Buttons text={editing ?(saving ? "Guardando..." : "Guardar cambios") : "Editar perfil"} onClick={editing ? handleSave : startEditing} />
                             <Buttons text={editing ? "Cancelar" : "Actualizar Contraseña"} onClick={editing ? handleCancel : () => {navigate('/recover/identify')}} />
                         </div>
                     </div>
                 </div>
-                <div className="flex min-w-0 flex-[2] flex-col gap-4">
-                    <div className="h-1/2 border-[1.5px] border-box border-[var(--app-border-color)] overflow-hidden rounded-xl">
+                <div className="flex min-w-0 flex-col gap-4 lg:flex-[2]">
+                    <div className="h-[24rem] border-[1.5px] border-box border-[var(--app-border-color)] overflow-hidden rounded-xl lg:h-1/2">
                     <SmallLists
                         name="Obras"
                         description="Obras que sigues."
@@ -228,7 +228,7 @@ export default function Profile() {
                         icon={<BookmarkBorderIcon sx={{ color: "var(--app-background-color)", fontSize: "26px" }} />}
                     />
                     </div>
-                    <div className="h-1/2 border-[1.5px] border-box border-[var(--app-border-color)] overflow-hidden rounded-xl">
+                    <div className="h-[24rem] border-[1.5px] border-box border-[var(--app-border-color)] overflow-hidden rounded-xl lg:h-1/2">
                     <SmallLists
                         name="Actividad"
                         description="Mis comentarios recientes."

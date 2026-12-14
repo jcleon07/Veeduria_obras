@@ -23,7 +23,7 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                     sx={{
                         width: '100%',
                         borderRadius: 2,
-                        gap: 3,
+                        gap: { xs: 1.5, sm: 3 },
                         transition: '0.3s',
                         borderBottom: '1.5px solid var(--app-list-border-color)',
                         '&:hover': {
@@ -40,7 +40,7 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                             {icon}
                         </Avatar>
                     </ListItemIcon>
-                    <div className="flex min-w-0 flex-1 flex-row gap-2 items-center">
+                    <div className="flex min-w-0 flex-1 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
                         <div className="min-w-0 flex-1">
                         <ListItemText 
                         primary={value.title}
@@ -54,11 +54,11 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                         }}
                         />
                         </div>
-                        <div className="flex min-w-0 flex-1 flex-col">
-                            <span className="pl-4 font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">
+                        <div className="flex min-w-0 flex-col sm:flex-1">
+                            <span className="font-space-mono sm:pl-4 text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">
                                 {value.primaryDescription}
                             </span>
-                            <span className="pl-4 font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">
+                            <span className="font-space-mono sm:pl-4 text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">
                                 {value.secondaryDescription}
                             </span>
                         </div>

@@ -4,6 +4,7 @@ import { type ChangeEvent, type ClipboardEvent, useRef, useState } from "react";
 import Buttons from "../../components/Buttons";
 import Button from '@mui/material/Button';
 import { passwordResetVerify } from "../../services/accountsServices";
+import { authCardClass, authMainClass } from "../../layout/authStyles";
 export default function VerifyCode() {
     const navigate = useNavigate();
     
@@ -65,8 +66,8 @@ export default function VerifyCode() {
     }
 
     return (
-        <main className="flex justify-center items-center h-screen w-full overflow-hidden">
-            <div className="flex justify-start flex-col flex-1 border-box max-w-200 h-130 border-[1.5px] border-[var(--app-border-color)] border-solid rounded-3xl p-1">
+        <main className={authMainClass}>
+            <div className={authCardClass}>
                 <div className="flex justify-start items-center flex-row">
                     <Button
                     onClick={() => navigate(-1)}
@@ -86,16 +87,16 @@ export default function VerifyCode() {
                         Atras
                     </Button>
                 </div>
-                <div className="flex flex-col items-center justify-center mt-10 gap-4">
+                <div className="flex flex-col items-center justify-center mt-6 sm:mt-10 gap-4">
                     <h1 className="font-space-mono text-[var(--app-font-color-primary)] text-[length:var(--app-font-size-second)] font-bold">
                         Verificar código
                     </h1>
-                    <h2 className="ml-3 text-[var(--app-font-color-primary)] font-space-mono text-[length:var(--app-font-size-third)] w-100 text-start">
+                    <h2 className="sm:ml-3 text-[var(--app-font-color-primary)] font-space-mono text-[length:var(--app-font-size-third)] w-full max-w-100 text-start">
                         Ingrese el código de verificación que se envió a su correo electrónico
                     </h2>
                 </div>
                 <div className="flex flex-col p-4">
-                    <form className="flex flex-row justify-center items-center w-full">
+                    <form className="flex flex-row flex-wrap justify-center items-center w-full">
                         {[...Array(6)].map((_, index) => (
                             <input
                                 key={index}

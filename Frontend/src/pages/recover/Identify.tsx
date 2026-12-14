@@ -6,6 +6,7 @@ import { useState } from "react";
 import {validateEmail}  from "../../utils/validate";
 import Button from '@mui/material/Button';
 import { passwordResetRequest } from "../../services/accountsServices";
+import { authCardClass, authMainClass } from "../../layout/authStyles";
 export default function Identify() {
     const navigate = useNavigate();
     const [email, setEmail] = useState('');
@@ -20,8 +21,8 @@ export default function Identify() {
         }
     }
     return (
-        <main className="flex justify-center items-center h-screen w-full overflow-hidden">
-            <div className="flex justify-start flex-col flex-1 border-box max-w-200 h-130 border-[1.5px] border-[var(--app-border-color)] border-solid rounded-3xl p-1">
+        <main className={authMainClass}>
+            <div className={authCardClass}>
                 <div className="flex justify-start items-center flex-row">
                     <Button
                     onClick={() => navigate(-1)}
@@ -41,16 +42,16 @@ export default function Identify() {
                         Atras
                     </Button>
                 </div>
-                <div className="flex flex-col mt-20 gap-4">
-                    <div className="flex flex-col items-center justify-center gap-4">
+                <div className="flex flex-col mt-6 sm:mt-20 gap-4">
+                    <div className="flex flex-col items-center justify-center gap-4 text-center sm:text-left">
                         <h1 className="font-space-mono text-[length:var(--app-font-size-second)] text-[var(--app-font-color-primary)] font-bold gap-1">
                             Recupera tu cuenta
                         </h1>
-                        <h2 className="ml-3 text-[var(--app-font-color-primary)] font-space-mono text-[length:var(--app-font-size-third)] w-100 text-start">
+                        <h2 className="sm:ml-3 text-[var(--app-font-color-primary)] font-space-mono text-[length:var(--app-font-size-third)] w-full max-w-100 text-start">
                             Ingrese su correo electrónico para enviarle un código de verificación.
                         </h2>
                     </div>
-                    <div className="mx-auto flex w-1/2 items-center justify-center">
+                    <div className="mx-auto flex w-full sm:w-1/2 items-center justify-center">
                         <InputBox placeholder="Ingrese su correo electrónico" label="email" type="email" maxLength={40} value={email} onChange={setEmail} 
                         onBlur={(email) => setEmailValido(validateEmail(email))} 
                         validate={emailValido !== false} 

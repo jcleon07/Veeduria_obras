@@ -11,6 +11,7 @@ import {validateEmail, validateEntry, validateEqual, validatePassword}  from "..
 import Button from '@mui/material/Button';
 import TermsDialog from "../components/TermsDialog";
 import { registerUser } from "../services/accountsServices";
+import { authCardClass, authMainClass } from "../layout/authStyles";
 
 export default function Register() {
     const navigate = useNavigate();
@@ -46,8 +47,8 @@ export default function Register() {
     };
 
     return (
-        <main className="flex justify-center items-center h-screen w-full overflow-hidden">
-            <div className="flex justify-start flex-col flex-1 border-box max-w-200 h-130 border-2 border-[var(--app-border-color)] border-solid rounded-3xl p-1">
+        <main className={authMainClass}>
+            <div className={authCardClass}>
                 <div className="flex justify-start items-center flex-row">
                     <Button
                     onClick={() => navigate(-1)}
@@ -77,42 +78,42 @@ export default function Register() {
                         </p>
                 </div>
                 <div className="flex flex-col gap-4 p-4">
-                    <div className= "flex flex-row w-full justify-center items-center gap-8">
-                        <div className="w-1/3">
+                    <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-start sm:justify-center sm:gap-8">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name="Nombre" label="name" placeholder="Ingrese su nombre" type="text" maxLength={40} value={name} onChange={setName}
                              onBlur={(name)=>setValidName(validateEntry(name))}
                              validate={validName !== false}
                              message = "Campo obligatorio"/>
                         </div>
-                        <div className="w-1/3">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name="Apellido" label="last-name" placeholder="Ingrese su apellido" type="text" maxLength={40} value={lastName} onChange={setLastName} 
                              onBlur={(lastName)=>setValidLastName(validateEntry(lastName))}
                              validate={validLastName !== false}
                              message = "Campo obligatorio"/>
                         </div>
                     </div>
-                    <div className= "flex flex-row justify-center items-center gap-8">
-                        <div className="w-1/3">
+                    <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-start sm:justify-center sm:gap-8">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name="Correo electrónico" label="email" placeholder="Ingrese su correo electrónico" type="email" maxLength={40} value={email} onChange={setEmail} 
                              onBlur={(email)=>setValidEmail(validateEmail(email))}
                              validate={validEmail !== false}
                              message = "Ingrese un email válido."/>
                         </div>
-                        <div className="w-1/3">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name="Confirmar correo" label="email" placeholder="Confirme su correo" type="email" maxLength={40} value={confirmEmail} onChange={setConfirmEmail} 
                             onBlur={(confirmEmail)=>setValidConfirmEmail(validateEqual(email, confirmEmail))}
                             validate={validConfirmEmail !== false}
                             message = "Email es distinto"/>
                         </div>
                     </div>
-                    <div className= "flex flex-row justify-center items-center gap-8">
-                        <div className="w-1/3">
+                    <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-start sm:justify-center sm:gap-8">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name="Contraseña" label="password" placeholder="Ingrese su contraseña" type="password" maxLength={40} value={password} onChange={setPassword} 
                             onBlur={(password)=>setValidPassword(validatePassword(password))}
                             validate={validPassword !== false}
                             message="Contraseña debe ser mayor a 10 caracteres, usar una mayuscula, un símbolo y un número como mínimo"/>
                         </div>
-                        <div className="w-1/3">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name="Confirmar contraseña" label="confirm-password" placeholder="Confirme su contraseña" type="password"  maxLength={40} value={confirmPassword} onChange={setConfirmPassword} 
                             onBlur={(confirmPassword)=>setValidConfirmPassword(validateEqual(password,confirmPassword))}
                             validate={validConfirmPassword !== false}
@@ -123,11 +124,11 @@ export default function Register() {
                         <FormGroup>
                             <FormControlLabel required control={<Checkbox checked={agreedToTerms} onClick={()=> setOpenTermsDialog(true)} sx={{color: 'var(--app-link-color)', '&.Mui-checked': {color: 'var(--app-link-color)',},}} />} 
                             label="Acepto los términos y condiciones"
-                            sx={{ '& .MuiFormControlLabel-label': { fontFamily: 'Space Mono', fontSize: 'var(--app-)', color: 'var(--app-link-color)', '&:hover': { fontWeight: 'bold' } } }}
+                            sx={{ '& .MuiFormControlLabel-label': { fontFamily: 'Space Mono', fontSize: 'var(--app-font-size-fourth)', color: 'var(--app-link-color)', '&:hover': { fontWeight: 'bold' } } }}
                             />
                         </FormGroup>
                     </div>
-                    <div className="flex flex-row justify-center items-center gap-4">
+                    <div className="flex flex-row flex-wrap justify-center items-center gap-4">
                         <Buttons text="Registrarse" onClick={handleRegister} size='45' />
                         <Buttons text="Cancelar" onClick={() => navigate('/')} size='45' />
                     </div>

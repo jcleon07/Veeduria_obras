@@ -5,6 +5,7 @@ import Buttons from "../components/Buttons";
 import { useState } from "react";
 import {validateEmail, validateEntry}  from "../utils/validate";
 import { useAuth } from "../hooks/useAuth";
+import { authCardClass, authMainClass } from "../layout/authStyles";
 
 export default function Login() {
     const navigate = useNavigate();
@@ -32,8 +33,8 @@ export default function Login() {
     };
     
     return (
-        <main className="flex justify-center items-center h-screen w-full overflow-hidden">
-            <div className="flex justify-center items-center flex-1 border-box max-w-200 h-130 border-[1.5px] border-[var(--app-border-color)] border-solid rounded-3xl p-1 bg-[var(--app-background-elements-color)]">
+        <main className={authMainClass}>
+            <div className={`${authCardClass} items-center justify-center`}>
                 <div>
                     <div className="flex flex-row items-center justify-center gap-2">
                         <img className="h-20 w-20 md:h-20 md:w-20" 
@@ -55,17 +56,17 @@ export default function Login() {
                         validate={passwordValido !== false}
                         message="Campo obligatorio."/>
                     </div>
-                    <div className="flex flex-row justify-center items-center p-2 gap-4">
+                    <div className="flex flex-row flex-wrap justify-center items-center p-2 gap-4">
                         <Buttons text="Iniciar sesión" onClick={handleLogin} size='45' />
                         <Buttons text="Cancelar" onClick={() => navigate('/')} size='45' />
                     </div>
                     <div className="flex flex-row justify-center items-center p-2 gap-4">
-                        <Link to="/recover/identify" className="text-center text-[var(--app-link-color)] font-space-mono text-[length: var(--app-font-size-third)] hover:underline hover:text-[var(--app-link-color)] hover:font-bold">
+                        <Link to="/recover/identify" className="text-center text-[var(--app-link-color)] font-space-mono text-[length:var(--app-font-size-third)] hover:underline hover:text-[var(--app-link-color)] hover:font-bold">
                             ¿Olvidaste tu contraseña?
                         </Link>
                     </div>
-                    <div className="flex flex-row justify-center items-center p-2 gap-4">
-                        <p className="text-center text-[var(--app-font-color-primary)] font-space-mono text-[length: var(--app-font-size-third)]">
+                    <div className="flex flex-col sm:flex-row justify-center items-center p-2 gap-2 sm:gap-4">
+                        <p className="text-center text-[var(--app-font-color-primary)] font-space-mono text-[length:var(--app-font-size-third)]">
                             ¿No tiene una cuenta?
                         </p>
                         <Buttons text="Registrarse" onClick={() => navigate('/register')} size='45' />

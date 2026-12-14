@@ -107,7 +107,7 @@ export default function WorksDashboard({ onUnfinishedCountChange }: WorksDashboa
             <div className="grid w-full min-w-0 gap-3">
                 <Box sx={{ width: '100%' }}>
                 <Box sx={{ borderBottom: 1, borderColor: 'var(--app-divider-color)' }}>
-                    <Tabs value={value} onChange={handleChange} aria-label="Estados de las obras">
+                    <Tabs value={value} onChange={handleChange} aria-label="Estados de las obras" variant="scrollable" allowScrollButtonsMobile>
                         {ACTIVE_STATUSES.map((status, index) => (
                             <Tab key={status} label={STATUS_LABELS[status]} {...a11yProps(index)} sx={tabSx} />
                         ))}
@@ -118,7 +118,7 @@ export default function WorksDashboard({ onUnfinishedCountChange }: WorksDashboa
                     const statusTotal = data.reduce((sum, slice) => sum + slice.value, 0);
                     return (
                         <CustomTabPanel key={status} value={value} index={index}>
-                        <div className="flex flex-row min-w-0 gap-3 sm:flex-col lg:flex-row">
+                        <div className="flex min-w-0 flex-col gap-3 lg:flex-row">
                         <section className="flex flex-[3] min-w-0 rounded-xl border border-[var(--app-border-color)] p-3">
                             <div className="flex w-full flex-col items-center gap-4 pt-2">
                                 {loadError ? (
@@ -137,16 +137,16 @@ export default function WorksDashboard({ onUnfinishedCountChange }: WorksDashboa
                                             series={[
                                                 {
                                                     data,
-                                                    innerRadius: 45,
-                                                    outerRadius: 125,
+                                                    innerRadius: '35%',
+                                                    outerRadius: '95%',
                                                     paddingAngle: 2,
                                                     cornerRadius: 3,
                                                     arcLabelMinAngle: 15,
                                                 },
                                             ]}
                                             hideLegend
-                                            width={300}
-                                            height={330}
+                                            height={300}
+                                            sx={{ width: '100%', maxWidth: 330 }}
                                         />
                                         <ul className="grid w-full max-w-xl grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
                                             {data.map((locality) => (

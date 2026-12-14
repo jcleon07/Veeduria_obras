@@ -27,6 +27,8 @@ import { useAuth } from "../hooks/useAuth";
 import { downloadSitePetition, downloadSiteSheet, type DownloadedFile } from "../services/documentsServices";
 import { blobErrorMessage, saveBlob } from "../utils/download";
 import { useCssVariables } from "../hooks/useCssVariables";
+import { formatDate } from "../utils/dates";
+import { formatCurrency } from "../utils/currency";
 
 const PROGRESS_COLOR_VARS = ["--app-accent-blue"];
 
@@ -299,40 +301,43 @@ export default function SingleWork() {
 
     const progressDates = progress.map((record) => new Date(record.recorded_at));
     const progressValues = progress.map((record) => record.physical_progress);
-    const latestProgress = progressValues[progressValues.length - 1] || 0;
+    // El historial viene del más antiguo al más reciente: el último es el registro vigente
+    const latestRecord = progress.length > 0 ? progress[progress.length - 1] : null;
     const ratingSummaryText =
         ratingSummary === null ? "Promedio: —"
         : ratingSummary.average === null ? "Sin calificaciones"
         : `Promedio: ${ratingSummary.average.toFixed(1)} (${ratingSummary.count})`;
     const commentItems = comments.map((comment) => ({
         id: comment.id,
-        name: `${comment.author_name} · ${new Date(comment.published_at).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" })}`,
+        name: `${comment.author_name} · ${formatDate(comment.published_at)}`,
         description: comment.text,
     }));
     const ratingItems = ratings.map((rating) => ({
         id: rating.id,
         name: `${rating.score} / 5`,
-        description: new Date(rating.created_at).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" }),
+        description: formatDate(rating.created_at),
     }));
     if (loading) return <p className="m-auto font-space-mono">Cargando obra...</p>;
     if (notFound || !obraDetails) return <p className="m-auto font-space-mono">No se encontró la obra.</p>;
 
     return (
-        <main className="flex h-screen min-h-0 w-full flex-col gap-4 overflow-hidden p-6">
-            <div className="flex min-h-0 flex-[2]">
-                <div className="flex min-h-0 flex-[6] box-border border-[1.5px] border-[var(--app-border-color)] rounded-2xl p-4 items-center">
+        // Móvil y tablet: Atrás/Opciones, encabezado, detalles, avance, calificaciones y comentarios, uno debajo de otro,
+        // y la página hace scroll. Escritorio (lg): el diseño de dos columnas que ocupa toda la pantalla.
+        <main className="flex h-full min-h-0 w-full flex-col gap-4 overflow-y-auto p-3 sm:p-6 lg:overflow-hidden">
+            <div className="flex shrink-0 flex-col-reverse gap-3 sm:flex-row lg:min-h-0 lg:flex-[2] lg:shrink">
+                <div className="flex min-h-0 min-w-0 flex-[6] box-border border-[1.5px] border-[var(--app-border-color)] rounded-2xl p-3 sm:p-4 items-center">
                     <Avatar
                     alt="Foto de perfil"
                     src={obraImage}
-                    sx={{ width: 110, height: 110, border: '1.5px solid var(--app-border-color)' }}
+                    sx={{ width: { xs: 72, sm: 110 }, height: { xs: 72, sm: 110 }, flexShrink: 0, border: '1.5px solid var(--app-border-color)' }}
                     />
-                    <div className="flex min-w-0 flex-1 flex-col gap-2 pl-4">
-                        <h2 className="font-space-mono text-[length:var(--app-font-size-second)] text-[var(--app-font-color-primary)] font-bold">{obraDetails.name}</h2>
+                    <div className="flex min-w-0 flex-1 flex-col gap-2 pl-3 sm:pl-4">
+                        <h2 className="break-words font-space-mono text-[length:var(--app-font-size-second)] text-[var(--app-font-color-primary)] font-bold">{obraDetails.name}</h2>
                         <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">{obraDetails.description}</p>
                         <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">{STATUS_LABELS[obraDetails.status]}</p>
                     </div>
                 </div>
-                <div className="flex flex-[2] flex-row gap-4 items-start justify-end p-2">
+                <div className="flex flex-row items-start justify-between gap-4 sm:flex-[2] sm:justify-end sm:p-2">
                 <Button
                 onClick={() => navigate(-1)}
                 sx={{
@@ -427,11 +432,11 @@ export default function SingleWork() {
                 />
                 </div>
             </div>
-            <div className="flex min-h-0 min-w-0 flex-[7] gap-4">
-                <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
-                    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto rounded-2xl border-[1.5px] border-[var(--app-border-color)] p-4">
+            <div className="flex min-w-0 shrink-0 flex-col gap-4 lg:min-h-0 lg:flex-[7] lg:shrink lg:flex-row">
+                <div className="flex min-w-0 flex-col gap-4 lg:min-h-0 lg:flex-1">
+                    <div className="flex flex-col gap-4 rounded-2xl border-[1.5px] border-[var(--app-border-color)] p-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
                         <section className="flex flex-col gap-3">
-                            <h2 className="font-space-mono text-[length:var(--app-font-size-third)] text-[varvar(--app-font-color-primary)] font-bold">Ubicación y cronograma</h2>
+                            <h2 className="font-space-mono text-[length:var(--app-font-size-third)] text-[var(--app-font-color-primary)] font-bold">Ubicación y cronograma</h2>
                             <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Localidad</dt>
@@ -439,15 +444,15 @@ export default function SingleWork() {
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Última actualización</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.last_data_update}</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{formatDate(obraDetails.last_data_update)}</dd>
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Fecha de inicio</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.start_date}</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{formatDate(obraDetails.start_date, "Sin definir")}</dd>
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Fecha de entrega</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.estimated_end_date}</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{formatDate(obraDetails.estimated_end_date, "Sin definir")}</dd>
                                 </div>
                             </dl>
                         </section>
@@ -460,28 +465,34 @@ export default function SingleWork() {
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Presupuesto</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{"$"+obraDetails.budget}</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{formatCurrency(obraDetails.budget, "Sin definir")}</dd>
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Constructora</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.contractor.name}</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.contractor?.name ?? "Sin definir"}</dd>
                                 </div>
                                 <div>
                                     <dt className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-tertiary)]">Vigencia del contrato</dt>
-                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{obraDetails.contractual_end_date}</dd>
+                                    <dd className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] font-medium">{formatDate(obraDetails.contractual_end_date, "Sin definir")}</dd>
                                 </div>
                             </dl>
                         </section>
                     </div>
-                    <section className="flex min-h-0 flex-1 flex-col gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] bg-[var(--app-background-color)] p-4 shadow-sm">
-                        <div className="flex items-center justify-between gap-1">
+                    <section className="flex flex-col gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] bg-[var(--app-background-color)] p-4 shadow-sm lg:min-h-0 lg:flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                             <div>
                                 <h2 className="font-space-mono text-[length:var(--app-font-size-third)] font-bold">Avance de la obra</h2>
                                 <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-tertiary)]">Progreso reportado por mes</p>
                             </div>
                             <div className="shrink-0 rounded-xl border border-[var(--app-accent-blue-soft)] bg-[var(--app-accent-blue-soft)] px-3 py-2 text-right">
-                                <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[var(--app-accent-blue)]">Último registro: {latestProgress}%</p>
-                                <p className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-accent-blue)]">12/11/2026</p>
+                                {latestRecord ? (
+                                    <>
+                                        <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[var(--app-accent-blue)]">Último registro: {latestRecord.physical_progress}%</p>
+                                        <p className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-accent-blue)]">{formatDate(latestRecord.recorded_at)}</p>
+                                    </>
+                                ) : (
+                                    <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[var(--app-accent-blue)]">Sin registros de avance</p>
+                                )}
                             </div>
                         </div>
                         <LineChart
@@ -513,8 +524,8 @@ export default function SingleWork() {
                         />
                     </section>
                 </div>
-                <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
-                    <div className="flex relative min-h-0 w-full flex-1 box-border border-[1.5px] border-[var(--app-border-color)] rounded-2xl overflow-hidden">
+                <div className="flex min-w-0 flex-col gap-4 lg:min-h-0 lg:flex-1">
+                    <div className="flex relative h-[24rem] w-full box-border lg:h-auto lg:min-h-0 lg:flex-1 border-[1.5px] border-[var(--app-border-color)] rounded-2xl overflow-hidden">
                         <SmallLists
                             name="Calificaciones"
                             description="Percepción de los ciudadanos."
@@ -522,13 +533,13 @@ export default function SingleWork() {
                             emptyMessage="Aún no hay calificaciones."
                             icon={<StarIcon sx={{ color: "var(--app-background-color)", fontSize: "26px" }} />}
                         />
-                        <div className="flex flex-col absolute shrink-0 right-4 top-4 rounded-xl border border-[var(--app-accent-green-soft)] bg-[var(--app-accent-green-soft)] p-4  text-right">
+                        <div className="flex flex-col absolute shrink-0 right-3 top-3 sm:right-4 sm:top-4 rounded-xl border border-[var(--app-accent-green-soft)] bg-[var(--app-accent-green-soft)] p-2 sm:p-4 text-right">
                             <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[var(--app-accent-green)]">
                                 {ratingSummaryText}
                             </p>
                         </div>
                     </div>
-                    <div className="flex relative min-h-0 min-w-0 w-full flex-1 box-border border-[1.5px] border-[var(--app-border-color)] rounded-2xl overflow-hidden">
+                    <div className="flex relative h-[24rem] min-w-0 w-full box-border lg:h-auto lg:min-h-0 lg:flex-1 border-[1.5px] border-[var(--app-border-color)] rounded-2xl overflow-hidden">
                         <SmallLists
                             name="Comentarios"
                             description="Opinión de los ciudadanos."
@@ -548,7 +559,7 @@ export default function SingleWork() {
                             )}
                             icon={<CommentIcon sx={{ color: "var(--app-background-color)", fontSize: "26px" }} />}
                         />
-                        <div className="flex flex-col right-4 absolute shrink-0 top-4 rounded-xl border border-[var(--app-accent-brown-soft)] bg-[var(--app-accent-brown-soft)] p-4  text-right">
+                        <div className="flex flex-col absolute shrink-0 right-3 top-3 sm:right-4 sm:top-4 rounded-xl border border-[var(--app-accent-brown-soft)] bg-[var(--app-accent-brown-soft)] p-2 sm:p-4 text-right">
                             <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[var(--app-accent-brown)]">
                                 Total: {commentsCount ?? "—"}
                             </p>

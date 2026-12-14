@@ -255,14 +255,14 @@ export default function ModerationDashboard({ onPendingCountChange }: Moderation
             <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col gap-3">
                 <Box sx={{ width: '100%', minHeight: 0, flex: 1, display: 'flex', flexDirection: 'column' }}>
                 <Box sx={{ borderBottom: 1, borderColor: 'var(--app-divider-color)' }}>
-                    <Tabs value={value} onChange={handleChange} aria-label="Moderación de reportes">
+                    <Tabs value={value} onChange={handleChange} aria-label="Moderación de reportes" variant="scrollable" allowScrollButtonsMobile>
                     <Tab label="Estadísticas" {...a11yProps(0)} sx={tabSx} />
                     <Tab label={`Pendientes${pending.count !== null ? ` (${pending.count})` : ""}`} {...a11yProps(1)} sx={tabSx} />
                     <Tab label="Resueltos" {...a11yProps(2)} sx={tabSx} />
                     </Tabs>
                 </Box>
                 <CustomTabPanel value={value} index={0}>
-                <div className="flex flex-row min-w-0 gap-3 sm:flex-col lg:flex-row">
+                <div className="flex min-w-0 flex-col gap-3 lg:flex-row">
                     <section className="flex min-h-0 flex-[3] flex-col gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] bg-[var(--app-background-color)] p-4 shadow-sm">
                         <div className="flex items-center justify-between gap-3">
                             <div>

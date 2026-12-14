@@ -7,6 +7,7 @@ import {validatePassword, validateEqual}  from "../../utils/validate";
 import Button from '@mui/material/Button';
 import { passwordResetConfirm } from "../../services/accountsServices";
 import { useAuth } from "../../hooks/useAuth";
+import { authCardClass, authMainClass } from "../../layout/authStyles";
 
 export default function NewPassword() {
     const navigate = useNavigate();
@@ -32,8 +33,8 @@ export default function NewPassword() {
     }
                 
     return (
-        <main className="flex justify-center items-center h-screen w-full overflow-hidden">
-            <div className="flex justify-start flex-col flex-1 border-box max-w-200 h-130 border-[1.5px] border-[var(--app-border-color)] border-solid rounded-3xl p-1">
+        <main className={authMainClass}>
+            <div className={authCardClass}>
                 <div className="flex justify-start items-center flex-row">
                     <Button
                     onClick={() => navigate(-1)}
@@ -57,11 +58,11 @@ export default function NewPassword() {
                     <h1 className="font-space-mono text-[var(--app-font-color-primary)] text-[length:var(--app-font-size-second)] font-bold mt-10">
                         Cambiar contraseña
                     </h1>
-                    <h2 className="ml-3 text-[var(--app-font-color-primary)] font-space-mono text-[length:var(--app-font-size-third)] mt-4 w-100 text-start">
+                    <h2 className="sm:ml-3 text-[var(--app-font-color-primary)] font-space-mono text-[length:var(--app-font-size-third)] mt-4 w-full max-w-100 text-start">
                         Ingrese la nueva contraseña que desea establecer para su cuenta
                     </h2>
                 </div>
-                <div className="flex flex-col mt-4 gap-4 w-1/2 mx-auto">
+                <div className="flex flex-col mt-4 gap-4 w-full sm:w-1/2 mx-auto">
                     <InputBox placeholder="Ingrese su nueva contraseña" label="password" type="password" maxLength={40} value={password} onChange={setPassword}
                         onBlur={(password)=>setValidPassword(validatePassword(password))}
                         validate={validPassword !== false}

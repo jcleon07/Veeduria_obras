@@ -62,7 +62,7 @@ export default function SmallLists({ name, description, values, onClick, icon, e
                 <h1 className="font-space-mono text-[length:var(--app-font-size-third)] font-bold text-[var(--app-font-color-primary)]">
                     {name}
                 </h1>
-                <h2 className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] w-100 text-start">
+                <h2 className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)] w-full max-w-100 pr-28 text-start sm:pr-0">
                     {description}
                 </h2>
             </div>

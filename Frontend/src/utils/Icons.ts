@@ -1,4 +1,5 @@
 import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import BookmarkIcon from '@mui/icons-material/Bookmark';
@@ -32,6 +33,7 @@ import DonutLargeIcon from '@mui/icons-material/DonutLarge';
 import FilterListAltIcon from '@mui/icons-material/FilterListAlt';
 export {
     MenuIcon,
+    CloseIcon,
     AccountCircleIcon,
     BookmarkBorderIcon,
     BookmarkIcon,

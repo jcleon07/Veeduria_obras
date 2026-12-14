@@ -56,38 +56,38 @@ export default function Works() {
     }));
 
     return (
-        <main className="flex flex-col h-screen w-full overflow-hidden gap-2 p-6">
-            <div className="flex min-h-0 flex-[3] flex-row items-center gap-4">
-                <div className="flex flex-[4] flex-col min-w-0 h-full flex-1 justify-center items-start border-box border-[1.5px] border-[var(--app-border-color)] rounded-2xl g-2 p-4">
-                    <div className="flex flex-[1]">
-                    <h1 className="h-1/3 font-space-mono text-[length:var(--app-font-size-second)] font-bold text-[var(--app-font-color-primary)]">
+        // Orden en todas las pantallas: título, tres cuadros informativos, búsqueda, lista y paginación.
+        // Móvil y tablet: todo apilado y la página hace scroll. Escritorio (lg): título y cuadros en una fila,
+        // y la lista ocupa el alto restante con su propio scroll.
+        <main className="flex h-full w-full flex-col gap-3 overflow-y-auto p-3 sm:p-6 lg:overflow-hidden">
+            <section className="flex shrink-0 flex-col gap-3 lg:flex-row lg:items-stretch">
+                <div className="flex min-w-0 flex-col justify-center gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] p-4 lg:flex-[4]">
+                    <h1 className="font-space-mono text-[length:var(--app-font-size-second)] font-bold text-[var(--app-font-color-primary)]">
                         Obras activas
                     </h1>
-                    </div>
-                    <div className="flex flex-[2]">
-                    <p className="h-2/3 font-space-mono text-[length:var(--app-font-size-fourth)] leading-relaxed text-[var(--app-font-color-secondary)]">
-                       Explora y descubre información relevante sobre cada obra, incluyendo detalles técnicos, ubicación y estado actual.  
+                    <p className="font-space-mono text-[length:var(--app-font-size-fourth)] leading-relaxed text-[var(--app-font-color-secondary)]">
+                        Explora y descubre información relevante sobre cada obra, incluyendo detalles técnicos, ubicación y estado actual.
                     </p>
-                    </div>
                 </div>
-                <div className="flex flex-[3] h-full flex-row gap-3 sm:ml-auto sm:justify-end">
+                <div className="grid min-w-0 grid-cols-3 gap-2 sm:gap-3 lg:flex-[3]">
                     <StatCard title={STATUS_LABELS.PLANNED} value={statusCounts?.PLANNED ?? null} accentColor="var(--app-accent-blue)" />
                     <StatCard title={STATUS_LABELS.IN_PROGRESS} value={statusCounts?.IN_PROGRESS ?? null} accentColor="var(--app-accent-green)" />
                     <StatCard title={STATUS_LABELS.SUSPENDED} value={statusCounts?.SUSPENDED ?? null} accentColor="var(--app-accent-amber)" />
                 </div>
-            </div>
-            <div className="flex flex-[2] shrink-0 p-1 items-center justify-center">
+            </section>
+            <div className="flex shrink-0 items-center justify-center">
                 <SearchBar filters={filters} onFiltersChange={handleFiltersChange} />
             </div>
-            <div className="flex min-h-0 flex-[10] border-box border-[1.5px] border-[var(--app-border-color)] rounded-2xl overflow-hidden">
+            {/* En móvil y tablet un alto mínimo para que la lista no quede aplastada; en lg llena el resto */}
+            <div className="flex min-h-[24rem] shrink-0 overflow-hidden rounded-2xl border-[1.5px] border-[var(--app-border-color)] lg:min-h-0 lg:flex-1 lg:shrink">
                 {loading
                     ? <p className="m-auto font-space-mono text-[var(--app-font-color-secondary)]">Cargando obras...</p>
                     : works.length === 0
                     ? <p className="m-auto font-space-mono text-[var(--app-font-color-secondary)]">No se encontraron obras con esos filtros.</p>
                     : <Lists values={listItems} onClick={(id) => navigate(`/works/${id}`, {state: id})}
-                    icon={<img src={WorkIcon} alt="Obras" style={{ width: '26px', height: '26px', filter: "brightness(0) invert(1)" }} />} />}
+                    icon={<img src={WorkIcon} alt="Obras" style={{ width: '26px', height: '26px', filter: "var(--app-avatar-img-filter)" }} />} />}
             </div>
-            <div className="flex flex-[1] shrink-0 p-1 items-center justify-end">
+            <div className="flex shrink-0 items-center justify-center p-1 sm:justify-end">
                 <Pagination page={page} count={totalPages} size="small" onChange={(_, value) => setPage(value)} />
             </div>
         </main>

@@ -148,8 +148,10 @@ export default function AddNewWork() {
     };
 
     return(
-        <main className="flex justify-center items-center h-screen w-full overflow-hidden">
-            <div className="flex justify-start flex-col flex-1 border-box max-w-300 h-170 border-2 border-[var(--app-border-color)] border-solid rounded-3xl p-1">
+        // Como Registro: en móvil sin cuadro, campos uno debajo del otro y la página hace scroll.
+        // Desde sm: el cuadro centrado, con el formulario de dos columnas y su propio scroll.
+        <main className="flex h-full w-full items-start justify-center overflow-y-auto sm:items-center sm:overflow-hidden sm:p-4">
+            <div className="flex w-full flex-col px-4 py-6 sm:h-170 sm:max-h-full sm:max-w-300 sm:flex-1 sm:rounded-3xl sm:border-[1.5px] sm:border-[var(--app-border-color)] sm:p-1">
                 <div className="flex justify-start items-center flex-row">
                     <Button
                     onClick={() => navigate(-1)}
@@ -178,24 +180,24 @@ export default function AddNewWork() {
                             Agrega una obra nueva
                         </p>
                 </div>
-                <div className="flex flex-col gap-4 p-4 flex-1 min-h-0 overflow-y-auto">
-                    <div className= "flex flex-row w-full justify-center items-center gap-8">
-                        <div className="w-1/3">
+                <div className="flex flex-col gap-4 py-4 sm:p-4 sm:flex-1 sm:min-h-0 sm:overflow-y-auto">
+                    <div className="flex w-full flex-col gap-4 sm:flex-row sm:justify-center sm:items-center sm:gap-8">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name="Nombre" label="name" placeholder="Ingrese nombre de la obra" type="text" maxLength={200} value={name} onChange={setName}
                             onBlur={(name)=>setValidName(validateEntry(name))}
                             validate = {validName !== false}
                             message = "Campo obligatorio"/>
                         </div>
-                        <div className="w-1/3">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name="Fuente de datos" label="data-source" placeholder="Ej: SECOP II, IDU" type="text" maxLength={200} value={dataSource} onChange={setDataSource}
                             onBlur={(value)=>setValidDataSource(validateEntry(value))}
                             validate = {validDataSource !== false}
                             message = "Campo obligatorio"/>
                         </div>
                     </div>
-                    <div className= "flex flex-row w-full justify-center">
+                    <div className="flex w-full flex-row justify-center">
                         {/* Mismo ancho que dos columnas w-1/3 + gap-8 de las demás filas */}
-                        <div className="w-[calc(66.667%_+_2rem)]">
+                        <div className="w-full sm:w-[calc(66.667%_+_2rem)]">
                             <InputBox name="Descripción" label="description" type="text" multiLine
                             placeholder="Agrega la descripción de la obra..." maxLength={400}
                             value={description} onChange={setDescription}
@@ -204,30 +206,30 @@ export default function AddNewWork() {
                             message="Campo obligatorio"/>
                         </div>
                     </div>
-                    <div className= "flex flex-row justify-center items-center gap-8">
-                        <div className="w-1/3">
+                    <div className="flex w-full flex-col gap-4 sm:flex-row sm:justify-center sm:items-center sm:gap-8">
+                        <div className="w-full sm:w-1/3">
                             <SelectBox name="Tipo" label="site-type" placeholder="Seleccione el tipo"
                             value={type} options={TYPE_OPTIONS}
                             onChange={(value) => setType(value as SiteType | "")}/>
                         </div>
-                        <div className="w-1/3">
+                        <div className="w-full sm:w-1/3">
                             <SelectBox name="Estado" label="site-status" placeholder="Seleccione el estado"
                             value={status} options={STATUS_OPTIONS}
                             onChange={(value) => setStatus(value as SiteStatus | "")}/>
                         </div>
                     </div>
-                    <div className= "flex flex-row justify-center items-center gap-8">
-                        <div className="w-1/3">
+                    <div className="flex w-full flex-col gap-4 sm:flex-row sm:justify-center sm:items-center sm:gap-8">
+                        <div className="w-full sm:w-1/3">
                             <SelectBox name="Geometría" label="site-geometry" placeholder="Seleccione punto o línea"
                             value={geometryKind} options={GEOMETRY_KIND_OPTIONS}
                             onChange={handleGeometryKindChange}/>
                         </div>
-                        <div className="w-1/3">
+                        <div className="hidden sm:block sm:w-1/3">
                         </div>
                     </div>
                     {coords.map((row, i) => (
-                        <div key={i} className="flex flex-row justify-center items-end gap-8">
-                            <div className="w-1/3">
+                        <div key={i} className="flex w-full flex-col gap-4 sm:flex-row sm:justify-center sm:items-end sm:gap-8">
+                            <div className="w-full sm:w-1/3">
                                 <InputBox
                                 name={geometryKind === "LINE" ? `Punto ${i + 1} - Latitud` : "Latitud"}
                                 label={`lat-${i}`}
@@ -239,7 +241,7 @@ export default function AddNewWork() {
                                 validate={row.lat === "" || validateLat(row.lat)}
                                 message="Latitud fuera de Bogotá"/>
                             </div>
-                            <div className="w-1/3">
+                            <div className="w-full sm:w-1/3">
                                 <InputBox
                                 name="Longitud"
                                 label={`lng-${i}`}
@@ -265,50 +267,50 @@ export default function AddNewWork() {
                             </Button>
                         </div>
                     )}
-                    <div className= "flex flex-row justify-center items-center gap-8">
-                        <div className="w-1/3">
+                    <div className="flex w-full flex-col gap-4 sm:flex-row sm:justify-center sm:items-center sm:gap-8">
+                        <div className="w-full sm:w-1/3">
                             <SelectBox name="Localidad" label="site-locality" placeholder="Seleccione la localidad"
                             value={localityId === "" ? "" : String(localityId)}
                             options={localities.map((l) => ({ value: String(l.id), label: l.name }))}
                             onChange={(value) => setLocalityId(value === "" ? "" : Number(value))}/>
                         </div>
-                        <div className="w-1/3">
+                        <div className="w-full sm:w-1/3">
                             <AutocompleteBox name="Entidad responsable" label="site-entity" placeholder="Busque por sigla o nombre"
                             options={entities} value={entity} onChange={setEntity}
                             getOptionLabel={(e) => `${e.acronym} - ${e.name}`}/>
                         </div>
                     </div>
-                    <div className= "flex flex-row justify-center items-center gap-8">
-                        <div className="w-1/3">
+                    <div className="flex w-full flex-col gap-4 sm:flex-row sm:justify-center sm:items-center sm:gap-8">
+                        <div className="w-full sm:w-1/3">
                             <AutocompleteBox name="Contratista (opcional)" label="site-contractor" placeholder="Busque por nombre o NIT"
                             options={contractors} value={contractor} onChange={setContractor}
                             getOptionLabel={(c) => (c.tax_id ? `${c.name} (NIT ${c.tax_id})` : c.name)}/>
                         </div>
-                        <div className="w-1/3">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name="Presupuesto (opcional)" label="budget" placeholder="Ej: 1500000000" type="text" maxLength={16} value={budget} onChange={setBudget}
                             validate={budget === "" || validateBudget(budget)}
                             message="Solo números, sin puntos de miles (máx. 2 decimales)"/>
                         </div>
                     </div>
-                    <div className= "flex flex-row justify-center items-start gap-8">
-                        <div className="w-1/3">
+                    <div className="flex w-full flex-col gap-4 sm:flex-row sm:justify-center sm:items-start sm:gap-8">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name={status === "IN_PROGRESS" ? "Fecha de inicio" : "Fecha de inicio (opcional)"} label="start-date" type="date" value={startDate} onChange={setStartDate}
                             validate={!missingStartDate}
                             message="Obligatoria si la obra está en progreso"/>
                         </div>
-                        <div className="w-1/3">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name="Fin contractual (opcional)" label="contractual-end-date" type="date" value={contractualEndDate} onChange={setContractualEndDate}
                             validate={!endsBeforeStart(contractualEndDate)}
                             message="No puede ser anterior a la fecha de inicio"/>
                         </div>
                     </div>
-                    <div className= "flex flex-row justify-center items-start gap-8">
-                        <div className="w-1/3">
+                    <div className="flex w-full flex-col gap-4 sm:flex-row sm:justify-center sm:items-start sm:gap-8">
+                        <div className="w-full sm:w-1/3">
                             <InputBox name="Fin estimado (opcional)" label="estimated-end-date" type="date" value={estimatedEndDate} onChange={setEstimatedEndDate}
                             validate={!endsBeforeStart(estimatedEndDate)}
                             message="No puede ser anterior a la fecha de inicio"/>
                         </div>
-                        <div className="w-1/3">
+                        <div className="hidden sm:block sm:w-1/3">
                         </div>
                     </div>
                     {catalogError && (
@@ -324,7 +326,7 @@ export default function AddNewWork() {
                             {submitError}
                         </p>
                     )}
-                    <div className="flex flex-row justify-center items-center gap-4">
+                    <div className="flex flex-row flex-wrap justify-center items-center gap-4">
                         <Buttons text={submitting ? "Creando..." : "Crear obra"} onClick={handleSubmit} size='45' disabled={submitting} />
                         <Buttons text="Cancelar" onClick={() => navigate('/works')} size='45' />
                     </div>

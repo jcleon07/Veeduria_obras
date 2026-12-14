@@ -9,6 +9,7 @@
 
   --app-logo-filter: none;
   --app-icon-filter: invert(1) hue-rotate(180deg) saturate(0.5);
+  --app-avatar-img-filter: brightness(0) invert(1); /* imagen blanca sobre el Avatar oscuro */
   --app-font-family: "Space Mono", sans-serif;
 
   --app-background-color: #f9fafb;
@@ -80,6 +81,7 @@
 
   --app-logo-filter: invert(1) hue-rotate(180deg) saturate(0.5);
   --app-icon-filter: none;
+  --app-avatar-img-filter: brightness(0); /* el Avatar es blanco: imagen negra */
 
   --app-background-color: #0c0c0c;
   --app-background-elements-color: #161616;
@@ -202,6 +204,7 @@
 
   --app-logo-filter: invert(1) hue-rotate(180deg) saturate(0.5);
   --app-icon-filter: none;
+  --app-avatar-img-filter: brightness(0);
 
   --app-background-color: #000000;
   --app-background-elements-color: #000000;

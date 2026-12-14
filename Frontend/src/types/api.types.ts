@@ -120,9 +120,9 @@ export type SiteFilters = {
     page?: number;
 };
 export type SingleSite = SiteListItem & {
-    budget: number;
-    contractor: Contractor;
-    contractual_end_date: string;
+    budget: number | null;              // opcionales al crear la obra
+    contractor: Contractor | null;
+    contractual_end_date: string | null;
     description: string;
     geometry_kind: GeometryKind;
     geometry: Geometry;

@@ -31,3 +31,14 @@
     }
   }
 }
+
+@media (max-width: 639px) {
+  @layer components {
+    .search-bar {
+      height: 52px;
+      gap: 12px;
+      padding: 0 14px;
+      border-radius: 16px;
+    }
+  }
+}
