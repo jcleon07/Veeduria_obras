@@ -6,7 +6,7 @@ app_name = "participation"
 
 urlpatterns = [
     path("sites/<int:pk>/rating/", views.SiteRatingSummaryView.as_view(), name="site-rating"),
-    path("sites/<int:pk>/ratings/", views.SiteRatingCreateView.as_view(), name="site-rating-create"),
+    path("sites/<int:pk>/ratings/", views.SiteRatingView.as_view(), name="site-ratings"),
     path("sites/<int:pk>/comments/", views.SiteCommentView.as_view(), name="site-comments"),
     path("sites/<int:pk>/subscription/", views.SiteSubscriptionView.as_view(), name="site-subscription"),
     path("comments/<int:pk>/", views.CommentView.as_view(), name="comment-detail"),

@@ -157,3 +157,20 @@ export type SiteCreate = {
     estimated_end_date?: string | null;
     contractor?: number | null; 
 };
+// Una calificación de una obra (participation). No incluye quién calificó.
+export type SiteRating = {
+    id: number;
+    score: number;          // entero de 0 a 5
+    created_at: string;
+};
+export type SiteAverage = {
+    average: number | null;
+    count: number;
+}
+export type SiteComment = {
+    id: number;
+    author_name: string;
+    text: string;
+    published_at: string;
+    is_mine: boolean;
+};

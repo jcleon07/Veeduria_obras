@@ -66,10 +66,27 @@ class SiteRatingSummaryView(APIView):
         return Response(RatingSummarySerializer(selectors.get_rating_summary(site)).data)
 
 
-class SiteRatingCreateView(APIView):
-    """POST sites/<id>/ratings/: rate a site (BR-01, BR-26)."""
+class SiteRatingView(ListAPIView):
+    """GET and POST sites/<id>/ratings/: public list of ratings, citizens rate (BR-01, BR-26).
 
-    permission_classes = [IsCitizen]
+    The list is not paginated, newest first, and only shows id, score and created_at:
+    it never says which citizen rated.
+    """
+
+    serializer_class = RatingSerializer
+    pagination_class = None
+    filter_backends = []
+
+    def get_permissions(self):
+        """Anyone reads; only citizens rate."""
+        if self.request.method in SAFE_METHODS:
+            return [AllowAny()]
+        return [IsCitizen()]
+
+    def get_queryset(self):
+        """Ratings of the site, newest first."""
+        site = _get_or_404(get_site, self.kwargs["pk"], SITE_NOT_FOUND)
+        return selectors.list_site_ratings(site)
 
     def post(self, request, pk):
         """Add a new rating."""

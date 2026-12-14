@@ -14,10 +14,10 @@ import WorkOptionsMenu from "../components/WorkOptionsMenu";
 import { StarIcon, CommentIcon, ArrowBackIosIcon, MoreVertIcon } from "../utils/Icons";
 import obraImage from "../assets/obras.jpg";
 
-import type { SingleSite, ProgressRecord } from "../types/api.types";
+import type { SingleSite, ProgressRecord, SiteRating, SiteAverage } from "../types/api.types";
 import { getSingleSite, geSiteProgress, deleteSites } from "../services/sitesServices";
 import { STATUS_LABELS } from "../utils/labels";
-
+import { getSiteRatings, getSitesAverage } from "../services/participationServices";
 
 export default function SingleWork() {
     const { id } = useParams();
@@ -36,6 +36,11 @@ export default function SingleWork() {
     const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [deleteError, setDeleteError] = useState<string | null>(null);
+    const [ratings, setRatings] = useState<SiteRating[]>([]);
+    // Promedio y total del backend (GET rating/). null mientras carga o si falló.
+    const [ratingSummary, setRatingSummary] = useState<SiteAverage | null>(null);
+    // Cambia después de calificar para volver a pedir el promedio
+    const [ratingSummaryVersion, setRatingSummaryVersion] = useState(0);
 
     const handleDelete = async () => {
         setDeleting(true);
@@ -80,9 +85,44 @@ export default function SingleWork() {
         return () => { ignore = true; };
     }, [siteId]);
 
+    useEffect(() => {
+        let ignore = false;
+        getSiteRatings(siteId)
+            .then((data) => { if (!ignore) setRatings(data); })
+            .catch((error) => {
+                if (!ignore) {
+                    console.error("Error fetching ratings data:", error);
+                    setRatings([]); // no dejar las calificaciones de otra obra
+                }
+            });
+        return () => { ignore = true; };
+    }, [siteId]);
+
+    useEffect(() => {
+        let ignore = false;
+        getSitesAverage(siteId)
+            .then((data) => { if (!ignore) setRatingSummary(data); })
+            .catch((error) => {
+                if (!ignore) {
+                    console.error("Error fetching average rating:", error);
+                    setRatingSummary(null); // no dejar el promedio de otra obra
+                }
+            });
+        return () => { ignore = true; };
+    }, [siteId, ratingSummaryVersion]);
+
     const progressDates = progress.map((record) => new Date(record.recorded_at));
     const progressValues = progress.map((record) => record.physical_progress);
     const latestProgress = progressValues[progressValues.length - 1] || 0;
+    const ratingSummaryText =
+        ratingSummary === null ? "Promedio: —"
+        : ratingSummary.average === null ? "Sin calificaciones"
+        : `Promedio: ${ratingSummary.average.toFixed(1)} (${ratingSummary.count})`;
+    const ratingItems = ratings.map((rating) => ({
+        id: rating.id,
+        name: `${rating.score} / 5`,
+        description: new Date(rating.created_at).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" }),
+    }));
     if (loading) return <p className="m-auto font-space-mono">Cargando obra...</p>;
     if (notFound || !obraDetails) return <p className="m-auto font-space-mono">No se encontró la obra.</p>;
 
@@ -150,7 +190,15 @@ export default function SingleWork() {
                 onConfirm={handleDelete}
                 onClose={() => setOpenDeleteDialog(false)}
                 />
-                <RatingDialog open={openRatingDialog} onClose={() => setOpenRatingDialog(false)} />
+                <RatingDialog
+                open={openRatingDialog}
+                siteId={siteId}
+                onClose={() => setOpenRatingDialog(false)}
+                onRated={(created) => {
+                    setRatings((prev) => [created, ...prev]); // la más reciente primero, como el backend
+                    setRatingSummaryVersion((version) => version + 1); // volver a pedir el promedio
+                }}
+                />
                 <CommentDialog open={openCommentDialog} onClose={() => setOpenCommentDialog(false)} />
                 </div>
             </div>
@@ -245,19 +293,21 @@ export default function SingleWork() {
                         <SmallLists
                             name="Calificaciones"
                             description="Percepción de los ciudadanos."
-                            values={[0, 1, 2, 3, 4, 5, 6]}
+                            values={ratingItems}
                             onClick={() => {}}
                             icon={<StarIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
                         />
                         <div className="flex flex-col absolute shrink-0 right-4 top-4 rounded-xl bg-[rgba(46,111,64,0.1)] p-4  text-right">
-                            <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[rgba(46,111,64,1)]">Promedio: 3.5</p>
+                            <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[rgba(46,111,64,1)]">
+                                {ratingSummaryText}
+                            </p>
                         </div>
                     </div>
                     <div className="flex relative min-h-0 min-w-0 w-full flex-1 box-border border-[1.5px] border-[var(--app-border-color)] rounded-2xl overflow-hidden">
                         <SmallLists
                             name="Comentarios"
                             description="Opinión de los ciudadanos."
-                            values={[0, 1, 2, 3, 4, 5, 6]}
+                            values={[]}
                             onClick={() => {}}
                             icon={<CommentIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
                         />

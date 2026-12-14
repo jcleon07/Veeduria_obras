@@ -184,8 +184,8 @@ export default function Profile() {
                     <SmallLists
                         name="Obras"
                         description="Tus obras guardadas."
-                        values={[0, 1, 2, 3, 4, 5, 6]}
-                        onClick={(value) => navigate(`/works/${value}`)}
+                        values={[]}
+                        onClick={() => null}
                         icon={<BookmarkBorderIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
                     />
                     </div>
@@ -193,8 +193,8 @@ export default function Profile() {
                     <SmallLists
                         name="Actividad"
                         description="Mi actividad reciente."
-                        values={[0, 1, 2, 3, 4, 5, 6]}
-                        onClick={(value) => navigate(`/petition/${value}`)}
+                        values={[]}
+                        onClick={() => null}
                         icon={<LibraryBooksIcon sx={{ color: "var(--app-icon-list-color)", fontSize: "26px" }} />}
                     />
                     </div>

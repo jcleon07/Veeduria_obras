@@ -46,31 +46,44 @@ class ParticipationTestCase(APITestCase):
 
 
 class RatingViewTests(ParticipationTestCase):
-    """GET rating/ and POST ratings/."""
+    """GET rating/, and GET and POST ratings/."""
 
     def test_citizen_rates_and_anyone_sees_the_average(self):
         """Two ratings of the same citizen count (BR-26)."""
-        self.post(url("site-rating-create", self.site.pk), self.ana, {"score": 5})
-        self.post(url("site-rating-create", self.site.pk), self.ana, {"score": 2})
+        self.post(url("site-ratings", self.site.pk), self.ana, {"score": 5})
+        self.post(url("site-ratings", self.site.pk), self.ana, {"score": 2})
         self.assertEqual(self.get(url("site-rating", self.site.pk)), {"average": 3.5, "count": 2})
 
     def test_only_citizens_rate(self):
         """Visitors and administrators get 403 (BR-01)."""
         for user in (None, self.admin):
-            self.post(url("site-rating-create", self.site.pk), user, {"score": 5}, expected=403)
+            self.post(url("site-ratings", self.site.pk), user, {"score": 5}, expected=403)
         self.assertFalse(Rating.objects.exists())
 
     def test_invalid_data(self):
         """Missing, not a number or out of range."""
         for data in ({}, {"score": "good"}, {"score": 6}):
             with self.subTest(data=data):
-                errors = self.post(url("site-rating-create", self.site.pk), self.ana, data, expected=400)
+                errors = self.post(url("site-ratings", self.site.pk), self.ana, data, expected=400)
                 self.assertIn("score", errors)
+
+    def test_anyone_lists_the_ratings_newest_first(self):
+        """Public list without pagination; it never says who rated."""
+        self.post(url("site-ratings", self.site.pk), self.ana, {"score": 5})
+        self.post(url("site-ratings", self.site.pk), self.pedro, {"score": 1})
+        other_site = make_site()
+        self.post(url("site-ratings", other_site.pk), self.ana, {"score": 3})
+
+        ratings = self.get(url("site-ratings", self.site.pk))
+        self.assertEqual([r["score"] for r in ratings], [1, 5])
+        self.assertEqual(set(ratings[0]), {"id", "score", "created_at"})
+        self.assertEqual(self.get(url("site-ratings", make_site().pk)), [])
 
     def test_missing_site(self):
         """The site must exist."""
         self.get(url("site-rating", 999999), expected=404)
-        self.post(url("site-rating-create", 999999), self.ana, {"score": 5}, expected=404)
+        self.get(url("site-ratings", 999999), expected=404)
+        self.post(url("site-ratings", 999999), self.ana, {"score": 5}, expected=404)
 
 
 class CommentViewTests(ParticipationTestCase):

@@ -6,10 +6,15 @@ import Divider from '@mui/material/Divider';
 import Avatar from '@mui/material/Avatar';
 import type { ReactNode } from "react";
 
+type ListValues = {
+    id: number;
+    name: string;
+    description: string;
+}
 type ListPetitionsProps = {
     name: string;
     description: string;
-    values: number[];
+    values: ListValues[];
     onClick:(value:number) => void;
     icon: ReactNode;
 };
@@ -30,8 +35,8 @@ export default function ListProfile({ name, description, values, onClick, icon}:
                 <List component="nav" aria-label="main mailbox folders" sx={{ width: '100%' }}>
                 {values.map((value) => (
                     <ListItemButton
-                    key={value}
-                    onClick={() => onClick(value)}
+                    key={value.id}
+                    onClick={() => onClick(value.id)}
                     sx={{
                         my:0.5,
                         mx: 2,
@@ -54,8 +59,8 @@ export default function ListProfile({ name, description, values, onClick, icon}:
                         </Avatar>
                     </ListItemIcon>
                     <ListItemText 
-                    primary={`Petición ${value}`}
-                    secondary={`Descripción de la petición ${value}`} 
+                    primary={value.name}
+                    secondary={value.description}
                     sx={{
                         '& .MuiListItemText-primary': {
                             fontFamily: 'Space Mono, monospace',

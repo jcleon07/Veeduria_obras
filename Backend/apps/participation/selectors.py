@@ -12,6 +12,11 @@ def get_rating_summary(site) -> dict:
     return summary
 
 
+def list_site_ratings(site) -> QuerySet[Rating]:
+    """Every rating of a site, newest first, without who sent it (BR-26)."""
+    return Rating.objects.filter(construction_site=site).order_by("-created_at", "-pk")
+
+
 def list_site_comments(site) -> QuerySet[Comment]:
     """Comments of a site, newest first. Reported ones stay visible (BR-30)."""
     return (
