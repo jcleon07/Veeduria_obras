@@ -59,8 +59,8 @@ export default function ListProfile({ name, description, values, onClick, icon}:
                         </Avatar>
                     </ListItemIcon>
                     <ListItemText 
-                    primary={value.name}
-                    secondary={value.description}
+                    primary={`Petición ${value}`}
+                    secondary={`Descripción de la petición ${value}`} 
                     sx={{
                         '& .MuiListItemText-primary': {
                             fontFamily: 'Space Mono, monospace',
