@@ -20,7 +20,7 @@ export default function CustomTabPanel(props: TabPanelProps) {
       className="flex h-full min-h-0 w-full min-w-0 flex-1 flex-col"
     >
       {value === index && 
-      <Box sx={{ width: "100%", minHeight: 0, flex: 1, display: "flex", flexDirection: "column", p: 3 }}>
+      <Box sx={{ width: "100%", minHeight: 0, flex: 1, display: "flex", flexDirection: "column", p: { xs: 1.5, sm: 3 } }}> {/* menos relleno en móvil */}
         {children}
       </Box>}
     </div>

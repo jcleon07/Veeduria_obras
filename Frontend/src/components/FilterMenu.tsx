@@ -15,6 +15,8 @@ type FilterMenuProps = {
     setAnchorEl: (value: null | HTMLElement) => void;
     filters: SiteFilters;
     onChange: (filters: SiteFilters) => void;
+    // El mapa no ordena sus resultados (el endpoint sites/map/ ignora "ordering"): ahí se oculta
+    showOrdering?: boolean;
 };
 
 // "" = sin filtro. Las obras finalizadas no se listan (el backend solo devuelve obras activas).
@@ -76,7 +78,7 @@ const menuItemSx = {
 const headingClass =
     "font-space-mono text-[length:var(--app-font-size-fourth)] font-bold text-[var(--app-font-color-primary)]";
 
-export default function FilterMenu({ anchorEl, setAnchorEl, filters, onChange }: FilterMenuProps) {
+export default function FilterMenu({ anchorEl, setAnchorEl, filters, onChange, showOrdering = true }: FilterMenuProps) {
     const [localities, setLocalities] = useState<Locality[]>([]);
 
     // Las localidades se piden una sola vez, cuando se monta la barra de búsqueda
@@ -87,6 +89,10 @@ export default function FilterMenu({ anchorEl, setAnchorEl, filters, onChange }:
             .catch((error) => console.error("Error fetching localities:", error));
         return () => { ignore = true; };
     }, []);
+
+    // Quita filtros y orden, pero conserva lo escrito en la barra de búsqueda
+    const hasFilters = [filters.status, filters.type, filters.locality, filters.ordering].some((value) => value !== undefined);
+    const clearFilters = () => onChange({ search: filters.search });
 
     return (
         <Popover
@@ -107,12 +113,23 @@ export default function FilterMenu({ anchorEl, setAnchorEl, filters, onChange }:
                 },
             }}
         >
-            <div className="flex items-center gap-2 pb-2">
-                <FilterListAltIcon sx={{ color: "var(--app-icon-color)", fontSize: "20px" }} />
-                <span className={headingClass}>Opciones de filtro</span>
+            <div className="flex items-center justify-between gap-4 pb-2">
+                <div className="flex items-center gap-2">
+                    <FilterListAltIcon sx={{ color: "var(--app-icon-color)", fontSize: "20px" }} />
+                    <span className={headingClass}>Opciones de filtro</span>
+                </div>
+                <button
+                    type="button" // está dentro del <form> de la barra: sin esto enviaría la búsqueda
+                    className="cursor-pointer rounded font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-link-color)] underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--app-link-color)] disabled:cursor-not-allowed disabled:no-underline disabled:opacity-50"
+                    onClick={clearFilters}
+                    disabled={!hasFilters}
+                >
+                    Limpiar filtros
+                </button>
             </div>
 
-            <div className="flex flex-row gap-4 pb-3">
+            {/* En móvil los campos se apilan para que el menú no se salga de la pantalla */}
+            <div className="flex flex-col gap-4 pb-3 sm:flex-row">
                 <div className="flex flex-col gap-1">
                     <h2 id="filter-locality" className={headingClass}>Localidad</h2>
                     <FormControl size="small">
@@ -136,7 +153,7 @@ export default function FilterMenu({ anchorEl, setAnchorEl, filters, onChange }:
                     </FormControl>
                 </div>
 
-                <div className="flex flex-col gap-1">
+                {showOrdering && <div className="flex flex-col gap-1">
                     <h2 id="filter-ordering" className={headingClass}>Ordenar por</h2>
                     <FormControl size="small">
                         <Select
@@ -155,10 +172,10 @@ export default function FilterMenu({ anchorEl, setAnchorEl, filters, onChange }:
                             ))}
                         </Select>
                     </FormControl>
-                </div>
+                </div>}
             </div>
 
-            <div className="flex flex-row gap-8">
+            <div className="flex flex-row flex-wrap gap-x-8 gap-y-2">
                 <div>
                     <h2 id="filter-status" className={headingClass}>Estado</h2>
                     <RadioGroup
