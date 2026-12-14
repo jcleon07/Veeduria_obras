@@ -722,7 +722,7 @@
         "budget": 74841600149,
         "start_date": "2021-12-02",
         "contractual_end_date": "2026-07-31",
-        "estimated_end_date": "2026-07-31",
+        "estimated_end_date": "2026-08-06",
         "physical_progress": 100,
         "locality": "Usaquén",
         "contractor_name": "Consorcio Vial Colombia 2021",
@@ -732,18 +732,20 @@
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
         "entity_petition_email": "atnciudadano@idu.gov.co",
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
-        "data_source": "idu.gov.co; SECOP II contrato IDU-1737-2021 (2026-12-12)",
-        "last_data_update": "2026-11-16",
+        "data_source": "idu.gov.co; SECOP II contrato IDU-1737-2021 (2026-12-12); bogota.gov.co",
+        "last_data_update": "2026-08-06",
         "verification_notes": [
           "Sin dato en las fuentes: contractor_tax_id",
           "Coordenadas aproximadas por intersección (100-500 m): verificar",
           "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
-          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update",
+          "Entregado el 2026-08-06 (bogota.gov.co)."
         ],
         "sources": [
           "https://www.idu.gov.co/page/grandes-proyectos",
-          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1737-2021, consultado el 2026-12-12"
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1737-2021, consultado el 2026-12-12",
+          "https://bogota.gov.co/en/node/309225"
         ],
         "loadable": true
       }
@@ -1154,12 +1156,12 @@
         "name": "Colegio San Francisco – Sede B (terminación)",
         "description": "Terminación de la obra del Colegio San Francisco sede B mediante el contrato de obra No. 372-2024 celebrado por RenoBo el 25-jul-2024; el plazo pasó de 8 a 19 meses y la entrega se aplazó hasta septiembre de 2026.",
         "type": "BUILDING",
-        "status": "IN_PROGRESS",
+        "status": "FINISHED",
         "budget": 15766680847,
         "start_date": "2024-08-30",
         "contractual_end_date": "2027-01-12",
         "estimated_end_date": "2027-01-12",
-        "physical_progress": 34.4,
+        "physical_progress": 100,
         "locality": "Ciudad Bolívar",
         "contractor_name": "Consorcio Nova Urbano RenoBo",
         "contractor_tax_id": "",
@@ -1168,8 +1170,8 @@
         "entity_address": "",
         "entity_petition_email": "",
         "entity_petition_url": "https://bogota.gov.co/sdqs/",
-        "data_source": "concejodebogota.gov.co; SECOP II contrato 372-2024 (2026-12-12); las2orillas.co",
-        "last_data_update": "2026-03-18",
+        "data_source": "concejodebogota.gov.co; SECOP II contrato 372-2024 (2026-12-12); las2orillas.co; bogota.gov.co",
+        "last_data_update": "2026-11-30",
         "verification_notes": [
           "Contratista: contratante: RenoBo",
           "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial",
@@ -1177,12 +1179,14 @@
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
           "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update",
           "Avance 34,4 % de la auditoría 2025 de la Contraloría, citada por prensa (fuente secundaria). Revisar si la obra está detenida.",
-          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Entregada por la SED el 2026-11-30 (bogota.gov.co); reemplaza el avance de 34,4 % de la auditoría 2025."
         ],
         "sources": [
           "https://concejodebogota.gov.co/obra-de-mas-de-21-000-millones-del-colegio-san-francisco-en-ciudad/cbogota/2026-06-16/142406.php",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato 372-2024, consultado el 2026-12-12",
-          "https://www.las2orillas.co/el-colegio-san-francisco-en-ciudad-bolivar-que-la-alcaldia-de-bogota-no-ha-podido-terminar/"
+          "https://www.las2orillas.co/el-colegio-san-francisco-en-ciudad-bolivar-que-la-alcaldia-de-bogota-no-ha-podido-terminar/",
+          "https://bogota.gov.co/mi-ciudad/educacion/2026-11/colegio-san-francisco-de-ciudad-bolivar-estrena-moderna-sede-en-bogota"
         ],
         "loadable": true
       }
@@ -1292,19 +1296,19 @@
       },
       "properties": {
         "name": "Calle 45 (Av. Francisco Miranda) entre carreras 5 y 7",
-        "description": "Obra de valorización (Acuerdo 25 de 1995). Calzada sur habilitada como hito en diciembre de 2026.",
+        "description": "Obra de valorización (Acuerdo 25 de 1995). Calzada sur habilitada como hito en diciembre de 2026. Contrato IDU-1771-2023.",
         "type": "ROAD",
         "status": "IN_PROGRESS",
-        "budget": "",
-        "start_date": "2024-10-26",
-        "contractual_end_date": "",
-        "estimated_end_date": "",
+        "budget": 15720241187,
+        "start_date": "2024-02-06",
+        "contractual_end_date": "2025-12-25",
+        "estimated_end_date": "2025-12-25",
         "physical_progress": "NO ENCONTRADO",
         "locality": "Chapinero",
-        "contractor_name": "",
+        "contractor_name": "Belzcon S.A.S.",
         "contractor_tax_id": "",
         "entity_acronym": "IDU",
-        "data_source": "calidad.idu.gov.co; bogota.gov.co",
+        "data_source": "calidad.idu.gov.co; bogota.gov.co; SECOP II contrato IDU-1771-2023 (2026-12-13)",
         "last_data_update": "2026-12-13",
         "entity_name": "Instituto de Desarrollo Urbano",
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
@@ -1312,11 +1316,13 @@
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
         "sources": [
           "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095",
-          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad",
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json"
         ],
         "verification_notes": [
           "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
-          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Contratista, valor, inicio y fin del contrato IDU-1771-2023 tomados de SECOP II el 2026-12-13."
         ],
         "loadable": true
       }
@@ -1339,27 +1345,29 @@
         "start_date": "2025-01-21",
         "contractual_end_date": "2027-01-14",
         "estimated_end_date": "2027-01-14",
-        "physical_progress": "NO ENCONTRADO",
+        "physical_progress": 80,
         "locality": "Usaquén",
         "contractor_name": "Consorcio Puente Epsilon",
         "contractor_tax_id": "",
         "entity_acronym": "IDU",
-        "data_source": "calidad.idu.gov.co; SECOP II contrato IDU-2314-2024 (2026-12-13)",
-        "last_data_update": "2026-12-13",
+        "data_source": "calidad.idu.gov.co; SECOP II contrato IDU-2314-2024 (2026-12-13); bogota.gov.co",
+        "last_data_update": "2026-11-16",
         "entity_name": "Instituto de Desarrollo Urbano",
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
         "entity_petition_email": "atnciudadano@idu.gov.co",
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
         "sources": [
           "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095",
-          "https://www.datos.gov.co/resource/jbjy-vk9h.json"
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-11/obras-puente-bicipeatonal-calle-112-con-carrera-9-bogota-llegan-80"
         ],
         "verification_notes": [
           "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
           "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
           "Estado 2024-2026 no verificado: no se puede cargar hasta confirmarlo.",
           "Contratista, valor, inicio y fin del contrato IDU-2314-2024 tomados de SECOP II (datos.gov.co, jbjy-vk9h) el 2026-12-13.",
-          "Estado IN_PROGRESS según SECOP: contrato vigente (fin 2027-01-14)."
+          "Estado IN_PROGRESS según SECOP: contrato vigente (fin 2027-01-14).",
+          "Avance de 80 % al 2026-11-16 (IDU vía bogota.gov.co)."
         ],
         "loadable": true
       }
@@ -1476,19 +1484,19 @@
       },
       "properties": {
         "name": "Andenes y ciclorrutas de la Autopista Norte entre calles 80 y 128B (costado oriental)",
-        "description": "Obra iniciada en diciembre de 2021 y entregada (lista de obras entregadas del IDU, diciembre de 2026). Atraviesa también Chapinero y Barrios Unidos.",
+        "description": "Obra iniciada en diciembre de 2021 y entregada (lista de obras entregadas del IDU, diciembre de 2026). Atraviesa también Chapinero y Barrios Unidos. Contrato IDU-1640-2019.",
         "type": "ROAD",
         "status": "FINISHED",
-        "budget": "",
-        "start_date": "",
-        "contractual_end_date": "",
-        "estimated_end_date": "",
+        "budget": 52083164364,
+        "start_date": "2019-12-31",
+        "contractual_end_date": "2024-09-23",
+        "estimated_end_date": "2024-09-23",
         "physical_progress": 100,
         "locality": "Usaquén",
-        "contractor_name": "",
+        "contractor_name": "Consorcio Autopista Norte",
         "contractor_tax_id": "",
         "entity_acronym": "IDU",
-        "data_source": "calidad.idu.gov.co; bogota.gov.co",
+        "data_source": "calidad.idu.gov.co; bogota.gov.co; SECOP II contrato IDU-1640-2019 (2026-12-13)",
         "last_data_update": "2026-12-13",
         "entity_name": "Instituto de Desarrollo Urbano",
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
@@ -1496,11 +1504,14 @@
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
         "sources": [
           "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095",
-          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad",
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
         ],
         "verification_notes": [
           "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
-          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Contratista, valor, inicio y fin del contrato IDU-1640-2019 tomados de SECOP II el 2026-12-13."
         ],
         "loadable": true
       }
@@ -1617,19 +1628,19 @@
       },
       "properties": {
         "name": "Extensión Av. Boyacá entre calles 170 y 183",
-        "description": "Obra iniciada en mayo de 2022; 98,05 % a diciembre de 2024; en la lista de obras entregadas.",
+        "description": "Obra iniciada en mayo de 2022; 98,05 % a diciembre de 2024; en la lista de obras entregadas. Contrato IDU-1777-2021.",
         "type": "ROAD",
         "status": "FINISHED",
-        "budget": "",
-        "start_date": "",
-        "contractual_end_date": "",
-        "estimated_end_date": "",
+        "budget": 76510433761,
+        "start_date": "2022-01-03",
+        "contractual_end_date": "2024-11-26",
+        "estimated_end_date": "2024-11-26",
         "physical_progress": 100,
         "locality": "Suba",
-        "contractor_name": "",
+        "contractor_name": "Consorcio Malla Vial Bogotá",
         "contractor_tax_id": "",
         "entity_acronym": "IDU",
-        "data_source": "calidad.idu.gov.co; bogota.gov.co",
+        "data_source": "calidad.idu.gov.co; bogota.gov.co; SECOP II contrato IDU-1777-2021 (2026-12-13)",
         "last_data_update": "2026-12-13",
         "entity_name": "Instituto de Desarrollo Urbano",
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
@@ -1637,11 +1648,14 @@
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
         "sources": [
           "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095",
-          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad",
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
         ],
         "verification_notes": [
           "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
-          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Contratista, valor, inicio y fin del contrato IDU-1777-2021 tomados de SECOP II el 2026-12-13."
         ],
         "loadable": true
       }
@@ -2160,30 +2174,33 @@
       },
       "properties": {
         "name": "Avenida El Tintal (Guayacanes) – Grupo 2",
-        "description": "En la lista de obras entregadas por el IDU (diciembre de 2026).",
+        "description": "En la lista de obras entregadas por el IDU (diciembre de 2026). Contrato IDU-1540-2018.",
         "type": "ROAD",
         "status": "FINISHED",
-        "budget": "",
-        "start_date": "",
-        "contractual_end_date": "",
-        "estimated_end_date": "",
+        "budget": 159500940667,
+        "start_date": "2018-12-27",
+        "contractual_end_date": "2024-04-26",
+        "estimated_end_date": "2024-04-26",
         "physical_progress": 100,
         "locality": "Kennedy",
-        "contractor_name": "",
+        "contractor_name": "Concay S.A.",
         "contractor_tax_id": "",
         "entity_acronym": "IDU",
-        "data_source": "bogota.gov.co",
+        "data_source": "bogota.gov.co; SECOP II contrato IDU-1540-2018 (2026-12-13)",
         "last_data_update": "2026-12-13",
         "entity_name": "Instituto de Desarrollo Urbano",
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
         "entity_petition_email": "atnciudadano@idu.gov.co",
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
         "sources": [
-          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad",
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
         ],
         "verification_notes": [
           "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
-          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Contratista, valor, inicio y fin del contrato IDU-1540-2018 tomados de SECOP II el 2026-12-13."
         ],
         "loadable": true
       }
@@ -2205,30 +2222,33 @@
       },
       "properties": {
         "name": "Avenida Alsacia (Guayacanes) – Grupo 3",
-        "description": "En la lista de obras entregadas por el IDU (diciembre de 2026).",
+        "description": "En la lista de obras entregadas por el IDU (diciembre de 2026). Contrato IDU-1539-2018.",
         "type": "ROAD",
         "status": "FINISHED",
-        "budget": "",
-        "start_date": "",
-        "contractual_end_date": "",
-        "estimated_end_date": "",
+        "budget": 166433618961,
+        "start_date": "2018-12-27",
+        "contractual_end_date": "2024-07-28",
+        "estimated_end_date": "2024-07-28",
         "physical_progress": 100,
         "locality": "Kennedy",
-        "contractor_name": "",
+        "contractor_name": "Consorcio Infraestructura Rover 009",
         "contractor_tax_id": "",
         "entity_acronym": "IDU",
-        "data_source": "bogota.gov.co",
+        "data_source": "bogota.gov.co; SECOP II contrato IDU-1539-2018 (2026-12-13)",
         "last_data_update": "2026-12-13",
         "entity_name": "Instituto de Desarrollo Urbano",
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
         "entity_petition_email": "atnciudadano@idu.gov.co",
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
         "sources": [
-          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad",
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
         ],
         "verification_notes": [
           "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
-          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Contratista, valor, inicio y fin del contrato IDU-1539-2018 tomados de SECOP II el 2026-12-13."
         ],
         "loadable": true
       }
@@ -2291,30 +2311,36 @@
       },
       "properties": {
         "name": "Ciclopuente de la Calle 80 con Av. Boyacá",
-        "description": "Entregado (lista de obras entregadas del IDU, diciembre de 2026).",
+        "description": "Entregado (lista de obras entregadas del IDU, diciembre de 2026). Contrato IDU-1807-2021.",
         "type": "ROAD",
         "status": "FINISHED",
-        "budget": "",
-        "start_date": "",
-        "contractual_end_date": "",
-        "estimated_end_date": "",
+        "budget": 24659215540,
+        "start_date": "2022-01-20",
+        "contractual_end_date": "2025-06-14",
+        "estimated_end_date": "2025-07-10",
         "physical_progress": 100,
         "locality": "Engativá",
-        "contractor_name": "",
+        "contractor_name": "CYG Ingeniería y Construcciones S.A.S.",
         "contractor_tax_id": "",
         "entity_acronym": "IDU",
-        "data_source": "bogota.gov.co",
-        "last_data_update": "2026-12-13",
+        "data_source": "bogota.gov.co; SECOP II contrato IDU-1807-2021 (2026-12-13)",
+        "last_data_update": "2025-07-10",
         "entity_name": "Instituto de Desarrollo Urbano",
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
         "entity_petition_email": "atnciudadano@idu.gov.co",
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
         "sources": [
-          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad",
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial",
+          "https://bogota.gov.co/alcalde-carlos-fernando-galan/alcalde-galan-entrega-puente-bicipeatonal-en-la-av-boyaca-de-bogota"
         ],
         "verification_notes": [
           "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
-          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Contratista, valor, inicio y fin del contrato IDU-1807-2021 tomados de SECOP II el 2026-12-13.",
+          "El IDU lo reporta entregado en junio de 2025; el contrato SECOP es el del puente peatonal al costado sur de la intersección Calle 80 con Av. Boyacá.",
+          "Entregado oficialmente el 2025-07-10 como puente bicipeatonal (bogota.gov.co, Infobae)."
         ],
         "loadable": true
       }
@@ -2371,30 +2397,34 @@
       },
       "properties": {
         "name": "Mejoras geométricas Autopista Norte en calles 146 y 166",
-        "description": "Entregadas (lista de diciembre de 2026). La Autopista es límite entre Usaquén y Suba.",
+        "description": "Entregadas (lista de diciembre de 2026). La Autopista es límite entre Usaquén y Suba. Contrato IDU-1646-2019.",
         "type": "ROAD",
         "status": "FINISHED",
-        "budget": "",
-        "start_date": "",
-        "contractual_end_date": "",
-        "estimated_end_date": "",
+        "budget": 51911687414,
+        "start_date": "2020-01-08",
+        "contractual_end_date": "2025-12-14",
+        "estimated_end_date": "2025-12-14",
         "physical_progress": 100,
         "locality": "Usaquén",
-        "contractor_name": "",
+        "contractor_name": "Consorcio Puentes Norte 2025",
         "contractor_tax_id": "",
         "entity_acronym": "IDU",
-        "data_source": "bogota.gov.co",
+        "data_source": "bogota.gov.co; SECOP II contrato IDU-1646-2019 (2026-12-13)",
         "last_data_update": "2026-12-13",
         "entity_name": "Instituto de Desarrollo Urbano",
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
         "entity_petition_email": "atnciudadano@idu.gov.co",
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
         "sources": [
-          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad",
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
         ],
         "verification_notes": [
           "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
-          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Contratista, valor, inicio y fin del contrato IDU-1646-2019 tomados de SECOP II el 2026-12-13.",
+          "El contrato incluye puentes peatonales de las estaciones Calle 142, Calle 146, Mazurén y Toberín; el IDU reporta hitos en Calle 146 (mayo 2024) y Toberín (marzo 2025)."
         ],
         "loadable": true
       }
@@ -2410,30 +2440,34 @@
       },
       "properties": {
         "name": "Calle 54 Sur entre carreras 88C y 89",
-        "description": "Entregada (lista de diciembre de 2026). Localidad y coordenadas inferidas de la nomenclatura.",
+        "description": "Entregada (lista de diciembre de 2026). Localidad y coordenadas inferidas de la nomenclatura. Contrato IDU-1668-2022.",
         "type": "ROAD",
         "status": "FINISHED",
-        "budget": "",
-        "start_date": "",
-        "contractual_end_date": "",
-        "estimated_end_date": "",
+        "budget": 7056644996,
+        "start_date": "2023-01-17",
+        "contractual_end_date": "2024-12-09",
+        "estimated_end_date": "2024-12-09",
         "physical_progress": 100,
         "locality": "Bosa",
-        "contractor_name": "",
+        "contractor_name": "Consorcio Prismer 11",
         "contractor_tax_id": "",
         "entity_acronym": "IDU",
-        "data_source": "bogota.gov.co",
+        "data_source": "bogota.gov.co; SECOP II contrato IDU-1668-2022 (2026-12-13)",
         "last_data_update": "2026-12-13",
         "entity_name": "Instituto de Desarrollo Urbano",
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
         "entity_petition_email": "atnciudadano@idu.gov.co",
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
         "sources": [
-          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad",
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
         ],
         "verification_notes": [
           "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
-          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Contratista, valor, inicio y fin del contrato IDU-1668-2022 tomados de SECOP II el 2026-12-13.",
+          "El IDU la reporta como obra completa 'Av. Primero de Mayo (calle 54 sur entre cra. 88c y cra. 89)' en noviembre de 2025."
         ],
         "loadable": true
       }
@@ -4206,6 +4240,2143 @@
           "Contratista, valor, inicio y fin del contrato 299-2026 CPS tomados de SECOP II (datos.gov.co, jbjy-vk9h) el 2026-12-13."
         ],
         "entity_name": "Fondo de Desarrollo Local de Teusaquillo (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.121,
+          4.574
+        ]
+      },
+      "properties": {
+        "name": "Puente vehicular San Agustín",
+        "description": "Construcción del puente San Agustín. Contrato IDU-1167-2023.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": 7863318028,
+        "start_date": "2023-05-15",
+        "contractual_end_date": "2024-10-31",
+        "estimated_end_date": "2024-10-31",
+        "physical_progress": 100,
+        "locality": "Rafael Uribe Uribe",
+        "contractor_name": "Consorcio Constructor PSA",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co; SECOP II contrato IDU-1167-2023 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato IDU-1167-2023 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Entregado en diciembre de 2024 según el IDU."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.105,
+          4.526
+        ]
+      },
+      "properties": {
+        "name": "Patio taller La Reforma (TransMilenio)",
+        "description": "Patio taller para 136 buses troncales en la Carrera 1 # 89A-40 Sur. Contrato IDU-1712-2020.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 169235688486,
+        "start_date": "2021-02-08",
+        "contractual_end_date": "2024-10-02",
+        "estimated_end_date": "2024-10-02",
+        "physical_progress": 100,
+        "locality": "Usme",
+        "contractor_name": "Pavimentos Colombia S.A.S.",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co; SECOP II contrato IDU-1712-2020 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial",
+          "https://bogota.gov.co/mi-ciudad/movilidad/como-avanza-el-patio-taller-la-reforma-en-la-localidad-de-usme"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato IDU-1712-2020 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Entregado a TransMilenio en diciembre de 2024 según el IDU."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.045,
+          4.754
+        ]
+      },
+      "properties": {
+        "name": "Reforzamiento del puente peatonal atirantado de acceso al Portal Norte (Calle 174)",
+        "description": "Reforzamiento estructural, rehabilitación y mantenimiento del puente atirantado, con nuevos baños y TransMiBici. Contrato IDU-1335-2023.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": 12389568183,
+        "start_date": "2023-06-14",
+        "contractual_end_date": "2025-10-10",
+        "estimated_end_date": "2025-10-10",
+        "physical_progress": 100,
+        "locality": "Usaquén",
+        "contractor_name": "Consorcio Majube",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co; SECOP II contrato IDU-1335-2023 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato IDU-1335-2023 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Entregado en diciembre de 2025 según el IDU. Es distinto del puente peatonal nuevo del Portal Norte."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.094,
+          4.7466
+        ]
+      },
+      "properties": {
+        "name": "Cicloparqueadero del Portal Suba (ampliación)",
+        "description": "Ampliación y mejoramiento del cicloparqueadero del Portal Suba. Contrato IDU-1641-2022.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 4245853609,
+        "start_date": "2023-01-27",
+        "contractual_end_date": "2024-09-23",
+        "estimated_end_date": "2024-09-23",
+        "physical_progress": 100,
+        "locality": "Suba",
+        "contractor_name": "Consorcio Ciclosuba",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co; SECOP II contrato IDU-1641-2022 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato IDU-1641-2022 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Entregado en febrero de 2025 según el IDU."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.066,
+            4.599
+          ],
+          [
+            -74.076,
+            4.603
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Revitalización del Eje Ambiental (Av. Jiménez) – Fase II",
+        "description": "Revitalización del Eje Ambiental entre la Carrera 1 Este y la Carrera 10, incluido el carril de TransMilenio. Contrato IDU-1686-2022.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": 21574667164,
+        "start_date": "2023-01-20",
+        "contractual_end_date": "2025-03-14",
+        "estimated_end_date": "2025-03-14",
+        "physical_progress": 100,
+        "locality": "La Candelaria",
+        "contractor_name": "Consorcio AG3-Obras",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co; SECOP II contrato IDU-1686-2022 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato IDU-1686-2022 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Entregado en agosto de 2024 según el IDU. Límite entre La Candelaria y Santa Fe."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0305,
+          4.6955
+        ]
+      },
+      "properties": {
+        "name": "Centro Fundacional de Usaquén (renovación de vías y andenes)",
+        "description": "Reconstrucción, regularización y adecuación de andenes y vías del Centro Fundacional. Contrato IDU-1720-2021.",
+        "type": "ROAD",
+        "status": "SUSPENDED",
+        "budget": 37923481398,
+        "start_date": "2021-12-06",
+        "contractual_end_date": "2025-01-23",
+        "estimated_end_date": "2025-01-23",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Usaquén",
+        "contractor_name": "Consorcio RGH 2021",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co; SECOP II contrato IDU-1720-2021 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-busca-destrabar-centro-fundacional-de-usaquen-con-licitacion",
+          "https://bogota.gov.co/mi-ciudad/movilidad/distrito-tomo-posesion-de-obras-centro-fundacional-de-usaquen-bogota"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato IDU-1720-2021 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "SUSPENDED: el contrato terminó sin cumplir el objeto; el IDU tomó posesión en marzo de 2025 y anunció nueva licitación."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0712,
+          4.61
+        ]
+      },
+      "properties": {
+        "name": "Modernización del Teatro Jorge Eliécer Gaitán",
+        "description": "Obra civil de modernización y adecuación del teatro (Carrera 7 # 22-47). Contrato 1431-2023.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 5538910631,
+        "start_date": "2023-09-19",
+        "contractual_end_date": "2024-11-18",
+        "estimated_end_date": "2024-11-18",
+        "physical_progress": 100,
+        "locality": "Santa Fe",
+        "contractor_name": "Consorcio Ingeniería AV",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDARTES",
+        "data_source": "SECOP II contrato 1431-2023 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato 1431-2023 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "FINISHED: SECOP reporta el contrato como terminado."
+        ],
+        "entity_name": "Instituto Distrital de las Artes",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0995,
+          4.668
+        ]
+      },
+      "properties": {
+        "name": "Nuevas edificaciones del Jardín Botánico José Celestino Mutis",
+        "description": "Construcción de nuevas edificaciones para el funcionamiento del Jardín Botánico. Contrato JBB-CTO-1002-2023.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 6316581063,
+        "start_date": "2023-07-17",
+        "contractual_end_date": "2024-12-13",
+        "estimated_end_date": "2024-12-13",
+        "physical_progress": 100,
+        "locality": "Engativá",
+        "contractor_name": "Consorcio Ikaros",
+        "contractor_tax_id": "",
+        "entity_acronym": "JBB",
+        "data_source": "SECOP II contrato JBB-CTO-1002-2023 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato JBB-CTO-1002-2023 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "FINISHED: SECOP reporta el contrato como terminado."
+        ],
+        "entity_name": "Jardín Botánico José Celestino Mutis",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.138,
+          4.564
+        ]
+      },
+      "properties": {
+        "name": "Torre 1 de la Unidad de Servicios de Salud Meissen (ampliación y reforzamiento)",
+        "description": "Adecuación, ampliación, reforzamiento y reordenamiento de la Torre 1 de la USS Meissen. Contrato 4865-2022.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 13479307231,
+        "start_date": "2022-04-26",
+        "contractual_end_date": "2024-02-16",
+        "estimated_end_date": "2024-02-16",
+        "physical_progress": 100,
+        "locality": "Ciudad Bolívar",
+        "contractor_name": "Consorcio Tower 1",
+        "contractor_tax_id": "",
+        "entity_acronym": "Subred Sur E.S.E.",
+        "data_source": "SECOP II contrato 4865-2022 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato 4865-2022 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "FINISHED: SECOP reporta el contrato como terminado."
+        ],
+        "entity_name": "Subred Integrada de Servicios de Salud Sur E.S.E. (con la Secretaría Distrital de Salud)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.052,
+          4.666
+        ]
+      },
+      "properties": {
+        "name": "Centro Felicidad (CEFE) Chapinero",
+        "description": "Construcción y dotación del Centro Felicidad en la Calle 82 con Carrera 11. Contrato 229 de 2019.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 105318324027,
+        "start_date": "2019-12-23",
+        "contractual_end_date": "2024-09-30",
+        "estimated_end_date": "2024-10-17",
+        "physical_progress": 100,
+        "locality": "Chapinero",
+        "contractor_name": "Consorcio El Retiro CC",
+        "contractor_tax_id": "",
+        "entity_acronym": "SCRD",
+        "data_source": "bogota.gov.co; SECOP II contrato 229 de 2019 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/centro-felicidad-chapinero-de-bogota-inaugurado-por-el-alcalde-galan"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato 229 de 2019 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Inaugurado el 2024-10-17 (bogota.gov.co, Infobae, Semana)."
+        ],
+        "entity_name": "Secretaría Distrital de Cultura, Recreación y Deporte",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.094,
+          4.736
+        ]
+      },
+      "properties": {
+        "name": "Casa de la Cultura de Suba",
+        "description": "Construcción de la Casa de la Cultura (Carrera 90 # 140-47), 610 m2. Contrato 903-2023CO.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 2766608255,
+        "start_date": "2024-01-22",
+        "contractual_end_date": "2025-08-01",
+        "estimated_end_date": "2025-08-07",
+        "physical_progress": 100,
+        "locality": "Suba",
+        "contractor_name": "Unión Temporal Cocon 2023",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Suba",
+        "data_source": "bogota.gov.co; SECOP II contrato 903-2023CO (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/gobierno/suba-tiene-nueva-casa-de-la-cultura-en-el-cumpleanos-487-de-bogota"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato 903-2023CO consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Entregada en agosto de 2025 (bogota.gov.co). Tuvo retrasos denunciados en 2025 (El Espectador)."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Suba (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.2,
+          4.25
+        ]
+      },
+      "properties": {
+        "name": "Parque Paz y Vida (Betania, Sumapaz)",
+        "description": "Estudios, diseños y construcción del parque en la Casona Llano Grande, centro poblado de Betania. Contrato COP-459-2023.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 3169225947,
+        "start_date": "2024-01-24",
+        "contractual_end_date": "2024-11-28",
+        "estimated_end_date": "2025-02-22",
+        "physical_progress": 100,
+        "locality": "Sumapaz",
+        "contractor_name": "Consorcio Arqing",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Sumapaz",
+        "data_source": "bogota.gov.co; SECOP II contrato COP-459-2023 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/gobierno/en-sumapaz-queda-actualmente-el-parque-rural-mas-grande-de-bogota"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato COP-459-2023 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Inaugurado el 2025-02-22 (bogota.gov.co) con inversión cercana a $4.500 millones. Coordenadas muy aproximadas."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Sumapaz (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.325,
+          4.073
+        ]
+      },
+      "properties": {
+        "name": "Cancha de fútbol once del Parque San Juan (predio Santa Isabel, Sumapaz)",
+        "description": "Estudios, diseños y construcción del Parque San Juan; incluye la cancha de fútbol once a 3.500 m. Contrato COP-705-2024.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 2802210816,
+        "start_date": "2025-02-11",
+        "contractual_end_date": "2026-06-23",
+        "estimated_end_date": "2026-06-23",
+        "physical_progress": 100,
+        "locality": "Sumapaz",
+        "contractor_name": "Consorcio SYA Sumapaz",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Sumapaz",
+        "data_source": "bogota.gov.co; SECOP II contrato COP-705-2024 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/gobierno/sumapaz-bogota-estrena-cancha-futbol-profesional-mas-alta-de-colombia"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato COP-705-2024 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Entregada según bogota.gov.co (2026). Coordenadas muy aproximadas."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Sumapaz (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.134,
+          4.639
+        ]
+      },
+      "properties": {
+        "name": "Nueva sede del colegio Eloísa Garzón (Colegio Marsella)",
+        "description": "Nueva sede para 1.060 estudiantes, de primera infancia a media.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2025-08-19",
+        "physical_progress": 100,
+        "locality": "Kennedy",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "SED",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/educacion/bogota-estrena-nuevo-colegio-publico-en-la-localidad-de-kennedy"
+        ],
+        "verification_notes": [
+          "Obra nueva; datos de fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Entregada el 2025-08-19 (bogota.gov.co). Contratista y valor no hallados en SECOP."
+        ],
+        "entity_name": "Secretaría de Educación del Distrito",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.096,
+          4.759
+        ]
+      },
+      "properties": {
+        "name": "Sede de primera infancia del colegio Bilbao (Fontanar del Río)",
+        "description": "Sede exclusiva para primera infancia con 12 aulas y 240 cupos.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-10-14",
+        "physical_progress": 100,
+        "locality": "Suba",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "SED",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/educacion/bogota-estrena-sede-colegio-bilbao-en-suba-para-primera-infancia-2026"
+        ],
+        "verification_notes": [
+          "Obra nueva; datos de fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Entregada el 2026-10-14 (bogota.gov.co); inversión de $16.363 millones en construcción y dotación (no es el valor del contrato)."
+        ],
+        "entity_name": "Secretaría de Educación del Distrito",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.108,
+          4.739
+        ]
+      },
+      "properties": {
+        "name": "Centro de Desarrollo Comunitario (CDC) Tibabuyes",
+        "description": "Jardín infantil, comedor comunitario, Centro Crecer, Centro Integrarte, teatro y sede local de la SDIS. Contrato 9409-2022.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 49951000000,
+        "start_date": "2023-01-24",
+        "contractual_end_date": "2026-02-27",
+        "estimated_end_date": "2025-10-27",
+        "physical_progress": 100,
+        "locality": "Suba",
+        "contractor_name": "Consorcio Alborada",
+        "contractor_tax_id": "",
+        "entity_acronym": "SDIS",
+        "data_source": "bogota.gov.co; SECOP II contrato 9409-2022 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/integracion-social/centro-de-desarrollo-comunitario-en-suba-beneficiara-1900-personas",
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json"
+        ],
+        "verification_notes": [
+          "Obra nueva; datos de fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Abrió en octubre de 2025 (bogota.gov.co); inversión superior a $55.000 millones. Contratista no hallado.",
+          "Contrato 9409-2022 de la SDIS en SECOP II (valor redondeado a millones en la consulta)."
+        ],
+        "entity_name": "Secretaría Distrital de Integración Social (con la Secretaría Distrital de Salud)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.112,
+          4.706
+        ]
+      },
+      "properties": {
+        "name": "Reforzamiento estructural de la Plaza Distrital de Mercado Quirigua (etapa 2)",
+        "description": "Reforzamiento estructural de la plaza de mercado. Contrato CO1.PCCNTR.5291236.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": 3183565273.89,
+        "start_date": "2024-11-05",
+        "contractual_end_date": "2025-12-15",
+        "estimated_end_date": "2025-12-15",
+        "physical_progress": 79,
+        "locality": "Engativá",
+        "contractor_name": "Construir Sersam IPES",
+        "contractor_tax_id": "",
+        "entity_acronym": "IPES",
+        "data_source": "bogota.gov.co; SECOP II contrato CO1.PCCNTR.5291236 (2026-12-13)",
+        "last_data_update": "2025-10-29",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/desarrollo-economico/avanza-modernizacion-de-la-plaza-distrital-de-mercado-quirigua"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato CO1.PCCNTR.5291236 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "79 % de avance al 2025-10-29 (IPES vía bogota.gov.co); no se halló el acta de terminación."
+        ],
+        "entity_name": "Instituto para la Economía Social",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.118,
+          4.613
+        ]
+      },
+      "properties": {
+        "name": "Reforzamiento estructural de la Plaza Distrital de Mercado Trinidad Galán (etapas 1 y 2)",
+        "description": "Reforzamiento estructural y cambio de cubierta de la plaza en el barrio Galán. Contrato CO1.PCCNTR.7119721.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": 3485493547,
+        "start_date": "2025-01-29",
+        "contractual_end_date": "2026-04-12",
+        "estimated_end_date": "2026-04-12",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Puente Aranda",
+        "contractor_name": "Unión Temporal Obras C&Z",
+        "contractor_tax_id": "",
+        "entity_acronym": "IPES",
+        "data_source": "bogota.gov.co; SECOP II contrato CO1.PCCNTR.7119721 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/desarrollo-economico/obras-reforzamiento-plaza-distrital-de-mercado-trinidad-galan-bogota"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato CO1.PCCNTR.7119721 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "El IPES reportó más de 50 % de avance; no se halló el acta de terminación."
+        ],
+        "entity_name": "Instituto para la Economía Social",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.04,
+          4.728
+        ]
+      },
+      "properties": {
+        "name": "Estación de bomberos Caobos Salazar B-13",
+        "description": "Construcción y adecuación de la estación de bomberos. Contrato UAECOB-CONTRATO-630-2025.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": 14952434852.58,
+        "start_date": "2025-11-11",
+        "contractual_end_date": "2027-05-10",
+        "estimated_end_date": "2027-05-10",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Usaquén",
+        "contractor_name": "Consorcio Obras Caobos MG",
+        "contractor_tax_id": "",
+        "entity_acronym": "UAECOB",
+        "data_source": "SECOP II contrato UAECOB-CONTRATO-630-2025 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato UAECOB-CONTRATO-630-2025 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "SECOP lo reporta 'En ejecución'. Coordenadas aproximadas por barrio."
+        ],
+        "entity_name": "Unidad Administrativa Especial Cuerpo Oficial de Bomberos de Bogotá",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.158,
+          4.547
+        ]
+      },
+      "properties": {
+        "name": "Corredores de movilidad sostenible y segura del entorno del Cable Potosí (PIRCAP)",
+        "description": "Estudios, diseños y obras de corredores urbanos del Proyecto Integral de Revitalización del Cable Aéreo de Potosí. Contrato 1736-2024.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": 40938839792,
+        "start_date": "2025-02-26",
+        "contractual_end_date": "2027-04-25",
+        "estimated_end_date": "2027-04-25",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Ciudad Bolívar",
+        "contractor_name": "Consorcio Movilidad Sostenible 003",
+        "contractor_tax_id": "",
+        "entity_acronym": "SDHT",
+        "data_source": "SECOP II contrato 1736-2024 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato 1736-2024 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "SECOP lo reporta 'En ejecución'."
+        ],
+        "entity_name": "Secretaría Distrital del Hábitat",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.083,
+          4.74
+        ]
+      },
+      "properties": {
+        "name": "Reforzamiento y construcción de la Unidad de Reacción Inmediata (URI) de Suba",
+        "description": "Reforzamiento y construcción de la URI de la localidad de Suba. Contrato SCJ-1814-2024.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": 12290833506,
+        "start_date": "2024-11-18",
+        "contractual_end_date": "2026-12-26",
+        "estimated_end_date": "2026-12-26",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Suba",
+        "contractor_name": "CSJT 42 - URIS",
+        "contractor_tax_id": "",
+        "entity_acronym": "SDSCJ",
+        "data_source": "SECOP II contrato SCJ-1814-2024 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato SCJ-1814-2024 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Contrato vigente en SECOP."
+        ],
+        "entity_name": "Secretaría Distrital de Seguridad, Convivencia y Justicia",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.105,
+          4.705
+        ]
+      },
+      "properties": {
+        "name": "Colegio Cardenal Luque (demolición y obra nueva)",
+        "description": "Demolición total, cerramiento y construcción de la nueva planta física del colegio. Contrato CO1.PCCNTR.5698810.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": 46606945073,
+        "start_date": "2024-03-01",
+        "contractual_end_date": "2027-11-14",
+        "estimated_end_date": "2027-11-14",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Engativá",
+        "contractor_name": "Consorcio Construmave 2026",
+        "contractor_tax_id": "",
+        "entity_acronym": "SED",
+        "data_source": "SECOP II contrato CO1.PCCNTR.5698810 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato CO1.PCCNTR.5698810 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Contrato vigente en SECOP. Coordenadas aproximadas."
+        ],
+        "entity_name": "Secretaría de Educación del Distrito",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.069,
+          4.5985
+        ]
+      },
+      "properties": {
+        "name": "Restauración de la Casona de La Candelaria (Calle 12 # 2-80)",
+        "description": "Adecuación funcional, restauración y reforzamiento estructural del inmueble de interés cultural en el barrio La Concordia. Contrato 9530-2025.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": 5665385895,
+        "start_date": "2025-10-20",
+        "contractual_end_date": "2027-02-19",
+        "estimated_end_date": "2027-02-19",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "La Candelaria",
+        "contractor_name": "Consorcio 2C Renacer Colonial",
+        "contractor_tax_id": "",
+        "entity_acronym": "SDIS",
+        "data_source": "SECOP II contrato 9530-2025 (2026-12-13)",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json"
+        ],
+        "verification_notes": [
+          "Obra nueva; contrato 9530-2025 consultado en SECOP II el 2026-12-13.",
+          "Coordenadas aproximadas; verificar en el visor del IDU o Mapas Bogotá.",
+          "Contrato vigente en SECOP."
+        ],
+        "entity_name": "Secretaría Distrital de Integración Social (con la Secretaría Distrital de Salud)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.083,
+          4.637
+        ]
+      },
+      "properties": {
+        "name": "Ampliación de la estación de TransMilenio Universidad Nacional (NQS)",
+        "description": "Ampliación de la estación en la troncal NQS.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2024-04-25",
+        "physical_progress": 100,
+        "locality": "Teusaquillo",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2024-04-25",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Habilitada el 2024-04-25 según el IDU; contrato de ampliación de estaciones no asociado individualmente."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.093,
+          4.612
+        ]
+      },
+      "properties": {
+        "name": "Ampliación de la estación de TransMilenio Ricaurte (NQS)",
+        "description": "Ampliación de la estación en la troncal NQS con Calle 13.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2024-06-20",
+        "physical_progress": 100,
+        "locality": "Los Mártires",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2024-06-20",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Habilitada el 2024-06-20 según el IDU."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.072,
+          4.693
+        ]
+      },
+      "properties": {
+        "name": "Ampliación de la estación de TransMilenio Puente Largo (Av. Suba)",
+        "description": "Ampliación de la estación en la troncal Suba.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2024-11-14",
+        "physical_progress": 100,
+        "locality": "Suba",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2024-11-14",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Habilitada el 2024-11-14 según el IDU."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.106,
+          4.577
+        ]
+      },
+      "properties": {
+        "name": "Ampliación de la estación de TransMilenio Olaya (Caracas Sur)",
+        "description": "Ampliación de la estación en la troncal Caracas.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2025-06-04",
+        "physical_progress": 100,
+        "locality": "Rafael Uribe Uribe",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2025-06-04",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Habilitada el 2025-06-04 según el IDU."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.088,
+          4.733
+        ]
+      },
+      "properties": {
+        "name": "Ampliación de la estación de TransMilenio La Campiña (Av. Suba)",
+        "description": "Vagón ampliado y vagón nuevo de la estación en la troncal Suba.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2025-12-19",
+        "physical_progress": 100,
+        "locality": "Suba",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2025-12-19",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Vagón ampliado el 2024-09-05 y vagón nuevo el 2025-12-19 según el IDU."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.065,
+          4.623
+        ]
+      },
+      "properties": {
+        "name": "Renovación de la zona perimetral del Parque Nacional",
+        "description": "Proyecto especial de conservación del espacio público perimetral del parque.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Santa Fe",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado en diciembre de 2024 según el IDU (sin día; se usa el último día del mes).",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0715,
+          4.6035
+        ]
+      },
+      "properties": {
+        "name": "Parque de Los Periodistas Gabriel García Márquez (conservación)",
+        "description": "Proyecto especial de conservación del parque y su entorno en la Av. Jiménez.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Santa Fe",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado en noviembre de 2024 según el IDU (sin día). Límite entre Santa Fe y La Candelaria.",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.077,
+            4.629
+          ],
+          [
+            -74.074,
+            4.635
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Conservación del Parkway (Teusaquillo)",
+        "description": "Proyecto especial de conservación del eje del Parkway.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Teusaquillo",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado en octubre de 2024 según el IDU (sin día).",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.07,
+            4.639
+          ],
+          [
+            -74.086,
+            4.645
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Calle 53 – intervención integral",
+        "description": "Intervención integral de la Av. Calle 53.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Teusaquillo",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregada en julio de 2024 según el IDU (sin día). Corredor entre Teusaquillo y Barrios Unidos.",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.133,
+          4.608
+        ]
+      },
+      "properties": {
+        "name": "Av. Ferrocarril del Sur – sector Las Delicias",
+        "description": "Proyecto especial de conservación de la Av. Ferrocarril del Sur.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Kennedy",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/bogota-cierra-el-ano-con-entregas-y-avances-en-infraestructura-vial",
+          "https://bogota.gov.co/en/node/237969"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Incluida en las entregas del IDU de 2024 (sin fecha exacta).",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0335,
+          4.6965
+        ]
+      },
+      "properties": {
+        "name": "Andenes del Parque Los Molinos (Usaquén)",
+        "description": "Rehabilitación del andén frente al parque Los Molinos.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Usaquén",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/obras-en-bogota-distrito-entrego-nuevos-andenes-en-parque-los-molinos",
+          "https://bogota.gov.co/en/node/237969"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregados en 2024 según el IDU (sin fecha exacta).",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.095,
+          4.75
+        ]
+      },
+      "properties": {
+        "name": "Parque Estructurante Lineal Ambiental – Unidad de Paisaje 3 (Suba)",
+        "description": "Parque lineal con senderos ecológicos, zonas recreativas e iluminación. Contrato IDRD-CTO-3144-2023.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 15664117699,
+        "start_date": "2023-10-09",
+        "contractual_end_date": "2025-12-29",
+        "estimated_end_date": "2026-02-13",
+        "physical_progress": 100,
+        "locality": "Suba",
+        "contractor_name": "Consorcio Parques SCE",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDRD",
+        "data_source": "bogota.gov.co; SECOP II contrato IDRD-CTO-3144-2023 (2026-12-13)",
+        "last_data_update": "2026-02-13",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/localidad-de-suba-en-bogota-recibio-el-parque-lineal-ambiental"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía y SECOP II (contrato IDRD-CTO-3144-2023).",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado el 2026-02-13; inversión total cercana a $18.448 millones. Contrato IDRD-CTO-3144-2023 (Consorcio Parques SCE)."
+        ],
+        "entity_name": "Instituto Distrital de Recreación y Deporte",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1205,
+          4.5755
+        ]
+      },
+      "properties": {
+        "name": "Parque Estructurante Santa Lucía – Fase II",
+        "description": "Sendero peatonal y obras que conectan los dos sectores del parque (código IDRD 18-073). Contrato IDRD-CTO-3330-2022.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 4825147473,
+        "start_date": "2023-03-21",
+        "contractual_end_date": "2025-12-28",
+        "estimated_end_date": "2026-02-21",
+        "physical_progress": 100,
+        "locality": "Rafael Uribe Uribe",
+        "contractor_name": "Consorcio Arqing Parques 2022",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDRD",
+        "data_source": "bogota.gov.co; SECOP II contrato IDRD-CTO-3330-2022 (2026-12-13)",
+        "last_data_update": "2026-02-21",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/alcaldia-de-bogota-e-idrd-entregan-la-fase-ii-del-parque-santa-lucia"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía y SECOP II (contrato IDRD-CTO-3330-2022).",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregada el 2026-02-21 (bogota.gov.co)."
+        ],
+        "entity_name": "Instituto Distrital de Recreación y Deporte",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.117,
+          4.584
+        ]
+      },
+      "properties": {
+        "name": "Renovación del Parque Pijaos",
+        "description": "Canchas sintéticas, estadio modernizado, iluminación LED y espacios recreativos.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2025-07-05",
+        "physical_progress": 100,
+        "locality": "Rafael Uribe Uribe",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDRD",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2025-07-05",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/bogota-renueva-el-parque-pijaos-en-localidad-de-rafael-uribe-uribe"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado el 2025-07-05; inversión superior a $3.000 millones (bogota.gov.co)."
+        ],
+        "entity_name": "Instituto Distrital de Recreación y Deporte",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1095,
+          4.6075
+        ]
+      },
+      "properties": {
+        "name": "Renovación del Parque El Jazmín",
+        "description": "Renovación integral: iluminación LED del coliseo y del campo deportivo, entre otras.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 908103056,
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2025-06-04",
+        "physical_progress": 100,
+        "locality": "Puente Aranda",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDRD",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2025-06-04",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/nueva-cancha-y-alumbrado-publico-del-parque-jazmin-al-sur-de-bogota"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado el 2025-06-04; inversión de $908.103.056 (bogota.gov.co)."
+        ],
+        "entity_name": "Instituto Distrital de Recreación y Deporte",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.119,
+          4.524
+        ]
+      },
+      "properties": {
+        "name": "Cancha sintética de fútbol 11 del Parque La Aurora",
+        "description": "Cambio total de grama, iluminación LED y mantenimiento del cerramiento.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-04-15",
+        "physical_progress": 100,
+        "locality": "Usme",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDRD",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-04-15",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/idrd-entrega-renovada-cancha-sintetica-parque-la-aurora-en-usme-bogota"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregada el 2026-04-15; inversión de $1.695 millones (bogota.gov.co)."
+        ],
+        "entity_name": "Instituto Distrital de Recreación y Deporte",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.148,
+          4.678
+        ]
+      },
+      "properties": {
+        "name": "Renovación del Parque La Lorena (barrio La Laguna)",
+        "description": "Parque renovado por Presupuestos Participativos.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 460780939,
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-07-10",
+        "physical_progress": 100,
+        "locality": "Fontibón",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Fontibón",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-07-10",
+        "sources": [
+          "https://bogota.gov.co/en/node/305636"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado el 2026-07-10; inversión de $460.780.939 (bogota.gov.co)."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Fontibón (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0505,
+          4.661
+        ]
+      },
+      "properties": {
+        "name": "Renovación del Parque Vecinal El Nogal",
+        "description": "Recuperación integral del parque, con zona infantil hecha con suelas recicladas.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-05-28",
+        "physical_progress": 100,
+        "locality": "Chapinero",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Chapinero",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-05-28",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/gobierno/de-18-mil-suelas-recicladas-un-parque-renovado-en-chapinero"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado el 2026-05-28; inversión total de $555 millones con aporte privado (bogota.gov.co)."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Chapinero (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.07,
+          4.644
+        ]
+      },
+      "properties": {
+        "name": "Renovación del Parque San Luis (Calle 60 # 18-50)",
+        "description": "Mejoramiento de diferentes zonas del parque de proximidad.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "2026-04-13",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-07-02",
+        "physical_progress": 100,
+        "locality": "Teusaquillo",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Teusaquillo",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-07-02",
+        "sources": [
+          "https://bogota.gov.co/en/node/305244"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Obras entre el 2026-04-13 y el 2026-07-02; inversión superior a $137 millones (bogota.gov.co)."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Teusaquillo (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.13,
+          4.575
+        ]
+      },
+      "properties": {
+        "name": "Renovación del Parque Urbanización San Carlos",
+        "description": "Mejoramiento de escenarios del parque.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-08-03",
+        "physical_progress": 100,
+        "locality": "Tunjuelito",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Tunjuelito",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-08-03",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/gobierno/renovacion-espacio-publico-parque-urbanizacion-san-carlos-en-bogota"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado el 2026-08-03; inversión de más de $1.595 millones (bogota.gov.co)."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Tunjuelito (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.099,
+          4.5
+        ]
+      },
+      "properties": {
+        "name": "Salón comunal del barrio Villa Alemania II",
+        "description": "Salón comunal de cuatro niveles. Contrato 693-2023- LP.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 2044800000,
+        "start_date": "2024-02-16",
+        "contractual_end_date": "2025-11-08",
+        "estimated_end_date": "2025-11-08",
+        "physical_progress": 100,
+        "locality": "Usme",
+        "contractor_name": "Consorcio Salones Usme",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Usme",
+        "data_source": "bogota.gov.co; SECOP II contrato 693-2023- LP (2026-12-13)",
+        "last_data_update": "2025-11-08",
+        "sources": [
+          "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+          "https://bogota.gov.co/mi-ciudad/gobierno/entrega-de-obras-en-usme-bogota-con-ruta-del-progreso-2025"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía y SECOP II (contrato 693-2023- LP).",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado en 2025 dentro de la 'Ruta del Progreso' (bogota.gov.co); inversión cercana a $2.800 millones."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Usme (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.113,
+          4.515
+        ]
+      },
+      "properties": {
+        "name": "Puente peatonal Monteblanco sobre la quebrada Yomasa",
+        "description": "Nuevo cruce peatonal sobre la quebrada Yomasa.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Usme",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Usme",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/gobierno/entrega-de-obras-en-usme-bogota-con-ruta-del-progreso-2025"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado en 2025 dentro de la 'Ruta del Progreso' (sin día).",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Usme (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.118,
+          4.53
+        ]
+      },
+      "properties": {
+        "name": "Puente peatonal Santa Librada Norte – La Sureña",
+        "description": "Nuevo puente que conecta Santa Librada Norte con La Sureña.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Usme",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Usme",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/gobierno/entrega-de-obras-en-usme-bogota-con-ruta-del-progreso-2025"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado en 2025 dentro de la 'Ruta del Progreso' (sin día).",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Usme (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.15,
+          4.56
+        ]
+      },
+      "properties": {
+        "name": "Salón comunal Juan José Rondón (renovación)",
+        "description": "Renovación de 397 m2 del salón comunal.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": 337000000,
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-03-04",
+        "physical_progress": 100,
+        "locality": "Ciudad Bolívar",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Ciudad Bolívar",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-03-04",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/gobierno/alcaldia-entrega-salon-comunal-renovado-en-ciudad-bolivar"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado el 2026-03-04; inversión de $337 millones (bogota.gov.co)."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Ciudad Bolívar (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.156,
+          4.555
+        ]
+      },
+      "properties": {
+        "name": "Segmento vial peatonal del barrio Villa Hermosa",
+        "description": "Recuperación de 311 metros carril y escaleras peatonales.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": 471905083,
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-09-02",
+        "physical_progress": 100,
+        "locality": "Ciudad Bolívar",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Ciudad Bolívar",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-09-02",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/localidades/bogota-mejora-vias-y-movilidad-en-villa-hermosa-en-ciudad-bolivar-2026"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado el 2026-09-02; inversión de $471.905.083 (bogota.gov.co)."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Ciudad Bolívar (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.145,
+          4.628
+        ]
+      },
+      "properties": {
+        "name": "Salón comunal Morabia II",
+        "description": "Nuevo salón comunal.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Kennedy",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Kennedy",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/gobierno/kennedy-estrena-nuevo-salon-comunal-con-inversion-de-dos-mil-millones"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado por la Alcaldía Local de Kennedy (bogota.gov.co, fecha de la nota no visible); inversión de dos mil millones.",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Kennedy (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.155,
+          4.645
+        ]
+      },
+      "properties": {
+        "name": "Salón comunal Valladolid",
+        "description": "Construcción del salón comunal.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Kennedy",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Kennedy",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/gobierno/kennedy-estrena-nuevo-salon-comunal-con-inversion-de-dos-mil-millones"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado en octubre de 2024 según la Alcaldía Local de Kennedy (sin día).",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Kennedy (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.096,
+          4.561
+        ]
+      },
+      "properties": {
+        "name": "Salón comunal del barrio Los Alpes",
+        "description": "Construcción del nuevo salón comunal.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "San Cristóbal",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL San Cristóbal",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/gobierno/nuevo-salon-comunal-para-el-barrios-los-alpes-en-el-sur-de-bogota"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado por la Alcaldía Local de San Cristóbal (bogota.gov.co, fecha de la nota no visible).",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de San Cristóbal (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.106,
+          4.564
+        ]
+      },
+      "properties": {
+        "name": "Jardín Infantil Las Lomas (renovación)",
+        "description": "Renovación del jardín infantil; parte de un proyecto de seis jardines.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-07-16",
+        "physical_progress": 100,
+        "locality": "Rafael Uribe Uribe",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "FDL Rafael Uribe",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-07-16",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/gobierno/avanza-la-renovacion-de-jardines-infantiles-en-rafael-uribe-uribe"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado el 2026-07-16 (bogota.gov.co)."
+        ],
+        "entity_name": "Fondo de Desarrollo Local de Rafael Uribe Uribe (Alcaldía Local)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.136,
+          4.572
+        ]
+      },
+      "properties": {
+        "name": "Jardín Infantil Afro Oshún de Colores (transformación)",
+        "description": "Transformación del jardín con enfoque afrocolombiano.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Tunjuelito",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "SDIS",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/integracion-social/2026-11/cultura-afrocolombiana-en-jardin-infantil-afro-oshun-de-colores-bogota"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Abierto en noviembre de 2026 (bogota.gov.co, sin día).",
+          "Fecha de entrega sin día exacto en la fuente: la fecha de fin queda sin dato."
+        ],
+        "entity_name": "Secretaría Distrital de Integración Social (con la Secretaría Distrital de Salud)",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.044,
+          4.73
+        ]
+      },
+      "properties": {
+        "name": "Bajo puente de la Calle 150 con Autopista Norte",
+        "description": "Recuperación de 810 m2 bajo el puente con comercio, iluminación y mobiliario.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-09-24",
+        "physical_progress": 100,
+        "locality": "Usaquén",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "DADEP",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-09-24",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/gobierno/bogota-transforma-bajo-puente-de-la-calle-150-con-autopista-norte"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado el 2026-09-24 (bogota.gov.co). Límite entre Usaquén y Suba."
+        ],
+        "entity_name": "Departamento Administrativo de la Defensoría del Espacio Público",
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.059,
+          4.648
+        ]
+      },
+      "properties": {
+        "name": "Bajo puente de la quebrada Las Delicias (Chapinero)",
+        "description": "Recuperación del espacio que conecta la quebrada Las Delicias con los Cerros.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": 613230386,
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-10-04",
+        "physical_progress": 100,
+        "locality": "Chapinero",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "DADEP",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-10-04",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/gobierno/quebrada-las-delicias-renueva-entorno-espacio-recuperado-en-bogota"
+        ],
+        "verification_notes": [
+          "Obra nueva verificada con fuentes oficiales de la Alcaldía.",
+          "Coordenadas aproximadas; verificar en Mapas Bogotá.",
+          "Entregado el 2026-10-04; inversión de $613.230.386 con varias entidades (bogota.gov.co)."
+        ],
+        "entity_name": "Departamento Administrativo de la Defensoría del Espacio Público",
         "loadable": true
       }
     }
