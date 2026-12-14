@@ -15,6 +15,7 @@ from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.permissions import SAFE_METHODS, AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from apps.accounts.permissions import IsAdministrator
@@ -131,6 +132,11 @@ class SiteDetailView(PublicReadAdminWriteMixin, RetrieveAPIView):
     PATCH  /api/v1/sites/<id>/  — update a site (administrator).
     DELETE /api/v1/sites/<id>/  — delete a site and everything related to it (administrator, BR-25)."""
     serializer_class = SiteDetailSerializer
+    throttle_scope = "site_detail"  # NFR_03: 60 queries per minute per user (or IP if anonymous)
+
+    def get_throttles(self):
+        # Only reading a site counts toward the limit; the administrator's writes do not.
+        return [ScopedRateThrottle()] if self.request.method in SAFE_METHODS else []
 
     def get_object(self):
         return _get_or_404(selectors.get_site_detail, self.kwargs["pk"], SITE_NOT_FOUND)

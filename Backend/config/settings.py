@@ -158,6 +158,9 @@ REST_FRAMEWORK = {
         "rest_framework.filters.SearchFilter",         # búsqueda por palabra (BR-18)
         "rest_framework.filters.OrderingFilter",       # ordenamiento (BR-19)
     ],
+    "DEFAULT_THROTTLE_RATES": {
+        "site_detail": "60/min",                       # NFR_03
+    },
 }
 
 # CSRF Nginx
