@@ -40,8 +40,9 @@ class Contractor(models.Model):
 class PublicEntity(models.Model):
     name = models.CharField(max_length=200)
     acronym = models.CharField(max_length=20, unique=True)
-    address = models.CharField(max_length=255)
-    petition_email = models.EmailField(max_length=254)
+    # Optional: a site can be loaded knowing only the entity's name (the petition needs the email).
+    address = models.CharField(max_length=255, blank=True)
+    petition_email = models.EmailField(max_length=254, blank=True)
     petition_url = models.URLField(max_length=255, null=True, blank=True)
 
     class Meta:
@@ -70,15 +71,18 @@ class ConstructionSite(models.Model):
     status = models.CharField(max_length=20, choices=Status.choices)
     geometry_kind = models.CharField(max_length=10, choices=GeometryKind.choices)
     geometry = models.JSONField()
-    budget =  models.DecimalField(max_digits=15, decimal_places=2)
+    # Budget, end dates, progress and contractor may be unknown in the public sources (shown as "Sin dato").
+    budget = models.DecimalField(max_digits=15, decimal_places=2, null=True, blank=True)
     start_date = models.DateField(null=True, blank=True)
-    contractual_end_date = models.DateField()
-    estimated_end_date = models.DateField()
-    physical_progress = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+    contractual_end_date = models.DateField(null=True, blank=True)
+    estimated_end_date = models.DateField(null=True, blank=True)
+    physical_progress = models.DecimalField(max_digits=5, decimal_places=2, default=0, null=True, blank=True)
     data_source = models.CharField(max_length=200)
     last_data_update = models.DateField()
     locality = models.ForeignKey(Locality, on_delete=models.PROTECT, related_name="sites")
-    contractor = models.ForeignKey(Contractor, on_delete=models.PROTECT, related_name="sites")
+    contractor = models.ForeignKey(
+        Contractor, on_delete=models.PROTECT, related_name="sites", null=True, blank=True
+    )
     responsible_entity = models.ForeignKey(PublicEntity, on_delete=models.PROTECT, related_name="sites")
 
     class Meta:
@@ -129,9 +133,9 @@ class ConstructionSite(models.Model):
         """BR-20: progress (%) the schedule expects on a date (default: today).
 
         Linear between start_date (0%) and contractual_end_date (100%).
-        None when the site has no start date.
+        None when the site has no start date or no contractual end date.
         """
-        if self.start_date is None:
+        if self.start_date is None or self.contractual_end_date is None:
             return None
         on = on or timezone.localdate()
         if on <= self.start_date:
@@ -148,7 +152,7 @@ class ConstructionSite(models.Model):
         None while nothing is planned yet (no start date, or the start date has not passed).
         """
         planned = self.planned_progress(on)
-        if not planned:
+        if not planned or self.physical_progress is None:
             return None
         return (self.physical_progress / planned).quantize(Decimal("0.01"))
 

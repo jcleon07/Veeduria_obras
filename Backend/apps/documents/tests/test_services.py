@@ -1,5 +1,6 @@
 from unittest.mock import patch
 
+from django.core.exceptions import ValidationError
 from django.test import TestCase
 
 from apps.documents import services
@@ -77,6 +78,18 @@ class CreateDocumentTests(TestCase):
         site = make_site(name="Vía <A> & B")
         _, content = services.create_petition(site=site, requester=user)
         self.assertTrue(content.startswith(b"%PDF"))
+
+    def test_petition_with_missing_site_data(self):
+        """The letter is written even if contractor, progress or end date are unknown."""
+        site = make_site(contractor=None, physical_progress=None, estimated_end_date=None)
+        _, content = services.create_petition(site=site, requester=self.ana)
+        self.assertTrue(content.startswith(b"%PDF"))
+
+    def test_petition_needs_the_entity_email(self):
+        """Without a petition email there is nowhere to send the letter."""
+        site = make_site(responsible_entity=make_entity(acronym="SIN", petition_email=""))
+        with self.assertRaises(ValidationError):
+            services.create_petition(site=site, requester=self.ana)
 
     def test_site_sheet(self):
         """The name starts with ficha and has no personal data."""

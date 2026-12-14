@@ -12,21 +12,24 @@ geometry ([longitude, latitude]) and these properties:
     description             required
     type                    required  ROAD | BUILDING
     status                  required  PLANNED | IN_PROGRESS | SUSPENDED | FINISHED
-    budget                  required  number, COP
-    start_date              optional  YYYY-MM-DD (required unless PLANNED)
-    contractual_end_date    required  YYYY-MM-DD
-    estimated_end_date      required  YYYY-MM-DD
-    physical_progress       optional  0-100, default 0 (100 requires FINISHED)
+    budget                  optional  number, COP
+    start_date              optional  YYYY-MM-DD (required when IN_PROGRESS, BR-15)
+    contractual_end_date    optional  YYYY-MM-DD
+    estimated_end_date      optional  YYYY-MM-DD
+    physical_progress       optional  0-100 (100 requires FINISHED); unknown -> no data
     locality                required  name or code of one of the 20 localities
-    contractor_name         required
+    contractor_name         optional
     contractor_tax_id       optional  NIT; empty if unknown (SECOP does not publish it for consortia)
     entity_acronym          required  e.g. IDU
     entity_name             required when the entity is new
-    entity_address          required when the entity is new
-    entity_petition_email   required when the entity is new
+    entity_address          optional
+    entity_petition_email   optional (without it the petition letter cannot be generated)
     entity_petition_url     optional
-    data_source             required  where the data comes from (BR-21)
+    data_source             required  where the data comes from (BR-21), max. 200 characters
     last_data_update        optional  YYYY-MM-DD, default today
+
+An optional value that is missing, empty or "NO ENCONTRADO" is stored as no data.
+Other properties (sources, verification_notes, loadable...) are ignored.
 """
 import unicodedata
 from dataclasses import dataclass, field
@@ -41,10 +44,15 @@ from .models import ConstructionSite, Contractor, GeometryKind, Locality, Public
 GEOMETRY_KIND_BY_TYPE = {"Point": GeometryKind.POINT, "LineString": GeometryKind.LINE}
 
 REQUIRED_PROPERTIES = [
-    "name", "description", "type", "status", "budget",
-    "contractual_end_date", "estimated_end_date", "locality",
-    "contractor_name", "entity_acronym", "data_source",
+    "name", "description", "type", "status", "locality", "entity_acronym", "data_source",
 ]
+
+# Values that mean "the source does not have this data".
+MISSING_VALUES = {"", "NO ENCONTRADO", "NO VERIFICADO"}
+
+
+def _is_missing(value):
+    return value is None or (isinstance(value, str) and value.strip().upper() in MISSING_VALUES)
 
 
 def _normalize(text):
@@ -54,7 +62,7 @@ def _normalize(text):
 
 
 def _parse_date(value, name):
-    if value in (None, ""):
+    if _is_missing(value):
         return None
     try:
         return date.fromisoformat(str(value))
@@ -63,6 +71,8 @@ def _parse_date(value, name):
 
 
 def _parse_decimal(value, name):
+    if _is_missing(value):
+        return None
     try:
         return Decimal(str(value))
     except (InvalidOperation, ValueError):
@@ -76,7 +86,7 @@ class SiteImportData:
     data_source: str
     physical_progress: Decimal
     last_data_update: date
-    contractor: dict = field(default_factory=dict)
+    contractor: dict | None = None
     entity: dict = field(default_factory=dict)
 
 
@@ -89,7 +99,7 @@ class SiteFeatureAdapter:
 
     def adapt(self) -> SiteImportData:
         props = self.properties
-        missing = [name for name in REQUIRED_PROPERTIES if props.get(name) in (None, "")]
+        missing = [name for name in REQUIRED_PROPERTIES if _is_missing(props.get(name))]
         if missing:
             raise ValidationError({name: "This property is required." for name in missing})
 
@@ -100,8 +110,8 @@ class SiteFeatureAdapter:
                 {"geometry": f"Only Point and LineString are supported (got {geometry.get('type')!r})."}
             )
 
-        progress = _parse_decimal(props.get("physical_progress", 0) or 0, "physical_progress")
-        if not Decimal("0") <= progress <= Decimal("100"):
+        progress = _parse_decimal(props.get("physical_progress"), "physical_progress")
+        if progress is not None and not Decimal("0") <= progress <= Decimal("100"):
             raise ValidationError({"physical_progress": "Must be between 0 and 100."})
         if progress == Decimal("100") and props["status"] != ConstructionSite.Status.FINISHED:
             raise ValidationError({"status": "A site at 100% must be FINISHED."})
@@ -113,10 +123,10 @@ class SiteFeatureAdapter:
             "status": props["status"],
             "geometry_kind": kind,
             "geometry": {"type": geometry["type"], "coordinates": geometry.get("coordinates")},
-            "budget": _parse_decimal(props["budget"], "budget"),
+            "budget": _parse_decimal(props.get("budget"), "budget"),
             "start_date": _parse_date(props.get("start_date"), "start_date"),
-            "contractual_end_date": _parse_date(props["contractual_end_date"], "contractual_end_date"),
-            "estimated_end_date": _parse_date(props["estimated_end_date"], "estimated_end_date"),
+            "contractual_end_date": _parse_date(props.get("contractual_end_date"), "contractual_end_date"),
+            "estimated_end_date": _parse_date(props.get("estimated_end_date"), "estimated_end_date"),
             "locality": self._find_locality(props["locality"]),
         }
         return SiteImportData(
@@ -124,16 +134,16 @@ class SiteFeatureAdapter:
             data_source=str(props["data_source"]).strip(),
             physical_progress=progress,
             last_data_update=_parse_date(props.get("last_data_update"), "last_data_update") or timezone.localdate(),
-            contractor={
+            contractor=None if _is_missing(props.get("contractor_name")) else {
                 "name": str(props["contractor_name"]).strip(),
-                "tax_id": str(props.get("contractor_tax_id") or "").strip() or None,
+                "tax_id": None if _is_missing(props.get("contractor_tax_id")) else str(props["contractor_tax_id"]).strip(),
             },
             entity={
                 "acronym": str(props["entity_acronym"]).strip(),
-                "name": props.get("entity_name"),
-                "address": props.get("entity_address"),
-                "petition_email": props.get("entity_petition_email"),
-                "petition_url": props.get("entity_petition_url") or None,
+                "name": _optional_text(props.get("entity_name")),
+                "address": _optional_text(props.get("entity_address")),
+                "petition_email": _optional_text(props.get("entity_petition_email")),
+                "petition_url": _optional_text(props.get("entity_petition_url")) or None,
             },
         )
 
@@ -148,11 +158,18 @@ class SiteFeatureAdapter:
         )
 
 
+def _optional_text(value):
+    return "" if _is_missing(value) else str(value).strip()
+
+
 def get_or_create_contractor(data):
     """Find the contractor by NIT or, when the file has none, by name.
 
     A contractor first loaded without NIT gets it when a later file brings it.
+    Returns None when the source does not name the contractor.
     """
+    if not data:
+        return None
     name, tax_id = data["name"], data["tax_id"]
     if tax_id:
         contractor = Contractor.objects.filter(tax_id=tax_id).first()
@@ -175,11 +192,8 @@ def get_or_create_entity(data):
     entity = PublicEntity.objects.filter(acronym=data["acronym"]).first()
     if entity is not None:
         return entity
-    missing = [key for key in ("name", "address", "petition_email") if not data.get(key)]
-    if missing:
-        raise ValidationError(
-            {f"entity_{key}": "Required because this entity does not exist yet." for key in missing}
-        )
+    if not data.get("name"):
+        raise ValidationError({"entity_name": "Required because this entity does not exist yet."})
     entity = PublicEntity(**data)
     entity.full_clean()
     entity.save()

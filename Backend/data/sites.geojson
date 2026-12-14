@@ -42,12 +42,12 @@
           "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)"
         ],
-        "loadable": true,
         "sources": [
           "https://www.idu.gov.co/page/avenida-68",
           "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-345-2020, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -91,12 +91,12 @@
           "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)"
         ],
-        "loadable": true,
         "sources": [
           "https://www.idu.gov.co/page/avenida-68",
           "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-346-2020, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -140,12 +140,12 @@
           "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)"
         ],
-        "loadable": true,
         "sources": [
           "https://www.idu.gov.co/page/avenida-68",
           "https://www.eltiempo.com/bogota/obras-de-la-avenida-68-en-bogota-idu-confirma-que-solo-tres-tramos-de-transmilenio-abriran-en-diciembre-cuando-entregaran-todo-el-proyecto-3606421",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-347-2020, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -193,12 +193,12 @@
           "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)"
         ],
-        "loadable": true,
         "sources": [
           "https://www.idu.gov.co/page/avenida-68",
           "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-353-2020, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -248,13 +248,13 @@
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
           "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
         ],
-        "loadable": true,
         "sources": [
           "https://calidad.idu.gov.co/page/cable-aereo-san-cristobal",
           "https://bogota.gov.co/mi-ciudad/movilidad/datos-clave-del-transmicable-de-san-cristobal-bogota-caracteristicas",
           "https://www.eltiempo.com/bogota/finalizo-el-izaje-de-las-21-torres-del-transmicable-de-san-cristobal-asi-avanza-el-proyecto-3496415",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1319-2023, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -300,13 +300,13 @@
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
           "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
         ],
-        "loadable": true,
         "sources": [
           "https://www.infobae.com/colombia/2026/09/20/entre-lios-prediales-y-suspensiones-el-panorama-del-cable-aereo-potosi-a-meses-de-su-reanudacion/",
           "https://concejodebogota.gov.co/transmicable-potosi-sigue-sin-arrancar-diana-diago-denuncio-que-obra-de/cbogota/2026-04-07/202816.php",
           "https://www.elespectador.com/bogota/idu-responde-por-demoliciones-en-potosi-y-anuncia-cuando-comenzarian-las-obras/",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1752-2023, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -345,11 +345,11 @@
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
           "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
         ],
-        "loadable": true,
         "sources": [
           "https://www.semana.com/nacion/bogota/articulo/la-obra-del-nuevo-puente-del-portal-norte-que-costo-24000-millones-de-pesos-y-lleva-parada-5-anos-y-en-abandono-este-es-el-millonario-contrato/202626/",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1814-2021, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -390,13 +390,13 @@
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
           "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
         ],
-        "loadable": true,
         "sources": [
           "https://www.idu.gov.co/page/grandes-proyectos",
           "https://www.idu.gov.co/blog/boletines-de-prensa-idu-1/post/grupo-conconcreto-construira-dos-tramos-de-la-nueva-calle-13-1657",
           "https://www.idu.gov.co/blog/boletines-de-prensa-idu-1/post/se-declara-desierta-la-licitacion-para-los-lotes-3-y-4-de-la-nueva-calle-13-1751",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1456-2023, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -437,13 +437,13 @@
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
           "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
         ],
-        "loadable": true,
         "sources": [
           "https://www.idu.gov.co/page/grandes-proyectos",
           "https://www.idu.gov.co/blog/boletines-de-prensa-idu-1/post/el-idu-y-el-consorcio-cc-interseccion-avenida-bosa-firman-acta-de-inicio-para-construir-interseccion-a-desnivel-en-la-autopista-sur-nqs-con-avenida-bosa-1524",
           "https://regaliasbogota.sdp.gov.co/es/proyectos/fdr/2019000050067/general",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1013-2022, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -463,35 +463,42 @@
       },
       "properties": {
         "name": "Terminación Troncal Av. Ciudad de Cali – Grupo 2 (Av. Bosa a Av. Villavicencio)",
-        "description": "Terminación de la adecuación al sistema TransMilenio de la Av. Ciudad de Cali, Grupo 2, entre la Av. Bosa y la Av. Villavicencio, y obras complementarias (nuevo proceso tras la caducidad del contrato IDU-1647-2020). Localidades adicionales: Kennedy.",
+        "description": "Contrato IDU-1647-2020, caducado (declarado el 2025-05-09 y confirmado el 2025-06-19). Nueva licitación en curso para terminar el tramo.",
         "type": "ROAD",
-        "status": "PLANNED",
-        "budget": "",
+        "status": "SUSPENDED",
+        "budget": 221019965377,
         "start_date": "",
-        "contractual_end_date": "",
+        "contractual_end_date": "2022-12-25",
         "estimated_end_date": "",
         "physical_progress": 50.41,
         "locality": "Bosa",
-        "contractor_name": "",
+        "contractor_name": "Consorcio Santa María 004",
         "contractor_tax_id": "",
         "entity_acronym": "IDU",
         "entity_name": "Instituto de Desarrollo Urbano",
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
         "entity_petition_email": "atnciudadano@idu.gov.co",
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
-        "data_source": "elespectador.com; idu.gov.co; cablenoticias.com",
+        "data_source": "elespectador.com; idu.gov.co; cablenoticias.com; eltiempo.com",
         "last_data_update": "2026-05-11",
         "verification_notes": [
           "Contratista: contratista anterior caducado: Consorcio Santa María 004",
-          "Sin dato en las fuentes: budget, contractual_end_date, estimated_end_date",
-          "Coordenadas aproximadas por intersección (100-500 m): verificar"
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "Estado SUSPENDED: contrato caducado y tramo parado en nueva licitación.",
+          "Presupuesto = valor inicial según la presentación de inicio del IDU; adiciones no verificadas en SECOP.",
+          "Fin contractual 2022-12-25 según El Tiempo (cronograma inicial); la fecha de inicio no está confirmada (posible 2021-01-26).",
+          "Avance: 62,30 % (IDU, 2025-06-16) frente a 50,41 % (balance distrital publicado el 2026-05-11); se usa el más reciente.",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false,
         "sources": [
           "https://www.elespectador.com/bogota/av-ciudad-de-cali-idu-busca-contratista-para-terminar-tramo-frenado-en-bosa/",
           "https://www.idu.gov.co/page/proyectos-en-licitacion",
-          "https://www.cablenoticias.com/noticias/la-avenida-ciudad-de-cali-acumula-sobrecostos-y-un-retraso-de-mas-de-dos-anos-en-su-tramo-mas-critico"
-        ]
+          "https://www.cablenoticias.com/noticias/la-avenida-ciudad-de-cali-acumula-sobrecostos-y-un-retraso-de-mas-de-dos-anos-en-su-tramo-mas-critico",
+          "https://idu.gov.co/blog/boletines-de-prensa-idu-1/post/tras-incumplimientos-del-contratista-idu-caduca-contrato-con-el-consorcio-santamaria-004-responsable-de-la-construccion-del-grupo-2-de-la-troncal-av-ciudad-de-cali-2156",
+          "https://www.idu.gov.co/Archivos_Portal/Micrositios/Av-Cali/PARTICIPACION-CIUDADANA/Presentaciones-Reuniones-de-inicio/22-06-2020-PRESENTACION%20REUNI%C3%93N%20DE%20INICIO-Contrato%201647-de-2020-G2.pdf",
+          "https://www.eltiempo.com/amp/bogota/asi-van-las-obras-en-bogota-grupo-2-de-la-av-ciudad-de-cali-esta-paralizado-tras-contrato-caducado-retrasos-y-multas-hay-fecha-para-su-continuidad-3523210"
+        ],
+        "loadable": true
       }
     },
     {
@@ -536,12 +543,12 @@
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
           "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
         ],
-        "loadable": true,
         "sources": [
           "https://www.idu.gov.co/page/grandes-proyectos",
           "https://www.idu.gov.co/page/proyectos-en-licitacion",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1787-2023, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -577,19 +584,21 @@
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
         "entity_petition_email": "atnciudadano@idu.gov.co",
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
-        "data_source": "idu.gov.co",
+        "data_source": "idu.gov.co; cambiocolombia.com",
         "last_data_update": "2026-06-04",
         "verification_notes": [
           "NIT tomado de anexo IDU",
-          "Sin dato en las fuentes: contractual_end_date",
           "Coordenadas aproximadas por intersección (100-500 m): verificar",
-          "presupuesto = valor inicial del contrato (sin adición de $8.238 millones)"
+          "presupuesto = valor inicial del contrato (sin adición de $8.238 millones)",
+          "Entregada el 2026-06-04 (IDU, Cambio). Fin contractual original 'febrero de 2020' sin día publicado: queda sin dato.",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false,
         "sources": [
           "https://www.idu.gov.co/blog/boletines-de-prensa-idu-1/post/promesa-cumplida-la-av-laureano-gomez-carrera-9-entre-calles-170-y-193-es-una-realidad-y-ya-esta-al-servicio-de-la-ciudadania-2257",
-          "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf"
-        ]
+          "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf",
+          "https://cambiocolombia.com/pais/articulo/2026/6/bogota-culmina-la-avenida-laureano-gomez-tras-seis-anos-de-retrasos"
+        ],
+        "loadable": true
       }
     },
     {
@@ -625,19 +634,21 @@
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
         "entity_petition_email": "atnciudadano@idu.gov.co",
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
-        "data_source": "idu.gov.co",
-        "last_data_update": "2026-11-16",
+        "data_source": "idu.gov.co; bogota.gov.co",
+        "last_data_update": "2026-12-03",
         "verification_notes": [
           "NIT tomado de anexo IDU",
-          "Sin dato en las fuentes: contractual_end_date, estimated_end_date",
           "Coordenadas aproximadas por intersección (100-500 m): verificar",
-          "presupuesto = valor inicial del contrato"
+          "presupuesto = valor inicial del contrato",
+          "Tramos 1-4 habilitados en septiembre de 2025 (sin día publicado); el empalme del tramo 5 se registra como obra aparte.",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false,
         "sources": [
           "https://www.idu.gov.co/page/grandes-proyectos",
-          "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf"
-        ]
+          "https://www.idu.gov.co/Archivos_Portal/2021/Transparencia/Planeacion/Rendicion%20de%20cuentas/01_Enero/Rendicion-de-Cuentas-2020-Anexo-1-Contratos-en-Ejecucion-a-31-de-Diciembre-de-2020.pdf",
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "loadable": true
       }
     },
     {
@@ -683,12 +694,12 @@
           "Contratista corregido con SECOP II (antes: Consorcio San Patricio)",
           "NIT del registro de proveedores de SECOP II (conjunto qmzu-gj57)"
         ],
-        "loadable": true,
         "sources": [
           "https://www.idu.gov.co/page/grandes-proyectos",
           "https://www.xataka.com.co/servicios/malas-noticias-para-movilidad-bogota-vilo-importante-obra-calle-127-boyaca-suspension-contrato",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1550-2018, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -727,11 +738,11 @@
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
           "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
         ],
-        "loadable": true,
         "sources": [
           "https://www.idu.gov.co/page/grandes-proyectos",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1737-2021, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -770,11 +781,11 @@
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
           "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
         ],
-        "loadable": true,
         "sources": [
           "https://www.idu.gov.co/page/grandes-proyectos",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato IDU-1847-2021, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -788,7 +799,7 @@
       },
       "properties": {
         "name": "Intersección a desnivel Av. Ciudad de Cali (AK 86) por Av. Ferrocarril de Occidente (AC 22)",
-        "description": "Construcción de la intersección a desnivel y obras complementarias en Fontibón, para dar continuidad a la Av. Ciudad de Cali y compatibilidad con el RegioTram de Occidente. Listado por el IDU como proyecto licitado.",
+        "description": "Intersección a desnivel en licitación (proceso IDU-LP-SGDU-010-2025, diseños y construcción). Acuerdo de Valorización 180 de 2005.",
         "type": "ROAD",
         "status": "PLANNED",
         "budget": "",
@@ -804,13 +815,18 @@
         "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
         "entity_petition_email": "atnciudadano@idu.gov.co",
         "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
-        "data_source": "https://www.idu.gov.co/page/proyectos-en-licitacion",
+        "data_source": "https://www.idu.gov.co/page/proyectos-en-licitacion; calidad.idu.gov.co; lexology.com",
         "last_data_update": "NO ENCONTRADO",
         "verification_notes": [
-          "Sin dato en las fuentes: budget, contractual_end_date, estimated_end_date, last_data_update",
-          "Coordenadas aproximadas por intersección (100-500 m): verificar"
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "Sin contrato de obra vigente; no se halló la adjudicación del proceso 2025. Un contrato anterior (IDU-1541-2018) podría corresponder a esta intersección, sin confirmar.",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095",
+          "https://www.lexology.com/library/detail.aspx?g=0648946a-5933-4179-b1b4-ea11f32e7dfd"
+        ],
+        "loadable": true
       }
     },
     {
@@ -840,20 +856,27 @@
         "entity_address": "",
         "entity_petition_email": "",
         "entity_petition_url": "https://bogota.gov.co/sdqs/",
-        "data_source": "subredsur.gov.co; elnuevosiglo.com.co",
-        "last_data_update": "2026-03-02",
+        "data_source": "subredsur.gov.co; elnuevosiglo.com.co; bluradio.com; consultorsalud.com",
+        "last_data_update": "2026-02-23",
         "verification_notes": [
           "Contratista: Power China International Group Limited Sucursal Colombia 80 %, Suministros y Proyectos de Colombia 20 %",
-          "Sin dato en las fuentes: start_date, contractual_end_date, estimated_end_date, entity_address, entity_petition_email",
           "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial",
           "presupuesto = contrato con adición (2024); otras fuentes: más de $280.000, $292.000 y $318.555 millones",
-          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update",
+          "Avance 97 % según la Alcaldía; 93 % según la visita de la Contraloría. Apertura parcial desde el 2026-02-18.",
+          "No se halló la fecha de acta de inicio: como está IN_PROGRESS no se puede cargar hasta tenerla (BR-15).",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false,
         "sources": [
           "https://www.subredsur.gov.co/inicio/noticias/noticias-superior/comunicado/23/02/2026",
           "https://www.subredsur.gov.co/wp-content/uploads/2025/04/INF-SEG-PROYECTOS-INFRAESTRUCTURA.pdf",
-          "https://www.elnuevosiglo.com.co/nacion/alertan-nuevamente-por-incumplimiento-en-entrega-de-hospital-de-usme"
+          "https://www.elnuevosiglo.com.co/nacion/alertan-nuevamente-por-incumplimiento-en-entrega-de-hospital-de-usme",
+          "https://www.bluradio.com/regiones/bogota/hospital-de-usme-alcaldia-responde-a-alerta-de-la-contraloria-distrital-por-retrasos-y-sobrecostos-rg10",
+          "https://consultorsalud.com/hospital-de-usme-contraloria-de-bogota-alerta/"
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
         ]
       }
     },
@@ -896,13 +919,13 @@
           "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update",
           "Dirección de la entidad: bogota.gov.co (ficha de la Subred Sur); correo: ventanilla.srs@subredsur.gov.co, citado en informes de la Secretaría General 2022-2023"
         ],
-        "loadable": true,
         "sources": [
           "https://www.subredsur.gov.co/wp-content/uploads/2023/08/INFORME-FINAL-EGAT-VIGENCIA-2021-2022.pdf",
           "https://concejodebogota.gov.co/obra-del-hospital-tunal-en-riesgo-de-ser-un-elefante-blanco-la/cbogota/2025-05-13/162259.php",
           "https://www.elnuevosiglo.com.co/bogota/bajo-revision-fiscal-queda-contrato-de-torre-de-urgencias-del-tunal",
           "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato 5008-2022, consultado el 2026-12-12"
-        ]
+        ],
+        "loadable": true
       }
     },
     {
@@ -920,30 +943,33 @@
         "type": "BUILDING",
         "status": "FINISHED",
         "budget": 176000000000,
-        "start_date": "",
+        "start_date": "2023-03-13",
         "contractual_end_date": "",
         "estimated_end_date": "2026-11-14",
         "physical_progress": 100,
         "locality": "Los Mártires",
-        "contractor_name": "",
+        "contractor_name": "Consorcio Estanzuela-Bronx",
         "contractor_tax_id": "",
         "entity_acronym": "FUGA / RenoBo",
         "entity_name": "Fundación Gilberto Alzate Avendaño, en convenio con la Empresa de Renovación y Desarrollo Urbano de Bogotá",
         "entity_address": "",
         "entity_petition_email": "",
         "entity_petition_url": "https://bogota.gov.co/sdqs/",
-        "data_source": "bogota.gov.co; minuto60.com",
+        "data_source": "bogota.gov.co; minuto60.com; renobo.com.co",
         "last_data_update": "2026-11-27",
         "verification_notes": [
-          "Sin dato en las fuentes: start_date, contractual_end_date, entity_address, entity_petition_email",
           "Coordenadas aproximadas por intersección (100-500 m): verificar",
-          "presupuesto = inversión anunciada, no valor contractual"
+          "presupuesto = inversión anunciada, no valor contractual",
+          "Inicio 2023-03-13 según la ficha de RenoBo; adjudicada por $82.774 millones (el presupuesto del archivo, $176.000 millones, es la inversión de toda la etapa).",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false,
         "sources": [
           "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/bronx-distrito-creativo-de-bogota-llega-98-de-avance-de-obras-2026",
-          "https://www.minuto60.com/bogota/bronx-bogota-cambia-rostro-asi-quedo-primera-etapa/19744"
-        ]
+          "https://www.minuto60.com/bogota/bronx-bogota-cambia-rostro-asi-quedo-primera-etapa/19744",
+          "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/2026-11/bronx-distrito-creativo-culmina-su-primera-etapa-de-construccion",
+          "https://renobo.com.co/es/noticias/avanza-la-transformacion-del-centro-de-bogota-adjudicadas-las-obras-del-bronx-distrito"
+        ],
+        "loadable": true
       }
     },
     {
@@ -960,30 +986,33 @@
         "description": "Intervención de 13.109 m² en la antigua calle del Bronx: dos sótanos con 181 parqueaderos, plazoleta pública, bloque de circulación vertical y restauración estructural del edificio La Esquina Redonda.",
         "type": "BUILDING",
         "status": "IN_PROGRESS",
-        "budget": "",
+        "budget": 46286000000,
         "start_date": "2026-02-24",
         "contractual_end_date": "",
         "estimated_end_date": "",
         "physical_progress": 13,
         "locality": "Los Mártires",
-        "contractor_name": "",
+        "contractor_name": "Consorcio 2C TABOGO",
         "contractor_tax_id": "",
         "entity_acronym": "FUGA / RenoBo",
         "entity_name": "Fundación Gilberto Alzate Avendaño, en convenio con la Empresa de Renovación y Desarrollo Urbano de Bogotá",
         "entity_address": "",
         "entity_petition_email": "",
         "entity_petition_url": "https://bogota.gov.co/sdqs/",
-        "data_source": "bogota.gov.co; minuto60.com",
+        "data_source": "bogota.gov.co; minuto60.com; elespectador.com",
         "last_data_update": "2026-10-31",
         "verification_notes": [
-          "Sin dato en las fuentes: budget, contractual_end_date, estimated_end_date, entity_address, entity_petition_email",
-          "Coordenadas aproximadas por intersección (100-500 m): verificar"
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "Presupuesto = valor estimado ($46.286 millones); falta el valor contratado en SECOP. Entrega prevista para julio de 2028 (sin día).",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false,
         "sources": [
           "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/bogota-firma-acta-para-obras-etapa-ii-del-bronx-distrito-creativo-2026",
-          "https://www.minuto60.com/bogota/bronx-bogota-cambia-rostro-asi-quedo-primera-etapa/19744"
-        ]
+          "https://www.minuto60.com/bogota/bronx-bogota-cambia-rostro-asi-quedo-primera-etapa/19744",
+          "https://bogota.gov.co/mi-ciudad/habitat/firma-acta-inicio-de-obras-etapa-ii-bronx-distrito-creativo-en-bogota",
+          "https://www.elespectador.com/bogota/bogota-arranca-obras-de-la-etapa-ii-del-bronx-distrito-creativo-con-millonaria-inversion/"
+        ],
+        "loadable": true
       }
     },
     {
@@ -1013,14 +1042,18 @@
         "entity_address": "",
         "entity_petition_email": "",
         "entity_petition_url": "https://bogota.gov.co/sdqs/",
-        "data_source": "https://construnoticias.com/2026/02/23/inauguran-en-bogota-colegio-de-37-000-millones-que-funcionara-con-energia-solar/",
+        "data_source": "https://construnoticias.com/2026/02/23/inauguran-en-bogota-colegio-de-37-000-millones-que-funcionara-con-energia-solar/; educacionbogota.edu.co",
         "last_data_update": "2026-02-23",
         "verification_notes": [
-          "Sin dato en las fuentes: start_date, contractual_end_date, entity_address, entity_petition_email",
           "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial",
-          "presupuesto = inversión anunciada, no valor contractual"
+          "presupuesto = inversión anunciada, no valor contractual",
+          "Inaugurado tras 21 meses de obra; inversión total $37.459.407.339 (SED). Contratista no hallado.",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false
+        "sources": [
+          "https://www.educacionbogota.edu.co/noticia/bogota-inaugura-colegio-alexander-fleming-y-lanza-estrategia-redes-sociales-hoy-manejo"
+        ],
+        "loadable": true
       }
     },
     {
@@ -1050,13 +1083,17 @@
         "entity_address": "",
         "entity_petition_email": "",
         "entity_petition_url": "https://bogota.gov.co/sdqs/",
-        "data_source": "https://www.findeter.gov.co/convocatorias/paf-atsed-o-025-2026",
+        "data_source": "https://www.findeter.gov.co/convocatorias/paf-atsed-o-025-2026; rohotau.com",
         "last_data_update": "2026-10-19",
         "verification_notes": [
-          "Sin dato en las fuentes: contractual_end_date, estimated_end_date, entity_address, entity_petition_email",
-          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial"
+          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial",
+          "Solo se confirmaron el predio (Carrera 116A No. 70A-50, Engativá) y el diseño ganador del concurso SED–SCA de 2022.",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false
+        "sources": [
+          "https://rohotau.com/project/colegio-antonio-villavicencio/"
+        ],
+        "loadable": true
       }
     },
     {
@@ -1073,8 +1110,8 @@
         "description": "Construcción de colegio nuevo de más de 9.000 m² para 1.040 estudiantes (incluidos los del colegio Jackeline de Kennedy), con gerencia integral de EnTerritorio.",
         "type": "BUILDING",
         "status": "IN_PROGRESS",
-        "budget": "",
-        "start_date": "",
+        "budget": 34988510311,
+        "start_date": "2022-03-25",
         "contractual_end_date": "",
         "estimated_end_date": "",
         "physical_progress": 77,
@@ -1086,13 +1123,19 @@
         "entity_address": "",
         "entity_petition_email": "",
         "entity_petition_url": "https://bogota.gov.co/sdqs/",
-        "data_source": "https://bogota.gov.co/mi-ciudad/educacion/obra-del-colegio-maria-betsabe-espinal-en-la-localidad-de-kennedy",
-        "last_data_update": "NO ENCONTRADO",
+        "data_source": "https://bogota.gov.co/mi-ciudad/educacion/obra-del-colegio-maria-betsabe-espinal-en-la-localidad-de-kennedy; personeriabogota.gov.co; educacionbogota.edu.co",
+        "last_data_update": "2025-02-03",
         "verification_notes": [
-          "Sin dato en las fuentes: budget, start_date, contractual_end_date, estimated_end_date, entity_address, entity_petition_email, last_data_update",
-          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial"
+          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial",
+          "Inicio 2022-03-25 según una sola fuente (Personería). Valor de la SED (2023); la Personería habla de cerca de $58.000 millones con adiciones.",
+          "Avance 77 % de una visita del alcalde (feb-2025).",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false
+        "sources": [
+          "https://www.personeriabogota.gov.co/sala-de-prensa/notas-de-prensa/item/1344-hacemos-seguimiento-a-la-construccion-de-14-colegios-nuevos-en-la-ciudad",
+          "https://www.educacionbogota.edu.co/portal_institucional/sites/default/files/segundoInforme_2023_seguimiento_obras.pdf"
+        ],
+        "loadable": true
       }
     },
     {
@@ -1113,7 +1156,7 @@
         "start_date": "2024-08-30",
         "contractual_end_date": "2027-01-12",
         "estimated_end_date": "2027-01-12",
-        "physical_progress": "NO ENCONTRADO",
+        "physical_progress": 34.4,
         "locality": "Ciudad Bolívar",
         "contractor_name": "Consorcio Nova Urbano RenoBo",
         "contractor_tax_id": "",
@@ -1122,21 +1165,23 @@
         "entity_address": "",
         "entity_petition_email": "",
         "entity_petition_url": "https://bogota.gov.co/sdqs/",
-        "data_source": "concejodebogota.gov.co; SECOP II contrato 372-2024 (2026-12-12)",
-        "last_data_update": "2026-06-16",
+        "data_source": "concejodebogota.gov.co; SECOP II contrato 372-2024 (2026-12-12); las2orillas.co",
+        "last_data_update": "2026-03-18",
         "verification_notes": [
-          "Sin dato en las fuentes: contractor_tax_id, physical_progress",
           "Contratista: contratante: RenoBo",
           "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial",
           "presupuesto = valor del contrato en SECOP II (incluye adiciones)",
           "Fecha de fin = fin vigente del contrato en SECOP II (con prórrogas); puede incluir etapas posteriores a la obra (p. ej. mantenimiento)",
-          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update"
+          "NIT no publicado en SECOP (consorcio/unión temporal); se puede completar después con load_sites --update",
+          "Avance 34,4 % de la auditoría 2025 de la Contraloría, citada por prensa (fuente secundaria). Revisar si la obra está detenida.",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false,
         "sources": [
           "https://concejodebogota.gov.co/obra-de-mas-de-21-000-millones-del-colegio-san-francisco-en-ciudad/cbogota/2026-06-16/142406.php",
-          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato 372-2024, consultado el 2026-12-12"
-        ]
+          "SECOP II, datos abiertos (datos.gov.co, conjunto jbjy-vk9h), contrato 372-2024, consultado el 2026-12-12",
+          "https://www.las2orillas.co/el-colegio-san-francisco-en-ciudad-bolivar-que-la-alcaldia-de-bogota-no-ha-podido-terminar/"
+        ],
+        "loadable": true
       }
     },
     {
@@ -1157,7 +1202,7 @@
         "start_date": "",
         "contractual_end_date": "",
         "estimated_end_date": "",
-        "physical_progress": "NO ENCONTRADO",
+        "physical_progress": 40,
         "locality": "Bosa",
         "contractor_name": "",
         "contractor_tax_id": "",
@@ -1166,13 +1211,20 @@
         "entity_address": "",
         "entity_petition_email": "",
         "entity_petition_url": "https://bogota.gov.co/sdqs/",
-        "data_source": "https://bogota.gov.co/mi-ciudad/integracion-social/que-habra-en-el-antiguo-hospital-de-bosa-nuevo-espacio-social-bogota",
+        "data_source": "https://bogota.gov.co/mi-ciudad/integracion-social/que-habra-en-el-antiguo-hospital-de-bosa-nuevo-espacio-social-bogota; bogota.gov.co",
         "last_data_update": "2026-10-07",
         "verification_notes": [
-          "Sin dato en las fuentes: budget, start_date, contractual_end_date, estimated_end_date, physical_progress, entity_address, entity_petition_email",
-          "Coordenadas aproximadas por intersección (100-500 m): verificar"
+          "Coordenadas aproximadas por intersección (100-500 m): verificar",
+          "SDIS: avance aproximado de 40 %, apertura prevista en el primer trimestre de 2027. Sin fecha de inicio: no se puede cargar como IN_PROGRESS (BR-15).",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/integracion-social/que-habra-en-el-antiguo-hospital-de-bosa-nuevo-espacio-social-bogota"
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
+        ]
       }
     },
     {
@@ -1206,14 +1258,1676 @@
         "last_data_update": "2026-02-11",
         "verification_notes": [
           "Contratista: ejecutor: RenoBo",
-          "Sin dato en las fuentes: budget, start_date, contractual_end_date, estimated_end_date, entity_address, entity_petition_email",
-          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial"
+          "Ubicación aproximada dentro de la localidad, no es la real: geocodificar con la dirección oficial",
+          "Supera el 95 % a 2026-02-11 (RenoBo para la SED). Sin fecha de inicio: no se puede cargar como IN_PROGRESS (BR-15).",
+          "Actualizada con el Informe de investigación DistriMaps (corte 2026-12-13)."
         ],
-        "loadable": false,
         "sources": [
           "https://bogota.gov.co/mi-ciudad/habitat/avanza-la-construccion-del-colegio-teresa-martinez-de-varela-en-bogota",
           "https://renobo.com.co/es/noticias/kennedy-estrena-colegio-que-beneficiara-mas-de-1600-ninos-y-ninas"
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
         ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.064,
+            4.6335
+          ],
+          [
+            -74.0668,
+            4.6322
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Calle 45 (Av. Francisco Miranda) entre carreras 5 y 7",
+        "description": "Obra de valorización (Acuerdo 25 de 1995). Calzada sur habilitada como hito en diciembre de 2026.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "2024-10-26",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Chapinero",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co; bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095",
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0378,
+          4.696
+        ]
+      },
+      "properties": {
+        "name": "Puente peatonal de la Calle 112 con Carrera 9",
+        "description": "Adjudicado el 2024-10-29; inversión de más de $21.000 millones (aproximada). Estado 2026 no hallado.",
+        "type": "ROAD",
+        "status": "",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Usaquén",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Estado 2024-2026 no verificado: no se puede cargar hasta confirmarlo."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "status"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.0435,
+            4.6745
+          ],
+          [
+            -74.056,
+            4.6795
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Aceras y ciclorrutas de la Calle 92 y Calle 94 entre Carrera 7 y Autopista Norte",
+        "description": "Adjudicado y en legalización a diciembre de 2024 (Acuerdo 724 de 2018).",
+        "type": "ROAD",
+        "status": "",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Chapinero",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Estado 2024-2026 no verificado: no se puede cargar hasta confirmarlo."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "status"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.056,
+          4.658
+        ]
+      },
+      "properties": {
+        "name": "Terminación conexiones transversales peatonales calles 73, 79B y 85",
+        "description": "En preconstrucción a diciembre de 2024; 23.817 m2 de espacio público. Son tres frentes; el punto marca la calle 73.",
+        "type": "ROAD",
+        "status": "",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Chapinero",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Estado 2024-2026 no verificado: no se puede cargar hasta confirmarlo."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "status"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.0585,
+            4.667
+          ],
+          [
+            -74.048,
+            4.709
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Andenes y ciclorrutas de la Autopista Norte entre calles 80 y 128B (costado oriental)",
+        "description": "Obra iniciada en diciembre de 2021 y entregada (lista de obras entregadas del IDU, diciembre de 2026). Atraviesa también Chapinero y Barrios Unidos.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Usaquén",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co; bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095",
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.059,
+            4.7055
+          ],
+          [
+            -74.056,
+            4.752
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Corredor Canal Córdoba entre Calle 129 y Calle 170",
+        "description": "Entregado el 2024-12-10; obra iniciada en diciembre de 2021; 5,69 km de vía y 11 puentes.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2024-12-10",
+        "physical_progress": 100,
+        "locality": "Suba",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.044,
+            4.733
+          ],
+          [
+            -74.077,
+            4.7375
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Av. La Sirena (Calle 153) entre Autopista Norte y Av. Boyacá",
+        "description": "Obra iniciada en febrero de 2023 y entregada. Inversión de $56.725 millones con interventoría (no es el valor del contrato). Contratista según Xataka.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Suba",
+        "contractor_name": "Consorcio Vías por Bogotá IC",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "xataka.com.co; calidad.idu.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://www.xataka.com.co/servicios/bogota-estrena-via-que-promete-disminuir-trancones-localidad-suba",
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.07,
+            4.752
+          ],
+          [
+            -74.0715,
+            4.763
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Extensión Av. Boyacá entre calles 170 y 183",
+        "description": "Obra iniciada en mayo de 2022; 98,05 % a diciembre de 2024; en la lista de obras entregadas.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Suba",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co; bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095",
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1,
+          4.621
+        ]
+      },
+      "properties": {
+        "name": "Vías y espacio público Zona Industrial de Puente Aranda – Grupo 1",
+        "description": "21 CIV; obra iniciada en diciembre de 2023 y entregada.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Puente Aranda",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co; bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095",
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.105,
+          4.63
+        ]
+      },
+      "properties": {
+        "name": "Vías y espacio público Zonas Industriales – Grupo 2",
+        "description": "En trámite de reinicio a diciembre de 2024; 27 CIV. La zona exacta puede ser Montevideo (Fontibón).",
+        "type": "ROAD",
+        "status": "",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Puente Aranda",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Estado 2024-2026 no verificado: no se puede cargar hasta confirmarlo."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "status"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.105,
+          4.63
+        ]
+      },
+      "properties": {
+        "name": "Vías y espacio público Zonas Industriales – Grupo 3",
+        "description": "30 CIV en total; 7 habilitados como hito en diciembre de 2026. Ubicación por zona sin confirmar.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Puente Aranda",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.105,
+          4.63
+        ]
+      },
+      "properties": {
+        "name": "Vías y espacio público Zonas Industriales – Grupo 5",
+        "description": "Próximo a iniciar a diciembre de 2024; 38 CIV.",
+        "type": "ROAD",
+        "status": "",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Puente Aranda",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Estado 2024-2026 no verificado: no se puede cargar hasta confirmarlo."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "status"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.046,
+            4.703
+          ],
+          [
+            -74.046,
+            4.711
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Carrera 19 (Av. Santa Bárbara) entre calles 127 y 134",
+        "description": "Obra de valorización por contratar (Acuerdo 724 de 2018).",
+        "type": "ROAD",
+        "status": "PLANNED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 0,
+        "locality": "Usaquén",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.043,
+            4.712
+          ],
+          [
+            -74.039,
+            4.75
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Carrera 15 (Av. Jorge Uribe Botero) entre calles 134 y 170",
+        "description": "Obra de valorización por contratar (Acuerdo 724 de 2018).",
+        "type": "ROAD",
+        "status": "PLANNED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 0,
+        "locality": "Usaquén",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.033,
+            4.714
+          ],
+          [
+            -74.048,
+            4.715
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Calle 134 (Av. Contador) entre Carrera 9 y Autopista Norte",
+        "description": "Obra de valorización por contratar (Acuerdo 724 de 2018).",
+        "type": "ROAD",
+        "status": "PLANNED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 0,
+        "locality": "Usaquén",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.098,
+            4.755
+          ],
+          [
+            -74.117,
+            4.78
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Av. Suba–Cota desde Calle 170 hasta el límite del Distrito (río Bogotá)",
+        "description": "Obra de valorización por contratar (Acuerdo 523 de 2013).",
+        "type": "ROAD",
+        "status": "PLANNED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 0,
+        "locality": "Suba",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "calidad.idu.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://calidad.idu.gov.co/blog/boletines-de-prensa-idu-1/post/alcaldia-galan-esta-saldando-una-deuda-historica-con-la-ciudad-sacar-adelante-las-obras-de-valorizacion-2095"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.1965,
+            4.605
+          ],
+          [
+            -74.189,
+            4.6105
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Troncal Av. Ciudad de Cali – Grupo 1",
+        "description": "Troncal de TransMilenio (licitación LP-004-2020, adjudicada por $141.000 millones). TransMilenio y carriles mixtos habilitados como hito.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 99.99,
+        "locality": "Bosa",
+        "contractor_name": "Consorcio Conexión 20",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "idu.gov.co; elespectador.com",
+        "last_data_update": "2026-05-11",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://www.idu.gov.co/blog/boletines-de-prensa-idu-1/post/idu-adjudico-hoy-la-construccion-del-tramo-1-de-la-troncal-av-ciudad-de-cali-1335",
+          "https://www.elespectador.com/bogota/av-ciudad-de-cali-idu-busca-contratista-para-terminar-tramo-frenado-en-bosa/"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.177,
+            4.6245
+          ],
+          [
+            -74.164,
+            4.633
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Troncal Av. Ciudad de Cali – Grupo 3",
+        "description": "Troncal de TransMilenio adjudicada en 2020 por $128.000 millones. La vía es límite entre Bosa y Kennedy.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 98.7,
+        "locality": "Kennedy",
+        "contractor_name": "OHL S.A. Sucursal Colombia",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "idu.gov.co; elespectador.com",
+        "last_data_update": "2026-05-11",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://www.idu.gov.co/blog/boletines-de-prensa-idu-1/post/idu-adjudico-hoy-la-construccion-del-tramo-1-de-la-troncal-av-ciudad-de-cali-1335",
+          "https://www.elespectador.com/bogota/av-ciudad-de-cali-idu-busca-contratista-para-terminar-tramo-frenado-en-bosa/"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.164,
+            4.633
+          ],
+          [
+            -74.156,
+            4.639
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Troncal Av. Ciudad de Cali – Grupo 4",
+        "description": "Troncal de TransMilenio adjudicada en 2020 por $177.000 millones. Glorieta elevada habilitada como hito. 'Mahfer' (IDU) frente a 'Mafer' (El Tiempo).",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 80.76,
+        "locality": "Kennedy",
+        "contractor_name": "Consorcio Mahfer",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "idu.gov.co; elespectador.com; eltiempo.com",
+        "last_data_update": "2026-05-11",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://www.idu.gov.co/blog/boletines-de-prensa-idu-1/post/idu-adjudico-hoy-la-construccion-del-tramo-1-de-la-troncal-av-ciudad-de-cali-1335",
+          "https://www.elespectador.com/bogota/av-ciudad-de-cali-idu-busca-contratista-para-terminar-tramo-frenado-en-bosa/",
+          "https://www.eltiempo.com/bogota/transmilenio-idu-adjudico-el-primer-tramo-de-la-troncal-avenida-ciudad-de-cali-543562"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.153,
+            4.638
+          ],
+          [
+            -74.16,
+            4.645
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Avenida El Tintal (Guayacanes) – Grupo 2",
+        "description": "En la lista de obras entregadas por el IDU (diciembre de 2026).",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Kennedy",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.14,
+            4.65
+          ],
+          [
+            -74.15,
+            4.645
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Avenida Alsacia (Guayacanes) – Grupo 3",
+        "description": "En la lista de obras entregadas por el IDU (diciembre de 2026).",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Kennedy",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.1155,
+            4.552
+          ],
+          [
+            -74.1185,
+            4.532
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Troncal Caracas Sur (extensión Molinos – Portal Usme)",
+        "description": "Entregada (lista de diciembre de 2026). La estación Danubio opera desde noviembre de 2024.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Usme",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.087,
+          4.6965
+        ]
+      },
+      "properties": {
+        "name": "Ciclopuente de la Calle 80 con Av. Boyacá",
+        "description": "Entregado (lista de obras entregadas del IDU, diciembre de 2026).",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Engativá",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.114,
+          4.7
+        ]
+      },
+      "properties": {
+        "name": "Calles comerciales de Engativá (Carrera 112A, Calles 78 y 80)",
+        "description": "Entregadas (lista de obras entregadas del IDU, diciembre de 2026).",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Engativá",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.045,
+          4.725
+        ]
+      },
+      "properties": {
+        "name": "Mejoras geométricas Autopista Norte en calles 146 y 166",
+        "description": "Entregadas (lista de diciembre de 2026). La Autopista es límite entre Usaquén y Suba.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Usaquén",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.188,
+          4.615
+        ]
+      },
+      "properties": {
+        "name": "Calle 54 Sur entre carreras 88C y 89",
+        "description": "Entregada (lista de diciembre de 2026). Localidad y coordenadas inferidas de la nomenclatura.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Bosa",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1185,
+          4.703
+        ]
+      },
+      "properties": {
+        "name": "Av. José Celestino Mutis – Tramo 5 (empalme en Carrera 114)",
+        "description": "Empalme de unos 400 m habilitado el 2026-09-29.",
+        "type": "ROAD",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "2026-09-29",
+        "physical_progress": 100,
+        "locality": "Engativá",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co; radiosantafe.com",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad",
+          "https://www.radiosantafe.com/2026/09/30/entregan-empalme-que-une-los-seis-carriles-de-avenida-calle-63-con-carrera-114-en-engativa/"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.11,
+            4.634
+          ],
+          [
+            -74.099,
+            4.653
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Troncal Av. Carrera 68 – Grupo 4 (Calle 13 a Calle 26)",
+        "description": "Puentes en las calles 22A y 24. Habilitación a TransMilenio prevista para fines de diciembre de 2026. La Av. 68 en conjunto va en 92,14 %.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Teusaquillo",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co; eltiempo.com",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad",
+          "https://www.eltiempo.com/bogota/viaje-al-fondo-de-la-avenida-68-la-obra-sin-fin-de-bogota-3-billones-en-costos-eternos-retrasos-16-procesos-sancionatorios-y-entregas-este-ano-3594195"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.099,
+            4.653
+          ],
+          [
+            -74.089,
+            4.671
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Troncal Av. Carrera 68 – Grupo 5 (sector Calle 26)",
+        "description": "Hitos: puente vehicular y puente curvo de la calle 26. Extremos del tramo sin confirmar.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Teusaquillo",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.068,
+          4.6895
+        ]
+      },
+      "properties": {
+        "name": "Troncal Av. Carrera 68 – Grupo 8 (sector Av. Suba – Calle 100)",
+        "description": "Hito: puente de la Av. Suba con calle 100. Límite con Barrios Unidos.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Suba",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDU",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto de Desarrollo Urbano",
+        "entity_address": "Calle 22 No. 6-27, Bogotá D.C.",
+        "entity_petition_email": "atnciudadano@idu.gov.co",
+        "entity_petition_url": "https://www.idu.gov.co/page/pqrs",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/bogota-traves-del-idu-ha-entregado-27-obras-que-mejoran-movilidad"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -74.201,
+            4.612
+          ],
+          [
+            -74.146,
+            4.624
+          ],
+          [
+            -74.099,
+            4.626
+          ],
+          [
+            -74.082,
+            4.607
+          ],
+          [
+            -74.07,
+            4.625
+          ],
+          [
+            -74.061,
+            4.658
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Línea 1 del Metro de Bogotá",
+        "description": "Primera línea del metro (infraestructura férrea; tipo ROAD por descarte). Fin contractual de la construcción el 2027-09-14; operación comercial prevista el 2028-03-14. La Contraloría cuestiona el 85,51 % (calcula cerca de 44 %). Recorre 9 localidades.",
+        "type": "ROAD",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "2027-09-14",
+        "estimated_end_date": "2027-09-14",
+        "physical_progress": 85.51,
+        "locality": "Kennedy",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "EMB",
+        "data_source": "infobae.com; elespectador.com; metrodebogota.gov.co",
+        "last_data_update": "2026-11-30",
+        "entity_name": "Empresa Metro de Bogotá S.A.",
+        "sources": [
+          "https://www.infobae.com/colombia/2026/12/10/metro-de-bogota-le-respondio-a-la-contraloria-y-defendio-su-cifra-de-avance-del-8551-en-la-linea-1/",
+          "https://www.elespectador.com/bogota/empresa-metro-responde-a-la-contraloria-y-ratifica-avance-del-8551-en-la-linea-1/",
+          "https://www.metrodebogota.gov.co/sites/default/files/control/informe-al-concejo-2026-primer-semestre.pdf"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.174,
+          4.642
+        ]
+      },
+      "properties": {
+        "name": "Velódromo Gibraltar – Parque Metropolitano El Porvenir",
+        "description": "Contrato IDRD-STC-3232-2023. Entrega original abril de 2026; el IDRD ahora habla de 2027. La prensa la ubica en Bosa; IDRD y Personería, en Kennedy.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "2024-05-14",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 65,
+        "locality": "Kennedy",
+        "contractor_name": "Unión Temporal Metropolitano Porvenir",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDRD",
+        "data_source": "idrd.gov.co; bogota.gov.co; elespectador.com",
+        "last_data_update": "2026-10-24",
+        "entity_name": "Instituto Distrital de Recreación y Deporte",
+        "sources": [
+          "https://www.idrd.gov.co/noticias/avanza-la-casa-del-deporte-en-el-suroccidente-de-bogota-velodromo-de-gibraltar-llega-al-65",
+          "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/avanza-construccion-del-nuevo-velodromo-gibraltar-en-bogota",
+          "https://www.elespectador.com/bogota/idrd-responde-a-investigacion-por-parque-gibraltar-entregaremos-la-obra-en-2027/"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.1745,
+          4.641
+        ]
+      },
+      "properties": {
+        "name": "Centro Felicidad (CEFE) de Alto Rendimiento – El Porvenir Gibraltar",
+        "description": "Proyecto BPIN 2023011010005 ($238.585 millones en total, no es el valor del contrato). Contratista no hallado.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 75,
+        "locality": "Kennedy",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDRD",
+        "data_source": "idrd.gov.co; regaliasbogota.sdp.gov.co",
+        "last_data_update": "2026-10-24",
+        "entity_name": "Instituto Distrital de Recreación y Deporte",
+        "sources": [
+          "https://www.idrd.gov.co/noticias/avanza-la-casa-del-deporte-en-el-suroccidente-de-bogota-velodromo-de-gibraltar-llega-al-65",
+          "https://regaliasbogota.sdp.gov.co/es/proyectos/fdr/2023011010005/general"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "start_date (IN_PROGRESS)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.085,
+          4.668
+        ]
+      },
+      "properties": {
+        "name": "Coliseos menores Unidad Deportiva El Salitre (renovación)",
+        "description": "Contrato IDRD 3113 de 2023; obra prevista para iniciar a fines de 2026, aún en diseños. Localidad aproximada.",
+        "type": "BUILDING",
+        "status": "PLANNED",
+        "budget": 43951576181,
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 0,
+        "locality": "Barrios Unidos",
+        "contractor_name": "Consorcio Centro Deportivo 011",
+        "contractor_tax_id": "",
+        "entity_acronym": "IDRD",
+        "data_source": "las2orillas.co; bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Instituto Distrital de Recreación y Deporte",
+        "sources": [
+          "https://www.las2orillas.co/que-pasa-con-la-unidad-deportiva-el-salitre-que-luego-de-17-anos-y-61-000-millones-en-contratos-sigue-sin-funcionar/",
+          "https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/idrd-proyecta-en-2026-construccion-coliseos-menores-uds-el-salitre"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.153,
+          4.64
+        ]
+      },
+      "properties": {
+        "name": "CAPS Tintal (pediátrico)",
+        "description": "Centro de Atención Prioritaria en Salud con plazo de 13 meses. No se hallaron fecha de adjudicación ni estado 2024-2026.",
+        "type": "BUILDING",
+        "status": "",
+        "budget": 9600051023,
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": "NO ENCONTRADO",
+        "locality": "Kennedy",
+        "contractor_name": "Consorcio Obras KTS-20",
+        "contractor_tax_id": "",
+        "entity_acronym": "Subred Sur Occidente",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Subred Integrada de Servicios de Salud Sur Occidente E.S.E.",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/salud/caps-tintal-arrancara-su-construccion"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá.",
+          "Estado 2024-2026 no verificado: no se puede cargar hasta confirmarlo."
+        ],
+        "loadable": false,
+        "missing_to_load": [
+          "status"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.117,
+          4.582
+        ]
+      },
+      "properties": {
+        "name": "CAPS Bravo Páez",
+        "description": "Contrato firmado el 2021-04-07 por $14.751 millones más adiciones; obra detenida y en litigio a 2023. Sin dato 2024-2026.",
+        "type": "BUILDING",
+        "status": "SUSPENDED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "2022-08-17",
+        "estimated_end_date": "",
+        "physical_progress": 23.57,
+        "locality": "Rafael Uribe Uribe",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "Subred CentroOriente",
+        "data_source": "semana.com; contraloriabogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Subred Integrada de Servicios de Salud Centro Oriente E.S.E.",
+        "sources": [
+          "https://www.semana.com/nacion/articulo/contraloria-puso-la-lupa-a-la-subred-centro-oriente-por-construccion-del-caps-de-rafael-uribe-la-obra-esta-detenida/202312/",
+          "https://www.contraloriabogota.gov.co/noticias/visita-administrativa-para-verificar-estado-de-la-contratacion-y-del-proyecto-del-centro"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.118,
+          4.6115
+        ]
+      },
+      "properties": {
+        "name": "Jardín Infantil Trinidad Galán (renovación)",
+        "description": "Calle 4B # 59-89; inversión superior a $822 millones; entregado en agosto de 2026.",
+        "type": "BUILDING",
+        "status": "FINISHED",
+        "budget": "",
+        "start_date": "",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 100,
+        "locality": "Puente Aranda",
+        "contractor_name": "",
+        "contractor_tax_id": "",
+        "entity_acronym": "SDIS",
+        "data_source": "bogota.gov.co",
+        "last_data_update": "2026-12-13",
+        "entity_name": "Secretaría Distrital de Integración Social",
+        "sources": [
+          "https://bogota.gov.co/mi-ciudad/integracion-social/trinidad-galan-se-suma-maraton-jardines-remodelados-en-bogota-2026"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.0915,
+          4.629
+        ]
+      },
+      "properties": {
+        "name": "Campus 2600 de Ciencia, Tecnología e Innovación (edificio de 23 pisos)",
+        "description": "Alianza Cámara de Comercio, Alcaldía, Compensar, Cafam y Corferias; inversión de más de $535.000 millones. No es una entidad distrital pura.",
+        "type": "BUILDING",
+        "status": "IN_PROGRESS",
+        "budget": "",
+        "start_date": "2025-08-06",
+        "contractual_end_date": "",
+        "estimated_end_date": "",
+        "physical_progress": 6.5,
+        "locality": "Teusaquillo",
+        "contractor_name": "Consorcio Cámara Bogotá 2025",
+        "contractor_tax_id": "",
+        "entity_acronym": "CCB",
+        "data_source": "las2orillas.co; ccb.org.co",
+        "last_data_update": "2026-09-20",
+        "entity_name": "Cámara de Comercio de Bogotá (alianza con la Alcaldía)",
+        "sources": [
+          "https://www.las2orillas.co/el-megaedificio-de-23-pisos-y-medio-billon-de-pesos-que-la-alcaldia-de-bogota-levanta-cerca-de-corferias/",
+          "https://www.ccb.org.co/es/de-interes/comunicados/con-contratos-adjudicados-arranca-la-construccion-del-megaproyecto-de-ciencia-tecnologia-e-innovacion-de-bogota-region"
+        ],
+        "verification_notes": [
+          "Obra nueva del Informe de investigación DistriMaps (corte 2026-12-13).",
+          "Coordenadas aproximadas (estimadas a partir de la nomenclatura); verificar en el visor del IDU o Mapas Bogotá."
+        ],
+        "loadable": true
       }
     }
   ]

@@ -108,6 +108,49 @@ class LoadSitesTests(TestCase):
         self.assertEqual(ConstructionSite.objects.get().responsible_entity.acronym, "IDU")
         self.assertEqual(PublicEntity.objects.filter(acronym="IDU").count(), 1)
 
+    def test_site_with_only_the_required_data(self):
+        self.run_command(self.write(feature(
+            budget="", start_date="2026-01-15", contractual_end_date="NO ENCONTRADO",
+            estimated_end_date="", physical_progress="NO ENCONTRADO",
+            contractor_name="", contractor_tax_id="",
+        )))
+        site = ConstructionSite.objects.get()
+        self.assertIsNone(site.budget)
+        self.assertIsNone(site.contractual_end_date)
+        self.assertIsNone(site.estimated_end_date)
+        self.assertIsNone(site.physical_progress)
+        self.assertIsNone(site.contractor)
+        self.assertFalse(site.progress_records.exists())
+        self.assertIsNone(site.planned_progress())
+        self.assertIsNone(site.performance_index())
+
+    def test_progress_without_estimated_end_date_has_no_history(self):
+        self.run_command(self.write(feature(estimated_end_date="", physical_progress=40)))
+        site = ConstructionSite.objects.get()
+        self.assertEqual(site.physical_progress, Decimal("40"))
+        self.assertFalse(site.progress_records.exists())
+
+    def test_update_fills_an_unknown_progress(self):
+        self.run_command(self.write(feature(physical_progress="NO ENCONTRADO")))
+        self.run_command(self.write(feature(physical_progress=55)), "--update")
+        site = ConstructionSite.objects.get()
+        self.assertEqual(site.physical_progress, Decimal("55"))
+        self.assertEqual(site.progress_records.count(), 1)
+
+    def test_update_with_unknown_progress_keeps_the_current_one(self):
+        self.run_command(self.write(feature()))
+        self.run_command(self.write(feature(physical_progress="")), "--update")
+        self.assertEqual(ConstructionSite.objects.get().physical_progress, Decimal("40"))
+
+    def test_new_entity_needs_only_its_name(self):
+        self.run_command(self.write(feature(
+            entity_acronym="SED", entity_name="Secretaría de Educación",
+            entity_address="", entity_petition_email="NO ENCONTRADO",
+        )))
+        entity = PublicEntity.objects.get(acronym="SED")
+        self.assertEqual(entity.address, "")
+        self.assertEqual(entity.petition_email, "")
+
     def test_contractor_tax_id_is_optional(self):
         self.run_command(self.write(feature(contractor_tax_id="")))
         contractor = ConstructionSite.objects.get().contractor
