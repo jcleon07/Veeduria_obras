@@ -158,6 +158,22 @@ REST_FRAMEWORK = {
         "rest_framework.filters.SearchFilter",         # búsqueda por palabra (BR-18)
         "rest_framework.filters.OrderingFilter",       # ordenamiento (BR-19)
     ],
+    "DEFAULT_THROTTLE_RATES": {
+        "site_detail": "60/min",                       # NFR_03
+    },
+    "EXCEPTION_HANDLER": "apps.core.errors.api_exception_handler",  # NFR_05
+}
+
+# Logs to the console so `docker compose logs backend` shows them (NFR_05 reference codes)
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {"class": "logging.StreamHandler"},
+    },
+    "loggers": {
+        "apps": {"handlers": ["console"], "level": "INFO"},
+    },
 }
 
 # CSRF Nginx
