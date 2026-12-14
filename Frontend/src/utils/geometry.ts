@@ -38,3 +38,8 @@ export function toGeoJSON(kind: GeometryKind, points: LatLng[]): Geometry {
         ? { type: "Point", coordinates: [points[0][1], points[0][0]] }
         : { type: "LineString", coordinates: points.map(([lat, lng]) => [lng, lat]) };
 }
+export function toLatLngs(geometry: Geometry): LatLng[] {
+    /** Convierte [longitud, latitud] del backend a [latitud, longitud] de Leaflet. */
+    const coordinates = geometry.type === "Point" ? [geometry.coordinates] : geometry.coordinates;
+    return coordinates.map(([lng, lat]) => [lat, lng]);
+}

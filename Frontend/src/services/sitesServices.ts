@@ -9,6 +9,7 @@ import { type SiteListItem,
     type ResponsibleEntity, 
     type Contractor,
     type SiteCreate,
+    type SiteMapItem,
     type LocalityStatusCount } from "../types/api.types";
 
 
@@ -70,3 +71,9 @@ export const getSiteStatsByLocality = async (): Promise<LocalityStatusCount[]> =
 export const deleteSites = async (id:number):Promise<void> => {
     await apiBackend.delete(`sites/${id}/`);
 }
+
+export const getSitesMap = async (filters: SiteFilters = {}): Promise<SiteMapItem[]> => {
+    /** Trae las obras activas con sus coordenadas, según la búsqueda y los filtros. */
+    const response = await apiBackend.get<SiteMapItem[]>("sites/map/", filters);
+    return response.data;
+};

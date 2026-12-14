@@ -212,3 +212,12 @@ export type ReportMonthCount = {
     pending: number;
     resolved: number;
 };
+export type SiteMapItem = {
+    id: number;
+    name: string;
+    type: SiteType;
+    status: SiteStatus;
+    geometry_kind: GeometryKind;
+    geometry: Geometry;
+    physical_progress: number | null;
+};
