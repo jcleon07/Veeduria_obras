@@ -15,8 +15,9 @@ import type { ReactNode, MouseEvent } from 'react';
 import logo from '../assets/logo.svg';
 import WorkIcon from '../assets/engineer.svg';
 import SettingsMenu from './SettingsMenu';
+import { useAuth } from '../hooks/useAuth';
 
-type Role = "ADMIN" | "USER" | "GUEST";
+type Role = "administrator" | "citizen" | "GUEST";
 
 type LogStatus = "LOGGED_IN" | "LOGGED_OUT";
 
@@ -38,12 +39,26 @@ type SideBarComponentProps = {
 function SideBar({expanded, setExpanded}:SideBarComponentProps){
     const navigate = useNavigate();
 
-    const role = "GUEST" as Role; // test de views del sidebar
+    const { user, logout } = useAuth();
+
+    const role = user?.role || "GUEST";
 
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
     const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget);
+    };
+
+    const handleLogout = async () => {
+        console.log("loggin out");
+        try{
+            await logout();
+        }
+        catch(error){
+            console.error("Error al cerrar sesión:", error);
+        } finally {
+            navigate('/login');
+        }
     };
 
     const SideBarItems: SideBarProps[] = [
@@ -52,35 +67,35 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
             route: '/',
             icon: <HomeIcon sx={{ color:"var(--app-icon-color)", fontSize: "26px" }} />,
             name: 'Inicio',
-            role: ["USER", "GUEST"]
+            role: ["citizen", "GUEST"]
         },
         {
             hasRoute: true,
             route: '/dashboard',
             icon: <DashboardIcon sx={{ color:"var(--app-icon-color)", fontSize: "26px" }} />,
             name: 'Dashboard',
-            role: ["ADMIN"]
+            role: ["administrator"]
         },
         {
             hasRoute: true,
             route: '/profile',
             icon: <AccountCircleIcon sx={{ color:"var(--app-icon-color)", fontSize: "26px" }} />,
             name: 'Mi cuenta',
-            role: ["USER", "ADMIN"],
+            role: ["citizen", "administrator"],
         },
         {
             hasRoute: true,
             route: '/works',
             icon: <img src={WorkIcon} alt="Obras" style={{ width: '26px', height: '26px', filter: "var(--app-logo-filter)" }} />,
             name: 'Obras',
-            role: ["USER", "GUEST", "ADMIN"]
+            role: ["citizen", "GUEST", "administrator"]
         },
         {
             hasRoute: false,
             onClick: handleClick,
             icon: <NotificationsIcon sx={{ color:"var(--app-icon-color)", fontSize: "26px" }} />,
             name: 'Notificaciones',
-            role: ["USER", "ADMIN"]
+            role: ["citizen", "administrator"],
         }
     ]
 
@@ -169,7 +184,7 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
                     {expanded ?
                     <button
                         type="button"
-                        onClick={() => ( isLogged ? null : navigate('/login'))}
+                        onClick={isLogged ? handleLogout : () => navigate('/login')}
                         className={`
                         h-10 flex items-center gap-3 rounded-2xl
                         transition-all duration-200
@@ -191,7 +206,7 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
                         )}
                     </button>
                     :
-                    <IconButton onClick={() => ( isLogged ? null : navigate('/login'))} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}}>
+                    <IconButton onClick={isLogged ? handleLogout : () => navigate('/login')} sx={{"&:hover": { backgroundColor: "var(--app-icon-hover-color)",},}}>
                         { isLogged ?
                             <LogoutIcon sx={{ color: "var(--app-icon-color)", fontSize: "26px" }} />
                             : <LoginIcon sx={{ color: "var(--app-icon-color)", fontSize: "26px" }} />

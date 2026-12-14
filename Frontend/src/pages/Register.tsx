@@ -10,6 +10,7 @@ import { useState } from "react";
 import {validateEmail, validateEntry, validateEqual, validatePassword}  from "../utils/validate";
 import Button from '@mui/material/Button';
 import TermsDialog from "../components/TermsDialog";
+import { registerUser } from "../services/accountsServices";
 
 export default function Register() {
     const navigate = useNavigate();
@@ -27,6 +28,22 @@ export default function Register() {
     const [validConfirmPassword, setValidConfirmPassword] = useState<boolean | null>(null);
     const [openTermsDialog, setOpenTermsDialog] = useState(false);
     const [agreedToTerms, setAgreedToTerms] = useState(false);
+    
+    const handleRegister = async () => {
+        try {
+            await registerUser({
+                first_name: name,
+                last_name: lastName,
+                email: email,
+                password: password,
+                terms_accepted: agreedToTerms
+            });
+            console.log("User registered successfully");
+            navigate('/login');
+        } catch (error) {
+            console.error("Error registering user:", error);
+        }
+    };
 
     return (
         <main className="flex justify-center items-center h-screen w-full overflow-hidden">
@@ -111,7 +128,7 @@ export default function Register() {
                         </FormGroup>
                     </div>
                     <div className="flex flex-row justify-center items-center gap-4">
-                        <Buttons text="Registrarse" onClick={() => null} size='45' />
+                        <Buttons text="Registrarse" onClick={handleRegister} size='45' />
                         <Buttons text="Cancelar" onClick={() => navigate('/')} size='45' />
                     </div>
                 </div>

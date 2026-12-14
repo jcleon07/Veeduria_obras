@@ -4,6 +4,7 @@ import InputBox from "../components/InputBox";
 import Buttons from "../components/Buttons";
 import { useState } from "react";
 import {validateEmail, validateEntry}  from "../utils/validate";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Login() {
     const navigate = useNavigate();
@@ -11,11 +12,22 @@ export default function Login() {
     const [emailValido, setEmailValido] = useState<boolean | null>(null);
     const [password, setPassword] = useState('');
     const [passwordValido, setPasswordValido] = useState<boolean | null>(null);
+    const { login } = useAuth();
+    const handleLogin = async () => {
+        try{
+            await login({
+                email: email,
+                password: password
+            });
+            console.log("Usuario logueado satisfactoriamente");
+            navigate('/');
+        }
+        catch(error){
+            console.log("Error de logüeo");
+            throw error;
+        }
+    };
     
-    const iniciarSesion = () => {
-    console.log({ email, password });
-    }; // prueba de funcionalidad, ni por el putas esto puede salir a prod
-
     return (
         <main className="flex justify-center items-center h-screen w-full overflow-hidden">
             <div className="flex justify-center items-center flex-1 border-box max-w-200 h-130 border-[1.5px] border-[var(--app-border-color)] border-solid rounded-3xl p-1 bg-[var(--app-background-elements-color)]">
@@ -41,7 +53,7 @@ export default function Login() {
                         message="Campo obligatorio."/>
                     </div>
                     <div className="flex flex-row justify-center items-center p-2 gap-4">
-                        <Buttons text="Iniciar sesión" onClick={iniciarSesion} size='45' />
+                        <Buttons text="Iniciar sesión" onClick={handleLogin} size='45' />
                         <Buttons text="Cancelar" onClick={() => navigate('/')} size='45' />
                     </div>
                     <div className="flex flex-row justify-center items-center p-2 gap-4">

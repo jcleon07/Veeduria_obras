@@ -1,9 +1,9 @@
-import {useNavigate} from "react-router-dom";
+import {useNavigate, useLocation} from "react-router-dom";
 import { ArrowBackIosIcon } from "../../utils/Icons";
 import { type ChangeEvent, type ClipboardEvent, useRef, useState } from "react";
 import Buttons from "../../components/Buttons";
 import Button from '@mui/material/Button';
-
+import { passwordResetVerify } from "../../services/accountsServices";
 export default function VerifyCode() {
     const navigate = useNavigate();
     
@@ -15,7 +15,7 @@ export default function VerifyCode() {
         useRef<HTMLInputElement>(null),
         useRef<HTMLInputElement>(null),
     ];
-
+    const { email } = useLocation().state ?? {};
     const [code, setCode] = useState(["", "", "", "", "", ""]);
 
     function handleInput(event: ChangeEvent<HTMLInputElement>, index: number) {
@@ -48,6 +48,19 @@ export default function VerifyCode() {
         if (pastedCode.length === 6) {
             setCode(pastedCode.split(""));
             inputRefs[5].current?.focus();
+        }
+    }
+    const handleVerifyCode = async () => {
+        try {
+            const codeString = code.join("");
+            await passwordResetVerify({
+                email: email,
+                code: codeString
+            });
+            console.log("Código verificado satisfactoriamente");
+            navigate('/recover/new-password', {state: { email: email, code: codeString }});
+        } catch (error) {
+            console.error("Error al verificar el código:", error);
         }
     }
 
@@ -100,7 +113,7 @@ export default function VerifyCode() {
                     </form>
                 </div>
                 <div className="flex flex-row justify-center items-center p-2">
-                    <Buttons text="Verificar código" onClick={() => navigate('/recover/new-password')} size='45' />
+                    <Buttons text="Verificar código" onClick={handleVerifyCode} size='45' />
                 </div>
             </div>
         </main>

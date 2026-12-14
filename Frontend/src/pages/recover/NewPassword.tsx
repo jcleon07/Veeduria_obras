@@ -1,10 +1,12 @@
-import {useNavigate} from "react-router-dom";
+import {useNavigate, useLocation} from "react-router-dom";
 import { ArrowBackIosIcon } from "../../utils/Icons";
 import InputBox from "../../components/InputBox";
 import Buttons from "../../components/Buttons";
 import { useState } from "react";
 import {validatePassword, validateEqual}  from "../../utils/validate";
 import Button from '@mui/material/Button';
+import { passwordResetConfirm } from "../../services/accountsServices";
+import { useAuth } from "../../hooks/useAuth";
 
 export default function NewPassword() {
     const navigate = useNavigate();
@@ -12,7 +14,23 @@ export default function NewPassword() {
     const [validPassword, setValidPassword] = useState<boolean | null>(null);
     const [confirmPassword, setConfirmPassword] = useState('');
     const [validConfirmPassword, setValidConfirmPassword] = useState<boolean | null>(null);
-
+    const { setUser } = useAuth();
+    const { email, code } = useLocation().state ?? {};
+    const handleChangePassword = async () => {
+        try {
+            await passwordResetConfirm({
+                email: email,
+                code: code,
+                new_password: password
+            });
+            console.log("Contraseña cambiada satisfactoriamente");
+            setUser(null);
+            navigate('/login');
+        } catch (error) {
+            console.error("Error al cambiar la contraseña:", error);
+        }
+    }
+                
     return (
         <main className="flex justify-center items-center h-screen w-full overflow-hidden">
             <div className="flex justify-start flex-col flex-1 border-box max-w-200 h-130 border-[1.5px] border-[var(--app-border-color)] border-solid rounded-3xl p-1">
@@ -54,7 +72,7 @@ export default function NewPassword() {
                         message="Contraseña es distinta"/>
                 </div>
                 <div className="flex flex-row justify-center items-center mt-4">
-                    <Buttons text="Cambiar contraseña" onClick={() => navigate('/login')} size='55' />
+                    <Buttons text="Cambiar contraseña" onClick={handleChangePassword} size='55' />
                 </div>
             </div>
         </main>

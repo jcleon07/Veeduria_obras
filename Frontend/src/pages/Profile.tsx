@@ -8,26 +8,55 @@ import { BookmarkBorderIcon,
 import Avatar from '@mui/material/Avatar';
 import { useState } from "react";
 import { ButtonBase, TextField } from "@mui/material";
+import { useAuth } from "../hooks/useAuth";
+import { editProfile } from "../services/accountsServices";
 
 export default function Profile() {
+    const { user, setUser } = useAuth();
+    const [avatarFile, setAvatarFile] = useState<File | null>(null);
+    const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
     const navigate = useNavigate();
-    const [editing, setEditing] = useState<boolean | null>(null);
-    const [name, setName] = useState('');
+    const [editing, setEditing] = useState(false);
+    const [saving, setSaving] = useState(false);
     const [description, setDescription] = useState('');
-    // const [date, setDate] = useState('');
-    const [avatarSrc, setAvatarSrc] = useState<string | undefined>(undefined);
-    const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-        if (file) {
-        // Read the file as a data URL
-        const reader = new FileReader();
-        reader.onload = () => {
-            setAvatarSrc(reader.result as string);
-        };
-        reader.readAsDataURL(file);
-        }
-    };
+    const  avatarSrc = avatarPreview ?? user?.profile_photo ?? undefined;
+    const startEditing = () => {
+        setEditing(true);
+        setDescription(user?.description ?? '');
+    }
+    const resetAvar = () => {
+        if(avatarPreview) URL.revokeObjectURL(avatarPreview);
+        setAvatarFile(null);
+        setAvatarPreview(null);
+    }
 
+    const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        if (avatarPreview) URL.revokeObjectURL(avatarPreview);
+        setAvatarFile(file);
+        setAvatarPreview(URL.createObjectURL(file));
+    };
+    const handleSave = async () => {
+        setSaving(true);
+        try{
+            const updated = await editProfile({
+                description: description,
+                ...(avatarFile && { profile_photo: avatarFile })
+            });
+            setUser(updated);
+            resetAvar();
+            setEditing(false);
+        } catch (error) {
+            console.error("Error updating profile:", error);
+        } finally {
+            setSaving(false);
+    }
+    };
+    const handleCancel = () => {
+        resetAvar();
+        setEditing(false);
+    }
     return (
         <main className="h-full w-full p-6 box-border">
             <div className="flex h-full w-full gap-4 overflow-hidden">
@@ -96,13 +125,13 @@ export default function Profile() {
                             </div>    
                             )}
                             </ButtonBase>
-                            <InputBox name="Nombre de usuario" label="name" type="text" value={name} onChange={setName} isDisabled={!editing} maxLength={40}
+                            <InputBox name="Nombre de usuario" label="name" type="text" value={user?.first_name+' '+user?.last_name} isDisabled onChange={()=>null}
                                 validate={true}/>
                         </div>
                         <div className="flex flex-col items-center p-2 gap-4">
-                            <InputBox name="Correo electrónico" label="email" type="email" value="ejemplo@correo.com" onChange={()=>null} isDisabled 
+                            <InputBox name="Correo electrónico" label="email" type="email" value={user?.email || ' '} onChange={()=>null} isDisabled 
                             validate={true}/>
-                            <InputBox name="Fecha de registro" label="date" type="date" value="01-01-2023" onChange={()=>null} isDisabled 
+                            <InputBox name="Fecha de registro" label="date" type="date" value={user?.created_at || ' '} onChange={()=>null} isDisabled 
                             validate={true}/>
                             <div className="flex flex-col w-full">
                             <label
@@ -114,14 +143,14 @@ export default function Profile() {
                             <TextField
                             id="filled-multiline-static"
                             disabled={!editing}
-                            value={description}
+                            value={editing ? description : user?.description || ''}
                             onChange={(e) => setDescription(e.target.value)}
                             multiline
                             rows={4}
                             variant="outlined"
                             fullWidth
                             placeholder="Escribe tu comentario aquí..."
-                            slotProps={{htmlInput: {maxLength: 200}}}
+                            slotProps={{htmlInput: {maxLength: 400}}}
                             sx={{
                                 fontFamily: 'Space Mono',
                                 "& .MuiOutlinedInput-root": {
@@ -145,8 +174,8 @@ export default function Profile() {
                             </div>
                         </div>
                         <div className="flex flex-row items-center justify-center gap-4 p-2">
-                            <Buttons text={editing ? "Guardar cambios" : "Editar perfil"} onClick={() => setEditing((current) => !current)} />
-                            <Buttons text="Actualizar Contraseña" onClick={() => {navigate('/recover/identify')}} />
+                            <Buttons text={editing ?(saving ? "Guardando..." : "Guardar cambios") : "Editar perfil"} onClick={editing ? handleSave : startEditing} />
+                            <Buttons text={editing ? "Cancelar" : "Actualizar Contraseña"} onClick={editing ? handleCancel : () => {navigate('/recover/identify')}} />
                         </div>
                     </div>
                 </div>

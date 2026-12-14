@@ -5,12 +5,20 @@ import Buttons from "../../components/Buttons";
 import { useState } from "react";
 import {validateEmail}  from "../../utils/validate";
 import Button from '@mui/material/Button';
-
+import { passwordResetRequest } from "../../services/accountsServices";
 export default function Identify() {
     const navigate = useNavigate();
     const [email, setEmail] = useState('');
     const [emailValido, setEmailValido] = useState<boolean | null>(null);
-
+    const handleConfirmEmail = async () => {
+        try {
+            await passwordResetRequest(email);
+            console.log("Correo de recuperación enviado satisfactoriamente");
+            navigate('/recover/verify-code', {state: { email: email }});
+        } catch (error) {
+            console.error("Error al enviar el correo de recuperación:", error);
+        }
+    }
     return (
         <main className="flex justify-center items-center h-screen w-full overflow-hidden">
             <div className="flex justify-start flex-col flex-1 border-box max-w-200 h-130 border-[1.5px] border-[var(--app-border-color)] border-solid rounded-3xl p-1">
@@ -49,7 +57,7 @@ export default function Identify() {
                         message="Ingresa un correo válido."/>
                     </div>
                     <div className="flex justify-center items-center">
-                        <Buttons text="Enviar código" onClick={() => navigate('/recover/verify-code')} size='45' />
+                        <Buttons text="Enviar código" onClick={handleConfirmEmail} size='45' />
                     </div>
                 </div>
             </div>
