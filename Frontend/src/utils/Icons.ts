@@ -1,6 +1,7 @@
 import MenuIcon from '@mui/icons-material/Menu';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
+import BookmarkIcon from '@mui/icons-material/Bookmark';
 import LibraryBooksIcon from '@mui/icons-material/LibraryBooks';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import SettingsIcon from '@mui/icons-material/Settings';
@@ -31,6 +32,7 @@ export {
     MenuIcon,
     AccountCircleIcon,
     BookmarkBorderIcon,
+    BookmarkIcon,
     LibraryBooksIcon,
     NotificationsIcon,
     SettingsIcon,

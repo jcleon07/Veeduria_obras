@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Menu from "@mui/material/Menu";
 import Button from "@mui/material/Button";
-import { StarIcon, CommentIcon, FolderOpenIcon, EditSquareIcon, DeleteIcon, FileDownloadIcon, DonutLargeIcon, BookmarkBorderIcon } from "../utils/Icons";
+import { StarIcon, CommentIcon, FolderOpenIcon, EditSquareIcon, DeleteIcon, FileDownloadIcon, DonutLargeIcon, BookmarkBorderIcon, BookmarkIcon } from "../utils/Icons";
 import { useAuth } from '../hooks/useAuth';
 
 type Role = "administrator" | "citizen" | "GUEST";
@@ -16,6 +16,7 @@ type WorkOptionsMenuProps = {
   onDelete?: () => void;
   onExport?: () => void;
   onFavorite?: () => void;
+  isFavorite?: boolean;   // true: la opción dice "Quitar de favoritos"
 };
 
 type MenuOption = {
@@ -50,7 +51,7 @@ const buttonSx = {
 
 export default function WorkOptionsMenu({
   anchorEl, setAnchorEl, setOpenCommentDialog, setOpenRatingDialog,
-  onEdit, onDelete, onExport, onFavorite,
+  onEdit, onDelete, onExport, onFavorite, isFavorite = false,
 }: WorkOptionsMenuProps) {
   const { user } = useAuth();
   const role: Role = user?.role ?? "GUEST";
@@ -77,7 +78,9 @@ export default function WorkOptionsMenu({
       options: [
         { label: "Agregar calificación", icon: <StarIcon sx={iconSx} />, roles: ["citizen"], onClick: () => setOpenRatingDialog(true) },
         { label: "Agregar comentario", icon: <CommentIcon sx={iconSx} />, roles: ["citizen"], onClick: () => setOpenCommentDialog(true) },
-        { label: "Agregar a favoritos", icon: <BookmarkBorderIcon sx={iconSx} />, roles: ["citizen"], onClick: onFavorite },
+        isFavorite
+          ? { label: "Quitar de favoritos", icon: <BookmarkIcon sx={iconSx} />, roles: ["citizen"], onClick: onFavorite }
+          : { label: "Agregar a favoritos", icon: <BookmarkBorderIcon sx={iconSx} />, roles: ["citizen"], onClick: onFavorite },
       ],
     },
   ];

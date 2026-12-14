@@ -210,6 +210,19 @@ class SubscriptionViewTests(ParticipationTestCase):
         self.delete(address, self.ana)
         self.assertEqual(self.get(url("my-subscriptions"), self.ana)["count"], 0)
 
+    def test_check_subscription(self):
+        """GET says whether the citizen follows the site; cancelled ones count as not subscribed."""
+        address = url("site-subscription", self.site.pk)
+        self.assertEqual(self.get(address, self.ana), {"is_subscribed": False})
+        self.post(address, self.ana, expected=200)
+        self.assertEqual(self.get(address, self.ana), {"is_subscribed": True})
+        self.assertEqual(self.get(address, self.pedro), {"is_subscribed": False})
+        self.delete(address, self.ana)
+        self.assertEqual(self.get(address, self.ana), {"is_subscribed": False})
+        self.get(url("site-subscription", 999999), self.ana, expected=404)
+        for user in (None, self.admin):
+            self.get(address, user, expected=403)
+
     def test_only_citizens_subscribe(self):
         """Visitors and administrators get 403 (BR-04)."""
         for user in (None, self.admin):

@@ -65,6 +65,11 @@ def list_user_subscriptions(user) -> QuerySet[Subscription]:
     )
 
 
+def is_subscribed(user, site) -> bool:
+    """Whether the citizen has an active subscription to the site."""
+    return Subscription.objects.filter(citizen=user, construction_site=site, is_active=True).exists()
+
+
 def list_active_subscribers(site) -> QuerySet:
     """Users to notify about a site (BR-33): active subscription and active account."""
     return (

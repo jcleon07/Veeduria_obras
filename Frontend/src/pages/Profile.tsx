@@ -10,6 +10,11 @@ import { useState } from "react";
 import { ButtonBase, TextField } from "@mui/material";
 import { useAuth } from "../hooks/useAuth";
 import { editProfile } from "../services/accountsServices";
+import { getUserComments, getUserSubscriptions } from "../services/participationServices";
+import { usePaginatedList } from "../hooks/usePaginatedList";
+
+const formatDate = (iso: string) =>
+    new Date(iso).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" });
 
 export default function Profile() {
     const { user, setUser } = useAuth();
@@ -20,6 +25,55 @@ export default function Profile() {
     const [saving, setSaving] = useState(false);
     const [description, setDescription] = useState('');
     const  avatarSrc = avatarPreview ?? user?.profile_photo ?? undefined;
+
+    // Obras suscritas e historial de comentarios: solo ciudadanos (a un administrador el backend responde 403)
+    const isCitizen = user?.role === "citizen";
+    const subscriptions = usePaginatedList(getUserSubscriptions, isCitizen);
+    const activity = usePaginatedList(getUserComments, isCitizen);
+
+    // Una suscripción por obra: la fila usa el id de la obra y el clic la abre directamente
+    const subscriptionItems = isCitizen
+        ? subscriptions.items.map((subscription) => ({
+            id: subscription.construction_site.id,
+            name: subscription.construction_site.name,
+            description: `Suscrito desde ${formatDate(subscription.created_at)}`,
+        }))
+        : [];
+    const subscriptionsEmptyMessage =
+        !isCitizen ? "Las suscripciones a obras son solo para ciudadanos."
+        : subscriptions.error ? "No se pudieron cargar tus obras. Intenta de nuevo más tarde."
+        : "Aún no sigues ninguna obra.";
+
+    const activityItems = isCitizen
+        ? activity.items.map((comment) => ({
+            id: comment.id,
+            name: `${comment.construction_site.name} · ${formatDate(comment.published_at)}`,
+            description: comment.text,
+        }))
+        : [];
+    const activityEmptyMessage =
+        !isCitizen ? "El historial de comentarios es solo para ciudadanos."
+        : activity.error ? "No se pudo cargar tu actividad. Intenta de nuevo más tarde."
+        : "Aún no has comentado ninguna obra.";
+
+    // onClick recibe el id del comentario: se busca su obra para abrirla
+    const openCommentedSite = (commentId: number) => {
+        const comment = activity.items.find((item) => item.id === commentId);
+        if (comment) navigate(`/works/${comment.construction_site.id}`);
+    };
+
+    const loadMoreFooter = (list: { hasMore: boolean; loadMore: () => void; loadingMore: boolean }) =>
+        isCitizen && list.hasMore && (
+            <div className="flex justify-center pb-3">
+                <ButtonBase
+                onClick={list.loadMore}
+                disabled={list.loadingMore}
+                className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-link-color)] px-3 py-1 rounded-lg"
+                >
+                    {list.loadingMore ? "Cargando..." : "Ver más"}
+                </ButtonBase>
+            </div>
+        );
     const startEditing = () => {
         setEditing(true);
         setDescription(user?.description ?? '');
@@ -183,18 +237,22 @@ export default function Profile() {
                     <div className="h-1/2 border-[1.5px] border-box border-[var(--app-border-color)] overflow-hidden rounded-xl">
                     <SmallLists
                         name="Obras"
-                        description="Tus obras guardadas."
-                        values={[]}
-                        onClick={() => null}
+                        description="Obras que sigues."
+                        values={subscriptionItems}
+                        onClick={(siteId) => navigate(`/works/${siteId}`)}
+                        emptyMessage={subscriptionsEmptyMessage}
+                        footer={loadMoreFooter(subscriptions)}
                         icon={<BookmarkBorderIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
                     />
                     </div>
                     <div className="h-1/2 border-[1.5px] border-box border-[var(--app-border-color)] overflow-hidden rounded-xl">
                     <SmallLists
                         name="Actividad"
-                        description="Mi actividad reciente."
-                        values={[]}
-                        onClick={() => null}
+                        description="Mis comentarios recientes."
+                        values={activityItems}
+                        onClick={openCommentedSite}
+                        emptyMessage={activityEmptyMessage}
+                        footer={loadMoreFooter(activity)}
                         icon={<LibraryBooksIcon sx={{ color: "var(--app-icon-list-color)", fontSize: "26px" }} />}
                     />
                     </div>

@@ -3,6 +3,7 @@ import { useNavigate, useParams} from "react-router-dom";
 import { isAxiosError } from "axios";
 import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
+import Snackbar from "@mui/material/Snackbar";
 import { LineChart } from "@mui/x-charts/LineChart";
 
 import CommentDialog from "../components/CommentDialog";
@@ -14,15 +15,22 @@ import WorkOptionsMenu from "../components/WorkOptionsMenu";
 import { StarIcon, CommentIcon, ArrowBackIosIcon, MoreVertIcon } from "../utils/Icons";
 import obraImage from "../assets/obras.jpg";
 
-import type { SingleSite, ProgressRecord, SiteRating, SiteAverage } from "../types/api.types";
+import type { SingleSite, ProgressRecord, SiteRating, SiteAverage, SiteComment } from "../types/api.types";
 import { getSingleSite, geSiteProgress, deleteSites } from "../services/sitesServices";
 import { STATUS_LABELS } from "../utils/labels";
-import { getSiteRatings, getSitesAverage } from "../services/participationServices";
+import { getSiteRatings, getSitesAverage, getSiteComments, getSubscriptionStatus, subscribeToSite, unsubscribeFromSite } from "../services/participationServices";
+import { useAuth } from "../hooks/useAuth";
 
 export default function SingleWork() {
     const { id } = useParams();
     const siteId = Number(id);
     const navigate = useNavigate();
+    const { user } = useAuth();
+    // Favoritos = suscripción a la obra (solo ciudadanos). null mientras no se sabe.
+    const isCitizen = user?.role === "citizen";
+    const [isSubscribed, setIsSubscribed] = useState<boolean | null>(null);
+    const [savingFavorite, setSavingFavorite] = useState(false);
+    const [favoriteMessage, setFavoriteMessage] = useState<string | null>(null);
     const [openRatingDialog, setOpenRatingDialog] = useState(false);
     const [openCommentDialog, setOpenCommentDialog] = useState(false);
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -41,6 +49,11 @@ export default function SingleWork() {
     const [ratingSummary, setRatingSummary] = useState<SiteAverage | null>(null);
     // Cambia después de calificar para volver a pedir el promedio
     const [ratingSummaryVersion, setRatingSummaryVersion] = useState(0);
+    // Comentarios paginados (20 por página). commentsCount es el total del backend; null si falló la carga.
+    const [comments, setComments] = useState<SiteComment[]>([]);
+    const [commentsCount, setCommentsCount] = useState<number | null>(null);
+    const [commentsNextPage, setCommentsNextPage] = useState<number | null>(null);
+    const [loadingMoreComments, setLoadingMoreComments] = useState(false);
 
     const handleDelete = async () => {
         setDeleting(true);
@@ -111,6 +124,86 @@ export default function SingleWork() {
         return () => { ignore = true; };
     }, [siteId, ratingSummaryVersion]);
 
+    // Primera página de comentarios
+    useEffect(() => {
+        let ignore = false;
+        getSiteComments(siteId, 1)
+            .then((data) => {
+                if (!ignore) {
+                    setComments(data.results);
+                    setCommentsCount(data.count);
+                    setCommentsNextPage(data.next ? 2 : null);
+                }
+            })
+            .catch((error) => {
+                if (!ignore) {
+                    console.error("Error fetching comments:", error);
+                    setComments([]); // no dejar los comentarios de otra obra
+                    setCommentsCount(null);
+                    setCommentsNextPage(null);
+                }
+            });
+        return () => { ignore = true; };
+    }, [siteId]);
+
+    const loadMoreComments = async () => {
+        if (commentsNextPage === null || loadingMoreComments) return;
+        setLoadingMoreComments(true);
+        try {
+            const data = await getSiteComments(siteId, commentsNextPage);
+            // Si se publicó un comentario, las páginas se corren uno: se evita repetirlos por id
+            setComments((prev) => {
+                const shown = new Set(prev.map((comment) => comment.id));
+                return [...prev, ...data.results.filter((comment) => !shown.has(comment.id))];
+            });
+            setCommentsCount(data.count);
+            setCommentsNextPage(data.next ? commentsNextPage + 1 : null);
+        } catch (error) {
+            console.error("Error fetching more comments:", error);
+        } finally {
+            setLoadingMoreComments(false);
+        }
+    };
+
+    useEffect(() => {
+        if (!isCitizen) return; // a visitantes y administradores el backend responde 403
+        let ignore = false;
+        getSubscriptionStatus(siteId)
+            .then((subscribed) => { if (!ignore) setIsSubscribed(subscribed); })
+            .catch((error) => {
+                if (!ignore) {
+                    console.error("Error fetching subscription status:", error);
+                    setIsSubscribed(null);
+                }
+            });
+        return () => { ignore = true; };
+    }, [siteId, isCitizen]);
+
+    const toggleFavorite = async () => {
+        if (savingFavorite) return;
+        setSavingFavorite(true);
+        try {
+            if (isSubscribed) {
+                await unsubscribeFromSite(siteId);
+                setIsSubscribed(false);
+                setFavoriteMessage("Quitaste la obra de favoritos.");
+            } else {
+                await subscribeToSite(siteId);
+                setIsSubscribed(true);
+                setFavoriteMessage("Agregaste la obra a favoritos. Te avisaremos por correo cuando cambie su avance o su fecha estimada de entrega.");
+            }
+        } catch (error) {
+            const status = isAxiosError(error) ? error.response?.status : undefined;
+            setFavoriteMessage(
+                status === 401 || status === 403 ? "Solo los ciudadanos con sesión iniciada pueden seguir obras."
+                : status === 404 ? "La obra ya no existe."
+                : "No se pudo actualizar favoritos. Intenta de nuevo."
+            );
+        } finally {
+            setSavingFavorite(false);
+        }
+    };
+
     const progressDates = progress.map((record) => new Date(record.recorded_at));
     const progressValues = progress.map((record) => record.physical_progress);
     const latestProgress = progressValues[progressValues.length - 1] || 0;
@@ -118,6 +211,11 @@ export default function SingleWork() {
         ratingSummary === null ? "Promedio: —"
         : ratingSummary.average === null ? "Sin calificaciones"
         : `Promedio: ${ratingSummary.average.toFixed(1)} (${ratingSummary.count})`;
+    const commentItems = comments.map((comment) => ({
+        id: comment.id,
+        name: `${comment.author_name} · ${new Date(comment.published_at).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" })}`,
+        description: comment.text,
+    }));
     const ratingItems = ratings.map((rating) => ({
         id: rating.id,
         name: `${rating.score} / 5`,
@@ -181,7 +279,16 @@ export default function SingleWork() {
                     Opciones
                 </Button>
                 <WorkOptionsMenu anchorEl={anchorEl} setAnchorEl={setAnchorEl} setOpenRatingDialog={setOpenRatingDialog} setOpenCommentDialog={setOpenCommentDialog}
-                onDelete={() => { setDeleteError(null); setOpenDeleteDialog(true); }} />
+                onDelete={() => { setDeleteError(null); setOpenDeleteDialog(true); }}
+                onFavorite={toggleFavorite}
+                isFavorite={isSubscribed === true} />
+                <Snackbar
+                open={favoriteMessage !== null}
+                autoHideDuration={4000}
+                onClose={() => setFavoriteMessage(null)}
+                message={favoriteMessage}
+                anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+                />
                 <DeleteSiteDialog
                 open={openDeleteDialog}
                 siteName={obraDetails.name}
@@ -199,7 +306,15 @@ export default function SingleWork() {
                     setRatingSummaryVersion((version) => version + 1); // volver a pedir el promedio
                 }}
                 />
-                <CommentDialog open={openCommentDialog} onClose={() => setOpenCommentDialog(false)} />
+                <CommentDialog
+                open={openCommentDialog}
+                siteId={siteId}
+                onClose={() => setOpenCommentDialog(false)}
+                onCommented={(created) => {
+                    setComments((prev) => [created, ...prev]); // el más reciente primero, como el backend
+                    setCommentsCount((count) => (count ?? 0) + 1);
+                }}
+                />
                 </div>
             </div>
             <div className="flex min-h-0 min-w-0 flex-[7] gap-4">
@@ -294,7 +409,7 @@ export default function SingleWork() {
                             name="Calificaciones"
                             description="Percepción de los ciudadanos."
                             values={ratingItems}
-                            onClick={() => {}}
+                            emptyMessage="Aún no hay calificaciones."
                             icon={<StarIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
                         />
                         <div className="flex flex-col absolute shrink-0 right-4 top-4 rounded-xl bg-[rgba(46,111,64,0.1)] p-4  text-right">
@@ -307,12 +422,25 @@ export default function SingleWork() {
                         <SmallLists
                             name="Comentarios"
                             description="Opinión de los ciudadanos."
-                            values={[]}
-                            onClick={() => {}}
+                            values={commentItems}
+                            emptyMessage="Aún no hay comentarios."
+                            footer={commentsNextPage !== null && (
+                                <div className="flex justify-center pb-3">
+                                    <Button
+                                    onClick={loadMoreComments}
+                                    disabled={loadingMoreComments}
+                                    sx={{ color: "var(--app-link-color)", fontFamily: '"Space Mono", monospace', textTransform: "none" }}
+                                    >
+                                        {loadingMoreComments ? "Cargando..." : "Ver más comentarios"}
+                                    </Button>
+                                </div>
+                            )}
                             icon={<CommentIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
                         />
                         <div className="flex flex-col right-4 absolute shrink-0 top-4 rounded-xl bg-[rgba(111,78,55,0.1)] p-4  text-right">
-                            <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[rgba(111,78,55,1)]">Total: 50</p>
+                            <p className="font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[rgba(111,78,55,1)]">
+                                Total: {commentsCount ?? "—"}
+                            </p>
                         </div>
                     </div>
                 </div>

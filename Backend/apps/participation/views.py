@@ -185,9 +185,14 @@ class ReportResolveView(APIView):
 
 
 class SiteSubscriptionView(APIView):
-    """POST and DELETE sites/<id>/subscription/: subscribe or cancel (BR-04, BR-32)."""
+    """GET, POST and DELETE sites/<id>/subscription/: check, subscribe or cancel (BR-04, BR-32)."""
 
     permission_classes = [IsCitizen]
+
+    def get(self, request, pk):
+        """Whether the citizen follows the site, to show "add" or "remove" in the page."""
+        site = _get_or_404(get_site, pk, SITE_NOT_FOUND)
+        return Response({"is_subscribed": selectors.is_subscribed(request.user, site)})
 
     def post(self, request, pk):
         """Subscribe, or reactivate a cancelled subscription."""

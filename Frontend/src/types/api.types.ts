@@ -174,3 +174,15 @@ export type SiteComment = {
     published_at: string;
     is_mine: boolean;
 };
+export type UserComment = SiteComment & {
+    construction_site: { id: number; name: string };
+};
+
+// GET participation/me/subscriptions/ (solo ciudadanos): obras que sigue el ciudadano.
+// El backend solo lista las activas; una suscripción por obra.
+export type SiteSubscription = {
+    id: number;
+    construction_site: { id: number; name: string };
+    created_at: string;
+    is_active: boolean;
+};

@@ -1,4 +1,5 @@
 import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
@@ -6,20 +7,49 @@ import Divider from '@mui/material/Divider';
 import Avatar from '@mui/material/Avatar';
 import type { ReactNode } from "react";
 
-type ListValues = {
+// Una fila de la lista. Cada pantalla arma sus filas con sus datos:
+// calificaciones (name: "4 / 5", description: fecha), comentarios (name: autor, description: texto), etc.
+export type SmallListItem = {
     id: number;
-    name: string;
-    description: string;
-}
-type ListPetitionsProps = {
-    name: string;
-    description: string;
-    values: ListValues[];
-    onClick:(value:number) => void;
-    icon: ReactNode;
+    name: string;           // texto principal
+    description: string;    // texto secundario
 };
 
-export default function ListProfile({ name, description, values, onClick, icon}: ListPetitionsProps) {
+type SmallListsProps = {
+    name: string;
+    description: string;
+    values: SmallListItem[];
+    onClick?: (id: number) => void;     // sin onClick las filas solo se muestran (no son botones)
+    icon: ReactNode;
+    emptyMessage?: string;              // texto cuando values está vacío
+    footer?: ReactNode;                 // contenido al final de la lista, p. ej. un botón "Ver más"
+};
+
+const itemTextSx = {
+    '& .MuiListItemText-primary': {
+        fontFamily: 'Space Mono, monospace',
+        fontSize: 'var(--app-font-size-fourth)',
+    },
+    '& .MuiListItemText-secondary': {
+        fontFamily: 'Space Mono, monospace',
+        fontSize: 'var(--app-font-size-fifth)',
+        whiteSpace: 'pre-line',     // respeta los saltos de línea de los comentarios
+        overflowWrap: 'anywhere',   // palabras o enlaces largos no desbordan la tarjeta
+    },
+};
+
+export default function SmallLists({ name, description, values, onClick, icon, emptyMessage = "Aún no hay registros.", footer }: SmallListsProps) {
+    const renderContent = (value: SmallListItem) => (
+        <>
+            <ListItemIcon>
+                <Avatar sx={{ bgcolor: 'var(--app-icon-color)' }}>
+                    {icon}
+                </Avatar>
+            </ListItemIcon>
+            <ListItemText primary={value.name} secondary={value.description} sx={itemTextSx} />
+        </>
+    );
+
     return (
         <main className="flex h-full min-w-0 w-full flex-col overflow-hidden">
             <div className="flex  flex-col shrink-0 p-4 gap-1">
@@ -32,8 +62,13 @@ export default function ListProfile({ name, description, values, onClick, icon}:
             </div>
             <Divider sx={{ borderTop: '1.5px solid var(--app-border-color)' }} />
             <div className="min-h-0 w-full flex-1 overflow-y-auto [scrollbar-gutter:stable]">
-                <List component="nav" aria-label="main mailbox folders" sx={{ width: '100%' }}>
-                {values.map((value) => (
+                {values.length === 0 ? (
+                    <p className="p-4 font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-font-color-secondary)]">
+                        {emptyMessage}
+                    </p>
+                ) : (
+                <List aria-label={name} sx={{ width: '100%' }}>
+                {values.map((value) => onClick ? (
                     <ListItemButton
                     key={value.id}
                     onClick={() => onClick(value.id)}
@@ -49,33 +84,16 @@ export default function ListProfile({ name, description, values, onClick, icon}:
                         }
                     }}
                     >
-                    <ListItemIcon>
-                        <Avatar
-                        sx={{
-                            bgcolor: 'var(--app-icon-color)',
-                        }}
-                        >
-                            {icon}
-                        </Avatar>
-                    </ListItemIcon>
-                    <ListItemText 
-                    primary={`Petición ${value}`}
-                    secondary={`Descripción de la petición ${value}`} 
-                    sx={{
-                        '& .MuiListItemText-primary': {
-                            fontFamily: 'Space Mono, monospace',
-                            fontSize: 'var(--app-font-size-fourth)',
-                        },
-                        '& .MuiListItemText-secondary': {
-                            fontFamily: 'Space Mono, monospace',
-                            fontSize: 'var(--app-font-size-fifth)',
-                        }
-                    }}
-                    />
+                        {renderContent(value)}
                     </ListItemButton>
-                ))
-                }
+                ) : (
+                    <ListItem key={value.id} sx={{ my: 0.5, mx: 2, width: 'auto', borderRadius: 2, gap: 2 }}>
+                        {renderContent(value)}
+                    </ListItem>
+                ))}
                 </List>
+                )}
+                {footer}
             </div>
         </main>
     );
