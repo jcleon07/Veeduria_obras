@@ -4,21 +4,25 @@ import { isAxiosError } from "axios";
 import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
 import Snackbar from "@mui/material/Snackbar";
+import IconButton from "@mui/material/IconButton";
+import Tooltip from "@mui/material/Tooltip";
 import { LineChart } from "@mui/x-charts/LineChart";
 
 import CommentDialog from "../components/CommentDialog";
 import DeleteSiteDialog from "../components/DeleteSiteDialog";
+import ConfirmDialog from "../components/ConfirmDialog";
+import ReportDialog from "../components/ReportDialog";
 import RatingDialog from "../components/RatingDialog";
 import SmallLists from "../components/SmallLists";
 import WorkOptionsMenu from "../components/WorkOptionsMenu";
 
-import { StarIcon, CommentIcon, ArrowBackIosIcon, MoreVertIcon } from "../utils/Icons";
+import { StarIcon, CommentIcon, ArrowBackIosIcon, MoreVertIcon, DeleteIcon, FlagIcon } from "../utils/Icons";
 import obraImage from "../assets/obras.jpg";
 
 import type { SingleSite, ProgressRecord, SiteRating, SiteAverage, SiteComment } from "../types/api.types";
 import { getSingleSite, geSiteProgress, deleteSites } from "../services/sitesServices";
 import { STATUS_LABELS } from "../utils/labels";
-import { getSiteRatings, getSitesAverage, getSiteComments, getSubscriptionStatus, subscribeToSite, unsubscribeFromSite } from "../services/participationServices";
+import { getSiteRatings, getSitesAverage, getSiteComments, getSubscriptionStatus, subscribeToSite, unsubscribeFromSite, deleteComment } from "../services/participationServices";
 import { useAuth } from "../hooks/useAuth";
 import { downloadSitePetition, downloadSiteSheet, type DownloadedFile } from "../services/documentsServices";
 import { blobErrorMessage, saveBlob } from "../utils/download";
@@ -30,11 +34,17 @@ export default function SingleWork() {
     const { user } = useAuth();
     // Favoritos = suscripción a la obra (solo ciudadanos). null mientras no se sabe.
     const isCitizen = user?.role === "citizen";
+    const isAdmin = user?.role === "administrator";
     const [isSubscribed, setIsSubscribed] = useState<boolean | null>(null);
     const [savingFavorite, setSavingFavorite] = useState(false);
     // Mensaje corto abajo de la pantalla (favoritos, descargas)
     const [notice, setNotice] = useState<string | null>(null);
     const [downloading, setDownloading] = useState(false);
+    // Acciones sobre un comentario: reportar (ciudadano, ajeno) y eliminar (autor o administrador)
+    const [reportingCommentId, setReportingCommentId] = useState<number | null>(null);
+    const [commentToDelete, setCommentToDelete] = useState<number | null>(null);
+    const [deletingComment, setDeletingComment] = useState(false);
+    const [deleteCommentError, setDeleteCommentError] = useState<string | null>(null);
     const [openRatingDialog, setOpenRatingDialog] = useState(false);
     const [openCommentDialog, setOpenCommentDialog] = useState(false);
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -229,6 +239,60 @@ export default function SingleWork() {
         }
     };
 
+    const handleDeleteComment = async () => {
+        if (commentToDelete === null || deletingComment) return;
+        setDeletingComment(true);
+        setDeleteCommentError(null);
+        try {
+            await deleteComment(commentToDelete);
+            setComments((prev) => prev.filter((comment) => comment.id !== commentToDelete));
+            setCommentsCount((count) => (count === null ? count : Math.max(0, count - 1)));
+            setCommentToDelete(null);
+            setNotice("Comentario eliminado.");
+        } catch (error) {
+            const status = isAxiosError(error) ? error.response?.status : undefined;
+            if (status === 404) {
+                // Ya no existe (p. ej. lo borró un administrador): se quita de la lista igual
+                setComments((prev) => prev.filter((comment) => comment.id !== commentToDelete));
+                setCommentToDelete(null);
+                setNotice("El comentario ya había sido eliminado.");
+            } else {
+                setDeleteCommentError(
+                    status === 401 || status === 403 ? "Solo puedes eliminar tus propios comentarios."
+                    : "No se pudo eliminar el comentario. Intenta de nuevo."
+                );
+            }
+        } finally {
+            setDeletingComment(false);
+        }
+    };
+
+    // Botones de cada comentario: is_mine (o administrador) → Eliminar; ciudadano y ajeno → Reportar
+    const renderCommentActions = (commentId: number) => {
+        const comment = comments.find((item) => item.id === commentId);
+        if (!comment) return null;
+        const canDelete = comment.is_mine || isAdmin;
+        const canReport = isCitizen && !comment.is_mine;
+        return (
+            <>
+                {canReport && (
+                    <Tooltip title="Reportar comentario">
+                        <IconButton aria-label="Reportar comentario" onClick={() => setReportingCommentId(commentId)}>
+                            <FlagIcon sx={{ color: "var(--app-icon-color)", fontSize: "20px" }} />
+                        </IconButton>
+                    </Tooltip>
+                )}
+                {canDelete && (
+                    <Tooltip title="Eliminar comentario">
+                        <IconButton aria-label="Eliminar comentario" onClick={() => { setDeleteCommentError(null); setCommentToDelete(commentId); }}>
+                            <DeleteIcon sx={{ color: "var(--app-input-rejected-color)", fontSize: "20px" }} />
+                        </IconButton>
+                    </Tooltip>
+                )}
+            </>
+        );
+    };
+
     const progressDates = progress.map((record) => new Date(record.recorded_at));
     const progressValues = progress.map((record) => record.physical_progress);
     const latestProgress = progressValues[progressValues.length - 1] || 0;
@@ -332,6 +396,21 @@ export default function SingleWork() {
                     setRatings((prev) => [created, ...prev]); // la más reciente primero, como el backend
                     setRatingSummaryVersion((version) => version + 1); // volver a pedir el promedio
                 }}
+                />
+                <ReportDialog
+                commentId={reportingCommentId}
+                onClose={() => setReportingCommentId(null)}
+                onReported={() => setNotice("Reporte enviado. Un administrador lo revisará.")}
+                />
+                <ConfirmDialog
+                open={commentToDelete !== null}
+                title="¿Eliminar comentario?"
+                message="El comentario y sus reportes se borrarán. Esta acción no se puede deshacer."
+                confirmLabel="Eliminar"
+                busy={deletingComment}
+                error={deleteCommentError}
+                onConfirm={handleDeleteComment}
+                onClose={() => setCommentToDelete(null)}
                 />
                 <CommentDialog
                 open={openCommentDialog}
@@ -451,6 +530,7 @@ export default function SingleWork() {
                             description="Opinión de los ciudadanos."
                             values={commentItems}
                             emptyMessage="Aún no hay comentarios."
+                            renderActions={renderCommentActions}
                             footer={commentsNextPage !== null && (
                                 <div className="flex justify-center pb-3">
                                     <Button

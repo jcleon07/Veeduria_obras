@@ -14,5 +14,6 @@ urlpatterns = [
     path("me/comments/", views.MyCommentListView.as_view(), name="my-comments"),
     path("me/subscriptions/", views.MySubscriptionListView.as_view(), name="my-subscriptions"),
     path("reports/", views.ReportListView.as_view(), name="report-list"),
+    path("reports/stats/by-month/", views.ReportStatsByMonthView.as_view(), name="report-stats-by-month"),
     path("reports/<int:pk>/resolve/", views.ReportResolveView.as_view(), name="report-resolve"),
 ]

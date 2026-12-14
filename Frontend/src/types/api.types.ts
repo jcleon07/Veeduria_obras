@@ -186,3 +186,29 @@ export type SiteSubscription = {
     created_at: string;
     is_active: boolean;
 };
+
+export type ReportReason = "OFFENSIVE" | "FALSE_INFORMATION" | "SPAM" | "OTHER";
+export type ReportStatus = "PENDING" | "RESOLVED";
+
+export type CommentReport = {
+    id: number;
+    reason: ReportReason;
+    details: string | null;
+    status: ReportStatus;
+    created_at: string;
+};
+
+export type ModerationReport = CommentReport & {
+    resolved_at: string | null;
+    comment: UserComment;              // ya lo tienes: comentario + construction_site
+    reporter_name: string;
+    resolved_by_name: string | null;
+};
+
+// GET participation/reports/stats/by-month/: reportes creados por mes, el más antiguo primero
+export type ReportMonthCount = {
+    month: string;      // "YYYY-MM"
+    total: number;
+    pending: number;
+    resolved: number;
+};

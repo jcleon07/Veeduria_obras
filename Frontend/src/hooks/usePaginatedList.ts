@@ -12,6 +12,8 @@ export function usePaginatedList<T extends { id: number }>(
     const [nextPage, setNextPage] = useState<number | null>(null);
     const [loadingMore, setLoadingMore] = useState(false);
     const [error, setError] = useState(false);
+    const [count, setCount] = useState<number | null>(null);   // total del backend
+    const [version, setVersion] = useState(0);                  // cambia con reload()
 
     useEffect(() => {
         if (!enabled) return;
@@ -20,6 +22,7 @@ export function usePaginatedList<T extends { id: number }>(
             .then((data) => {
                 if (!ignore) {
                     setItems(data.results);
+                    setCount(data.count);
                     setNextPage(data.next ? 2 : null);
                     setError(false);
                 }
@@ -31,7 +34,7 @@ export function usePaginatedList<T extends { id: number }>(
                 }
             });
         return () => { ignore = true; };
-    }, [fetchPage, enabled]);
+    }, [fetchPage, enabled, version]);
 
     const loadMore = async () => {
         if (nextPage === null || loadingMore) return;
@@ -43,6 +46,7 @@ export function usePaginatedList<T extends { id: number }>(
                 const shown = new Set(prev.map((item) => item.id));
                 return [...prev, ...data.results.filter((item) => !shown.has(item.id))];
             });
+            setCount(data.count);
             setNextPage(data.next ? nextPage + 1 : null);
         } catch (err) {
             console.error("Error fetching next page:", err);
@@ -51,5 +55,15 @@ export function usePaginatedList<T extends { id: number }>(
         }
     };
 
-    return { items, hasMore: nextPage !== null, loadMore, loadingMore, error };
+    // Quita de la lista los elementos que cumplan la condición (p. ej. después de borrarlos en el backend)
+    const removeWhere = (predicate: (item: T) => boolean) => {
+        const removed = items.filter(predicate).length;
+        setItems((prev) => prev.filter((item) => !predicate(item)));
+        if (removed > 0) setCount((current) => (current === null ? current : Math.max(0, current - removed)));
+    };
+
+    // Vuelve a pedir la primera página
+    const reload = () => setVersion((current) => current + 1);
+
+    return { items, count, hasMore: nextPage !== null, loadMore, loadingMore, error, removeWhere, reload };
 }

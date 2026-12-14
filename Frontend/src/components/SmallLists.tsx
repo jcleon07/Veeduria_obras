@@ -23,6 +23,9 @@ type SmallListsProps = {
     icon: ReactNode;
     emptyMessage?: string;              // texto cuando values está vacío
     footer?: ReactNode;                 // contenido al final de la lista, p. ej. un botón "Ver más"
+    // Botones a la derecha de cada fila (p. ej. Eliminar / Reportar). Solo en filas sin onClick:
+    // un botón dentro de una fila que ya es botón no es HTML válido.
+    renderActions?: (id: number) => ReactNode;
 };
 
 const itemTextSx = {
@@ -38,7 +41,7 @@ const itemTextSx = {
     },
 };
 
-export default function SmallLists({ name, description, values, onClick, icon, emptyMessage = "Aún no hay registros.", footer }: SmallListsProps) {
+export default function SmallLists({ name, description, values, onClick, icon, emptyMessage = "Aún no hay registros.", footer, renderActions }: SmallListsProps) {
     const renderContent = (value: SmallListItem) => (
         <>
             <ListItemIcon>
@@ -87,7 +90,11 @@ export default function SmallLists({ name, description, values, onClick, icon, e
                         {renderContent(value)}
                     </ListItemButton>
                 ) : (
-                    <ListItem key={value.id} sx={{ my: 0.5, mx: 2, width: 'auto', borderRadius: 2, gap: 2 }}>
+                    <ListItem
+                    key={value.id}
+                    secondaryAction={renderActions?.(value.id)}
+                    sx={{ my: 0.5, mx: 2, width: 'auto', borderRadius: 2, gap: 2 }}
+                    >
                         {renderContent(value)}
                     </ListItem>
                 ))}

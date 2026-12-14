@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from django.urls import reverse
+from django.utils import timezone
 from rest_framework.test import APITestCase
 
 from apps.participation.models import Comment, CommentReport, Rating
@@ -195,6 +196,23 @@ class ReportViewTests(ParticipationTestCase):
         self.post(url("report-resolve", report.pk), self.pedro, expected=403)
         report.refresh_from_db()
         self.assertEqual(report.status, CommentReport.Status.PENDING)
+
+    def test_reports_by_month(self):
+        """Administrators get the last months with zeros; ?months= changes how many."""
+        make_report(self.comment, self.pedro)
+        address = url("report-stats-by-month")
+        rows = self.get(address, self.admin)
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(rows[-1]["month"], timezone.localdate().strftime("%Y-%m"))
+        self.assertEqual((rows[-1]["total"], rows[-1]["pending"], rows[-1]["resolved"]), (1, 1, 0))
+        self.assertEqual(len(self.get(address + "?months=12", self.admin)), 12)
+        for wrong in ("0", "25", "abc"):
+            self.get(address + f"?months={wrong}", self.admin, expected=400)
+
+    def test_reports_by_month_is_for_administrators(self):
+        """Citizens and visitors cannot see it."""
+        self.get(url("report-stats-by-month"), self.pedro, expected=403)
+        self.get(url("report-stats-by-month"), None, expected=403)
 
 
 class SubscriptionViewTests(ParticipationTestCase):

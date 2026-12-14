@@ -120,3 +120,16 @@ class SubscriptionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Subscription
         fields = ["id", "construction_site", "created_at", "is_active"]
+
+
+class ReportMonthCountSerializer(serializers.Serializer):
+    """Reports created in one month: total and how many are still pending or already resolved."""
+
+    month = serializers.SerializerMethodField()
+    total = serializers.IntegerField()
+    pending = serializers.IntegerField()
+    resolved = serializers.IntegerField()
+
+    def get_month(self, row) -> str:
+        """The month as YYYY-MM."""
+        return row["month"].strftime("%Y-%m")

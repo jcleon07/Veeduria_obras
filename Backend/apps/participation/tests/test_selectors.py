@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import date, datetime, timedelta
 
 from django.test import TestCase
 from django.utils import timezone
@@ -79,6 +79,40 @@ class ReportSelectorTests(TestCase):
     def test_pending_reports(self):
         """Only the ones waiting for review."""
         self.assertEqual(list(selectors.list_pending_reports()), [self.pending])
+
+
+def _months_ago(months: int):
+    """Noon of the 15th, `months` local months before this one."""
+    month = selectors._shift_month(timezone.localdate().replace(day=1), -months)
+    return timezone.make_aware(datetime(month.year, month.month, 15, 12))
+
+
+class ReportsByMonthTests(TestCase):
+    """Reports created per month, for the moderation chart."""
+
+    def setUp(self):
+        """This month: one pending and one resolved; 2 months ago: one; 8 months ago: one."""
+        comment = make_comment(make_site())
+        make_report(comment)
+        make_report(comment, status=CommentReport.Status.RESOLVED, resolved_at=timezone.now())
+        older = make_report(comment)
+        CommentReport.objects.filter(pk=older.pk).update(created_at=_months_ago(2))
+        oldest = make_report(comment)
+        CommentReport.objects.filter(pk=oldest.pk).update(created_at=_months_ago(8))
+
+    def test_last_six_months_with_zeros(self):
+        """Six months oldest first; empty months come with zeros and older reports are left out."""
+        rows = selectors.count_reports_by_month(months=6)
+        this_month = timezone.localdate().replace(day=1)
+        self.assertEqual([row["month"] for row in rows], [selectors._shift_month(this_month, -n) for n in range(5, -1, -1)])
+        self.assertEqual([row["total"] for row in rows], [0, 0, 0, 1, 0, 2])
+        self.assertEqual((rows[-1]["pending"], rows[-1]["resolved"]), (1, 1))
+        self.assertEqual(sum(row["total"] for row in selectors.count_reports_by_month(months=12)), 4)
+
+    def test_month_shift_crosses_years(self):
+        """Going back from January lands in December of the year before."""
+        self.assertEqual(selectors._shift_month(date(2026, 1, 1), -1), date(2025, 12, 1))
+        self.assertEqual(selectors._shift_month(date(2025, 12, 1), 1), date(2026, 1, 1))
 
 
 class SubscriptionSelectorTests(TestCase):

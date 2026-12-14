@@ -4,7 +4,6 @@ import Button from '@mui/material/Button';
 import { MenuIcon,
     AccountCircleIcon,
     DashboardIcon,
-    NotificationsIcon,
     SettingsIcon,
     HelpIcon,
     LoginIcon,  
@@ -91,13 +90,6 @@ function SideBar({expanded, setExpanded}:SideBarComponentProps){
             icon: <img src={WorkIcon} alt="Obras" style={{ width: '26px', height: '26px', filter: "var(--app-logo-filter)" }} />,
             name: 'Obras',
             role: ["citizen", "GUEST", "administrator"]
-        },
-        {
-            hasRoute: false,
-            onClick: handleClick,
-            icon: <NotificationsIcon sx={{ color:"var(--app-icon-color)", fontSize: "26px" }} />,
-            name: 'Notificaciones',
-            role: ["citizen", "administrator"],
         }
     ]
 

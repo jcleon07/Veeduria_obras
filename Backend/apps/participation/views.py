@@ -22,6 +22,7 @@ from .serializers import (
     RatingCreateSerializer,
     RatingSerializer,
     RatingSummarySerializer,
+    ReportMonthCountSerializer,
     SubscriptionSerializer,
     UserCommentSerializer,
 )
@@ -170,6 +171,26 @@ class ReportListView(ListAPIView):
     def get_queryset(self):
         """Every report, oldest first; ?status= narrows the list."""
         return selectors.list_reports()
+
+
+class ReportStatsByMonthView(APIView):
+    """GET reports/stats/by-month/?months=6: reports created per month, for the moderation chart."""
+
+    permission_classes = [IsAdministrator]
+    DEFAULT_MONTHS = 6
+    MAX_MONTHS = 24
+
+    def get(self, request):
+        """Last `months` months (1 to 24, this one included), oldest first, with zeros for empty months."""
+        raw = request.query_params.get("months", self.DEFAULT_MONTHS)
+        try:
+            months = int(raw)
+        except (TypeError, ValueError):
+            months = 0
+        if not 1 <= months <= self.MAX_MONTHS:
+            raise ValidationError({"months": f"Debe ser un número entre 1 y {self.MAX_MONTHS}."})
+        rows = selectors.count_reports_by_month(months=months)
+        return Response(ReportMonthCountSerializer(rows, many=True).data)
 
 
 class ReportResolveView(APIView):
