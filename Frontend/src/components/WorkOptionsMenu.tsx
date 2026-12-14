@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Menu from "@mui/material/Menu";
 import Button from "@mui/material/Button";
-import { StarIcon, CommentIcon, FolderOpenIcon, EditSquareIcon, DeleteIcon, FileDownloadIcon, DonutLargeIcon, BookmarkBorderIcon, BookmarkIcon } from "../utils/Icons";
+import { StarIcon, CommentIcon, FolderOpenIcon, EditSquareIcon, DeleteIcon, FileDownloadIcon, DonutLargeIcon, BookmarkBorderIcon, BookmarkIcon, GavelIcon } from "../utils/Icons";
 import { useAuth } from '../hooks/useAuth';
 
 type Role = "administrator" | "citizen" | "GUEST";
@@ -15,6 +15,7 @@ type WorkOptionsMenuProps = {
   onEdit?: () => void;
   onDelete?: () => void;
   onExport?: () => void;
+  onPetition?: () => void;
   onFavorite?: () => void;
   isFavorite?: boolean;   // true: la opción dice "Quitar de favoritos"
 };
@@ -51,7 +52,7 @@ const buttonSx = {
 
 export default function WorkOptionsMenu({
   anchorEl, setAnchorEl, setOpenCommentDialog, setOpenRatingDialog,
-  onEdit, onDelete, onExport, onFavorite, isFavorite = false,
+  onEdit, onDelete, onExport, onPetition, onFavorite, isFavorite = false,
 }: WorkOptionsMenuProps) {
   const { user } = useAuth();
   const role: Role = user?.role ?? "GUEST";
@@ -59,9 +60,10 @@ export default function WorkOptionsMenu({
   const handleClose = () => setAnchorEl(null);
 
   // Permisos por rol (el backend también los valida: ocultar un botón no reemplaza esa validación)
-  // - Administrador: editar y eliminar (exclusivo) y exportar
-  // - Ciudadano: exportar, calificar, comentar y favoritos (el backend no deja calificar ni comentar a administradores)
-  // - Invitado: solo exportar
+  // - Administrador: editar y eliminar (exclusivo)
+  // - Ciudadano: exportar la ficha, descargar el derecho de petición, calificar, comentar y favoritos
+  //   (los PDF de documents/ y la participación son solo para ciudadanos en el backend)
+  // - Invitado: nada (debe iniciar sesión)
   const sections: MenuSection[] = [
     {
       title: "Archivo",
@@ -69,7 +71,8 @@ export default function WorkOptionsMenu({
       options: [
         { label: "Editar obra", icon: <EditSquareIcon sx={iconSx} />, roles: ["administrator"], onClick: onEdit },
         { label: "Eliminar obra", icon: <DeleteIcon sx={iconSx} />, roles: ["administrator"], onClick: onDelete },
-        { label: "Exportar obra", icon: <FileDownloadIcon sx={iconSx} />, roles: ["administrator", "citizen", "GUEST"], onClick: onExport },
+        { label: "Exportar obra", icon: <FileDownloadIcon sx={iconSx} />, roles: ["citizen"], onClick: onExport },
+        { label: "Descargar derecho de petición", icon: <GavelIcon sx={iconSx} />, roles: ["citizen"], onClick: onPetition },
       ],
     },
     {

@@ -20,6 +20,8 @@ import { getSingleSite, geSiteProgress, deleteSites } from "../services/sitesSer
 import { STATUS_LABELS } from "../utils/labels";
 import { getSiteRatings, getSitesAverage, getSiteComments, getSubscriptionStatus, subscribeToSite, unsubscribeFromSite } from "../services/participationServices";
 import { useAuth } from "../hooks/useAuth";
+import { downloadSitePetition, downloadSiteSheet, type DownloadedFile } from "../services/documentsServices";
+import { blobErrorMessage, saveBlob } from "../utils/download";
 
 export default function SingleWork() {
     const { id } = useParams();
@@ -30,7 +32,9 @@ export default function SingleWork() {
     const isCitizen = user?.role === "citizen";
     const [isSubscribed, setIsSubscribed] = useState<boolean | null>(null);
     const [savingFavorite, setSavingFavorite] = useState(false);
-    const [favoriteMessage, setFavoriteMessage] = useState<string | null>(null);
+    // Mensaje corto abajo de la pantalla (favoritos, descargas)
+    const [notice, setNotice] = useState<string | null>(null);
+    const [downloading, setDownloading] = useState(false);
     const [openRatingDialog, setOpenRatingDialog] = useState(false);
     const [openCommentDialog, setOpenCommentDialog] = useState(false);
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -186,21 +190,42 @@ export default function SingleWork() {
             if (isSubscribed) {
                 await unsubscribeFromSite(siteId);
                 setIsSubscribed(false);
-                setFavoriteMessage("Quitaste la obra de favoritos.");
+                setNotice("Quitaste la obra de favoritos.");
             } else {
                 await subscribeToSite(siteId);
                 setIsSubscribed(true);
-                setFavoriteMessage("Agregaste la obra a favoritos. Te avisaremos por correo cuando cambie su avance o su fecha estimada de entrega.");
+                setNotice("Agregaste la obra a favoritos. Te avisaremos por correo cuando cambie su avance o su fecha estimada de entrega.");
             }
         } catch (error) {
             const status = isAxiosError(error) ? error.response?.status : undefined;
-            setFavoriteMessage(
+            setNotice(
                 status === 401 || status === 403 ? "Solo los ciudadanos con sesión iniciada pueden seguir obras."
                 : status === 404 ? "La obra ya no existe."
                 : "No se pudo actualizar favoritos. Intenta de nuevo."
             );
         } finally {
             setSavingFavorite(false);
+        }
+    };
+
+    // Descarga un PDF del backend (ficha o derecho de petición) y avisa si falla
+    const downloadPdf = async (fetchFile: (id: number) => Promise<DownloadedFile>, failMessage: string) => {
+        if (downloading) return;
+        setDownloading(true);
+        setNotice("Generando el PDF...");
+        try {
+            const { blob, filename } = await fetchFile(siteId);
+            saveBlob(blob, filename);
+            setNotice(null);
+        } catch (error) {
+            const status = isAxiosError(error) ? error.response?.status : undefined;
+            setNotice(
+                status === 401 || status === 403 ? "Solo los ciudadanos con sesión iniciada pueden descargar documentos."
+                : status === 404 ? "La obra ya no existe."
+                : (await blobErrorMessage(error)) ?? failMessage // 400: p. ej. la entidad no tiene correo de peticiones
+            );
+        } finally {
+            setDownloading(false);
         }
     };
 
@@ -281,12 +306,14 @@ export default function SingleWork() {
                 <WorkOptionsMenu anchorEl={anchorEl} setAnchorEl={setAnchorEl} setOpenRatingDialog={setOpenRatingDialog} setOpenCommentDialog={setOpenCommentDialog}
                 onDelete={() => { setDeleteError(null); setOpenDeleteDialog(true); }}
                 onFavorite={toggleFavorite}
+                onExport={() => downloadPdf(downloadSiteSheet, "No se pudo descargar la ficha de la obra. Intenta de nuevo.")}
+                onPetition={() => downloadPdf(downloadSitePetition, "No se pudo generar el derecho de petición. Intenta de nuevo.")}
                 isFavorite={isSubscribed === true} />
                 <Snackbar
-                open={favoriteMessage !== null}
+                open={notice !== null}
                 autoHideDuration={4000}
-                onClose={() => setFavoriteMessage(null)}
-                message={favoriteMessage}
+                onClose={() => setNotice(null)}
+                message={notice}
                 anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
                 />
                 <DeleteSiteDialog
