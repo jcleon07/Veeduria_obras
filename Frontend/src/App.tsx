@@ -15,6 +15,7 @@ import SingleWork from "./pages/SingleWork";
 import Dashboard from "./pages/Dashboard";
 import { useEffect } from "react";
 import { apiBackend } from "./adapters/api";
+import AddNewWork from "./pages/AddNewWork";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -25,6 +26,7 @@ const router = createBrowserRouter(
         <Route path="works" element={<Works />} />
         <Route path="works/:id" element={<SingleWork />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/new-work" element={<AddNewWork />} />
       </Route>
       <Route path="/" element={<AuthLayout />}>
         <Route path="login" element={<Login />} />

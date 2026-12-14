@@ -294,3 +294,18 @@ class CatalogTests(TestCase):
         self.assertEqual(
             selectors.count_sites_by_status(), {"PLANNED": 1, "IN_PROGRESS": 2}
         )
+
+    def test_count_sites_by_locality_and_status(self):
+        kennedy = make_locality(name="Kennedy")
+        empty = make_locality(name="Empty")
+        make_site(locality=kennedy, status="PLANNED", start_date=None)  # not active (BR-15) but counted
+        make_site(locality=kennedy, status="IN_PROGRESS")
+        make_site(locality=kennedy, status="IN_PROGRESS")
+        make_site(locality=kennedy, status="FINISHED")
+        result = {loc.name: loc for loc in selectors.count_sites_by_locality_and_status()}
+        k = result["Kennedy"]
+        self.assertEqual(
+            (k.count_planned, k.count_in_progress, k.count_suspended, k.count_finished, k.total),
+            (1, 2, 0, 1, 4),
+        )
+        self.assertEqual((result["Empty"].total, result["Empty"].count_planned), (0, 0))

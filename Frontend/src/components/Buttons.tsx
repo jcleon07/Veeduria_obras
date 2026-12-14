@@ -2,9 +2,10 @@ type ButtonProps = {
     text: string;
     onClick: () => void;
     size?: string;
+    disabled?: boolean;
 };
 
-export default function Buttons({text, onClick, size}: ButtonProps) {
+export default function Buttons({text, onClick, size, disabled}: ButtonProps) {
     return (
         <div>
             <button className={`
@@ -17,8 +18,11 @@ export default function Buttons({text, onClick, size}: ButtonProps) {
             py-2
             px-4
             rounded-xl
-            hover:bg-[color:var(--app-button-hover-color)]`}
-            onClick={onClick}>
+            hover:bg-[color:var(--app-button-hover-color)]
+            disabled:opacity-60
+            disabled:cursor-not-allowed`}
+            onClick={onClick}
+            disabled={disabled}>
                 {text}
             </button>
         </div>

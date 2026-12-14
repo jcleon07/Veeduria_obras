@@ -1,5 +1,15 @@
 import { apiBackend } from "../adapters/api.ts"
-import { type SiteListItem, type Paginated, type SiteFilters, type SiteStatus, type SingleSite, type ProgressRecord, type LocalityWithCount } from "../types/api.types";
+import { type SiteListItem, 
+    type Paginated, 
+    type SiteFilters, 
+    type SiteStatus, 
+    type SingleSite, 
+    type ProgressRecord, 
+    type LocalityWithCount, 
+    type ResponsibleEntity, 
+    type Contractor,
+    type SiteCreate,
+    type LocalityStatusCount } from "../types/api.types";
 
 
 export const getSiteListView = async (filters: SiteFilters = {}): Promise<Paginated<SiteListItem>> => {
@@ -35,4 +45,24 @@ export const geSiteProgress = async (id: number): Promise<ProgressRecord[]> => {
 export const getLocalities = async (): Promise<LocalityWithCount[]> => {
     const response = await apiBackend.get<LocalityWithCount[]>("sites/localities/");
     return response.data;   // arreglo directo (no paginado), ordenado por nombre
+};
+
+export const getEntities = async (): Promise<ResponsibleEntity[]> => {
+    const response = await apiBackend.get<ResponsibleEntity[]>("sites/entities/");
+    return response.data;   // arreglo directo (no paginado), ordenado por nombre
+};
+
+export const getContractors = async (): Promise<Contractor[]> => {
+    const response = await apiBackend.get<Contractor[]>("sites/contractors/");
+    return response.data;   // arreglo directo (no paginado), ordenado por nombre
+};
+
+export const createSite = async (workData:SiteCreate):Promise<void> =>{
+    await apiBackend.post("sites/",workData);
+}
+
+// Solo administradores: obras por localidad y estado (todas las localidades, ordenadas por nombre)
+export const getSiteStatsByLocality = async (): Promise<LocalityStatusCount[]> => {
+    const response = await apiBackend.get<LocalityStatusCount[]>("sites/stats/by-locality/");
+    return response.data;
 };

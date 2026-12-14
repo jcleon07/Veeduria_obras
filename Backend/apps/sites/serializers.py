@@ -40,6 +40,22 @@ class LocalityWithCountSerializer(LocalitySerializer):
         fields = LocalitySerializer.Meta.fields + ["site_count"]
 
 
+class LocalityStatusCountSerializer(LocalitySerializer):
+    """Locality with its number of sites per status, for the administrator dashboard.
+
+    Works on selectors.count_sites_by_locality_and_status(). counts always has every status,
+    keyed by the same values the API uses for status (PLANNED, IN_PROGRESS...).
+    """
+    counts = serializers.SerializerMethodField()
+    total = serializers.IntegerField(read_only=True)
+
+    class Meta(LocalitySerializer.Meta):
+        fields = LocalitySerializer.Meta.fields + ["counts", "total"]
+
+    def get_counts(self, obj):
+        return {value: getattr(obj, f"count_{value.lower()}") for value in ConstructionSite.Status.values}
+
+
 class ContractorSerializer(serializers.ModelSerializer):
     class Meta:
         model = Contractor

@@ -46,11 +46,17 @@ export type Locality = {
 export type LocalityWithCount = Locality & {
     site_count: number;
 };
+// GET sites/stats/by-locality/ (solo administradores): cuenta todas las obras, también las
+// planeadas sin fecha de inicio que el listado público no incluye
+export type LocalityStatusCount = Locality & {
+    counts: Record<SiteStatus, number>;
+    total: number;
+};
 export type Contractor = {
     id:number;
     name:string;
     tax_id: string;
-}
+};
 export type Geometry = 
     | { type: 'Point'; coordinates: [number, number] }
     | { type:'LineString'; coordinates: [number, number][] };
@@ -60,13 +66,13 @@ export type Milestone = {
     planned_date:string;
     actual_date:string | null;
     is_completed: boolean;
-}
+};
 export type SiteImage = {
     id: number;
     image: string;
     caption: string | null;
     uploaded_at: string;
-}
+};
 export type RoadClosure = {
     id: number;
     road_section_kind: GeometryKind;
@@ -74,7 +80,7 @@ export type RoadClosure = {
     description: string;
     start_date: string;
     end_date: string | null;
-}
+};
 export type ResponsibleEntity = {
     id: number;
     name: string;
@@ -82,7 +88,7 @@ export type ResponsibleEntity = {
     address: string;
     petition_email: string;
     petition_url: string;
-}
+};
 export type SiteListItem = {
     id: number;
     name:string;
@@ -92,14 +98,14 @@ export type SiteListItem = {
     physical_progress: number;
     start_date: string | null;
     estimated_end_date: string;
-}
+};
 export type Paginated<T> = {
     count: number;
     next: string | null;
     previous: string | null;
     results: T[];
-}
-// Campos por los que se puede ordenar la lista (con "-" delante es descendente)
+};
+
 export type SiteOrderingField = 'name' | 'start_date' | 'estimated_end_date' | 'physical_progress' | 'budget';
 export type SiteOrdering = SiteOrderingField | `-${SiteOrderingField}`;
 
@@ -112,7 +118,7 @@ export type SiteFilters = {
     search?: string;
     ordering?: SiteOrdering;
     page?: number;
-}
+};
 export type SingleSite = SiteListItem & {
     budget: number;
     contractor: Contractor;
@@ -128,10 +134,26 @@ export type SingleSite = SiteListItem & {
     milestones: Milestone[];
     images: SiteImage[];
     active_road_closures: RoadClosure[];
-}
+};
 export type ProgressRecord = {
     id: number;
     recorded_at: string;
     physical_progress: number;
-    estimated_end_cate: string;
-}
+    estimated_end_date: string;
+};
+export type SiteCreate = {
+    name: string;
+    description: string;
+    type: SiteType;
+    status: SiteStatus;
+    geometry_kind: GeometryKind;
+    geometry: Geometry;
+    locality: number;
+    responsible_entity: number;
+    data_source: string;
+    budget?: number | null;
+    start_date?: string | null;
+    contractual_end_date?: string | null;
+    estimated_end_date?: string | null;
+    contractor?: number | null; 
+};

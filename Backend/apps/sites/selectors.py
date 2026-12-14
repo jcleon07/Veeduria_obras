@@ -190,3 +190,17 @@ def list_public_entities() -> QuerySet[PublicEntity]:
 def count_sites_by_status() -> dict[str, int]:
     rows = ConstructionSite.objects.values("status").annotate(total=Count("id"))
     return {row["status"]: row["total"] for row in rows}
+
+
+def count_sites_by_locality_and_status() -> QuerySet[Locality]:
+    """Every locality, also those without sites, with its number of sites per status.
+
+    Counts all sites (not only the active ones of BR-15): planned sites usually have no
+    start date yet and would be missing otherwise. Each status adds an annotation
+    named count_<status> (count_planned, count_in_progress...), plus total.
+    """
+    per_status = {
+        f"count_{value.lower()}": Count("sites", filter=Q(sites__status=value))
+        for value in ConstructionSite.Status.values
+    }
+    return Locality.objects.annotate(**per_status, total=Count("sites")).order_by("name")

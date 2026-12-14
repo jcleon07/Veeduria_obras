@@ -362,3 +362,33 @@ class ComparisonViewTests(AdminApiTestCase):
         response = self.client.get(self.url, {"ids": f"{self.a.id},999999"})
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("999999", str(response.data["ids"]))
+
+
+# ---------------------------------------------------------------------------
+# GET /api/v1/sites/stats/by-locality/
+# ---------------------------------------------------------------------------
+
+class SiteStatsByLocalityViewTests(AdminApiTestCase):
+    url = reverse("sites:site-stats-by-locality")
+
+    def test_counts_per_status_for_every_locality(self):
+        bosa = make_locality(name="Bosa")
+        make_locality(name="Usme")  # no sites: still listed, with zeros
+        make_site(locality=bosa, status="PLANNED", start_date=None)
+        make_site(locality=bosa, status="SUSPENDED")
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        by_name = {row["name"]: row for row in response.data}
+        self.assertEqual(set(by_name["Bosa"]), {"id", "name", "code", "counts", "total"})
+        self.assertEqual(
+            by_name["Bosa"]["counts"],
+            {"PLANNED": 1, "IN_PROGRESS": 0, "SUSPENDED": 1, "FINISHED": 0},
+        )
+        self.assertEqual(by_name["Bosa"]["total"], 2)
+        self.assertEqual(by_name["Usme"]["total"], 0)
+
+    def test_citizen_and_anonymous_are_rejected(self):
+        self.as_citizen()
+        self.assertEqual(self.client.get(self.url).status_code, status.HTTP_403_FORBIDDEN)
+        self.as_anonymous()
+        self.assertEqual(self.client.get(self.url).status_code, status.HTTP_403_FORBIDDEN)

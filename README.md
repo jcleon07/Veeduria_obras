@@ -128,6 +128,7 @@ Base path: `/api/v1/`. Read endpoints are public; write endpoints require an aut
 | GET | `/api/v1/sites/{id}/` | Site detail with milestones, images and active road closures |
 | GET | `/api/v1/sites/{id}/progress/` | Progress history, oldest first |
 | GET | `/api/v1/sites/road-closures/active/` | Road closures in force today (`?locality=`) |
+| GET | `/api/v1/sites/stats/by-locality/` | Administrators only. Every locality with its number of sites per status (`counts`) and `total`, including sites that are not active yet |
 | GET | `/api/v1/sites/localities/` | Localities with their number of sites |
 | GET | `/api/v1/sites/contractors/` | Contractors |
 | GET | `/api/v1/sites/entities/` | Public entities |

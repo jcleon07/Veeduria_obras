@@ -26,6 +26,7 @@ from .models import ConstructionSite, Milestone, RoadClosure, SiteImage
 from .serializers import (
     ActiveRoadClosureSerializer,
     ContractorSerializer,
+    LocalityStatusCountSerializer,
     LocalityWithCountSerializer,
     MilestoneCompleteSerializer,
     MilestoneCreateSerializer,
@@ -338,6 +339,25 @@ class SiteImageView(APIView):
         image = _get_or_404(selectors.get_site_image, pk, "Image not found.")
         services.delete_site_image(site_image=image)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+# ---------------------------------------------------------------------------
+# Statistics (administrator dashboard)
+# ---------------------------------------------------------------------------
+
+class SiteStatsByLocalityView(ListAPIView):
+    """GET /api/v1/sites/stats/by-locality/  — every locality with its number of sites per status.
+
+    Administrators only. Counts every site, also planned sites without a start date,
+    which the public list leaves out (BR-15).
+    """
+    permission_classes = [IsAdministrator]
+    serializer_class = LocalityStatusCountSerializer
+    pagination_class = None
+    filter_backends = []
+
+    def get_queryset(self):
+        return selectors.count_sites_by_locality_and_status()
 
 
 # ---------------------------------------------------------------------------
