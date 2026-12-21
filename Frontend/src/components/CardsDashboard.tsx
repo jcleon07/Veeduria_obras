@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 export type CardProps = {
     id: number;
     title: string;
-    numberDashboard: number;
+    numberDashboard: number | string; // texto como "—" mientras carga
     subtitle?: string;
     subtitle2?: string;
     selected: boolean;
@@ -16,7 +16,7 @@ export type CardProps = {
 
 export default function CardsDashboard({ id, title, subtitle, subtitle2, numberDashboard, selected, onSelect }: CardProps) {
     return (
-        <Card sx={{ width: '100%', minWidth: 0, borderRadius: 3, boxShadow: 'none', overflow: 'hidden' }}>
+        <Card sx={{ width: '100%', minWidth: 0, borderRadius: 3, boxShadow: 'none', overflow: 'hidden', backgroundColor: 'var(--app-background-color)', color: 'var(--app-font-color-primary)' }}>
             <CardActionArea
                 onClick={() => onSelect(id)}
                 aria-pressed={selected}
@@ -60,8 +60,7 @@ export default function CardsDashboard({ id, title, subtitle, subtitle2, numberD
                             {title}
                         </Typography>
                         <div
-                            aria-label={`${numberDashboard} en total`}
-                            className="flex shrink-0 flex-col items-center rounded-xl bg-blue-50 px-4 py-2 text-blue-700"
+                            className="flex shrink-0 flex-col items-center rounded-xl border border-[var(--app-accent-blue-soft)] bg-[var(--app-accent-blue-soft)] px-4 py-2 text-[var(--app-accent-blue)]"
                         >
                             <span className="font-space-mono text-[length:var(--app-font-size-first)] font-bold leading-tight">
                                 {numberDashboard}

@@ -1,138 +1,97 @@
 import SearchBar from "../components/SearchBar";
 import WorkIcon from "../assets/engineer.svg";
 import Lists from "../components/Lists";
-import type { WorkProps } from "../types/user.types";
-import { useState } from "react";
-import Cards from "../components/Cards";
+import type { SiteFilters, SiteListItem } from "../types/api.types";
+import { STATUS_LABELS } from "../utils/labels";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getSiteListView } from "../services/sitesViews";
+import { getSiteListView, getSiteStatusCounts } from "../services/sitesServices";
+import type { SiteStatusCounts } from "../services/sitesServices";
+import StatCard from "../components/StatCard";
+import Pagination from "@mui/material/Pagination";
+import { usePageTitle } from "../hooks/usePageTitle";
 
-const cardAgregar =
-    {
-        id: 1,
-        title: "Agregar",
-        description: "Agrega una nueva obra a la plataforma",
-    }
-
-const cardFavorite =
-    {
-        id: 2,
-        title: "Favoritos",
-        description: "Filtra por tus obras favoritas",
-    }
-
-const works: WorkProps[] = [
-    {
-        id: 1,
-        name: "Adecuación Av. Ciudad de Cali par Transmilenio Grupo 1",
-        primaryDescription: "Descripción primaria de la obra 1",
-        secondaryDescription: "Descripción secundaria de la obra 1",
-    },
-    {
-        id: 2,
-        name: "Adecuación Avenida Cra 68 para Transmilenio Grupo 1",
-        primaryDescription: "Descripción primaria de la obra 2 lakdjshfljashdlfkjahsldjf haljsdfhajkdhsdaljskhfals kjdhfadsaflkjsd ;dskjfaljhdlkajhsf",
-        secondaryDescription: "Descripción secundaria de la obra 2", 
-    },
-    {
-        id: 3,
-        name: "Adecuación Avenida Cra 68 para Transmilenio Grupo 4",
-        primaryDescription: "Descripción primaria de la obra 3",
-        secondaryDescription: "Descripción secundaria de la obra 3",
-    },
-    {
-        id: 4,
-        name: "Adecuación Avenida Cra 68 para Transmilenio Grupo 4",
-        primaryDescription: "Descripción primaria de la obra 4",
-        secondaryDescription: "Descripción secundaria de la obra 4",
-    },
-    {
-        id: 5,
-        name: "Adecuación Avenida Cra 68 para Transmilenio Grupo 4",
-        primaryDescription: "Descripción primaria de la obra 5",
-        secondaryDescription: "Descripción secundaria de la obra 5",
-    },
-    {
-        id: 6,
-        name: "Obra 6",
-        primaryDescription: "Descripción primaria de la obra 6",
-        secondaryDescription: "Descripción secundaria de la obra 6",
-    },
-    {
-        id: 7,
-        name: "Obra 7",
-        primaryDescription: "Descripción primaria de la obra 7",
-        secondaryDescription: "Descripción secundaria de la obra 7",
-    },
-    {
-        id: 8,
-        name: "Obra 8",
-        primaryDescription: "Descripción primaria de la obra 8",
-        secondaryDescription: "Descripción secundaria de la obra 8",
-    },
-    {
-        id: 9,
-        name: "Obra 9",
-        primaryDescription: "Descripción primaria de la obra 9",
-        secondaryDescription: "Descripción secundaria de la obra 9",
-    }
-];
-const favorites: WorkProps[] = [
-    {
-        id: 1,
-        name: "Obra Favorita 1",
-        primaryDescription: "Descripción primaria de la obra 1",
-        secondaryDescription: "Descripción secundaria de la obra 1",
-    },
-    {
-        id: 2,
-        name: "Obra Favorita 2",
-        primaryDescription: "Descripción primaria de la obra 2",
-        secondaryDescription: "Descripción secundaria de la obra 2",
-    },
-    {
-        id: 3,
-        name: "Obra Favorita 3",
-        primaryDescription: "Descripción primaria de la obra 3",
-        secondaryDescription: "Descripción secundaria de la obra 3",
-    }
-];
 
 export default function Works() {
-    const [favoritesButtonClicked, setFavoritesButtonClicked] = useState(false);
+    usePageTitle("Obras");
+    const PAGE_SIZE = 20;
     const navigate = useNavigate();
+    const [works, setWorks] = useState<SiteListItem[]>([]);
+    // const [favorites, setFavorites] = useState<SiteListItem[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [count, setCount] = useState(0);
+    const [page, setPage] = useState(1);
+    const [filters, setFilters] = useState<SiteFilters>({});
+
+    // Al cambiar la búsqueda o un filtro se vuelve a la primera página
+    const handleFiltersChange = (newFilters: SiteFilters) => {
+        setFilters(newFilters);
+        setPage(1);
+    };
+
+    useEffect(() => {
+        let ignore = false;
+        getSiteListView({ ...filters, page })
+            .then((data) => { if (!ignore) {setWorks(data.results); setCount(data.count);} })
+            .catch((error) => console.error("Error fetching works:", error))
+            .finally(() => { if (!ignore) setLoading(false); });
+        return () => { ignore = true; };
+    }, [page, filters]);
+
+    const [statusCounts, setStatusCounts] = useState<SiteStatusCounts | null>(null);
+
+    useEffect(() => {
+        let ignore = false;
+        getSiteStatusCounts()
+            .then((counts) => { if (!ignore) setStatusCounts(counts); })
+            .catch((error) => console.error("Error fetching status counts:", error));
+        return () => { ignore = true; };
+    }, []);
+
+    const totalPages = Math.ceil(count / PAGE_SIZE);
+
+    const listItems = works.map((work) => ({
+        id: work.id,
+        title: work.name,
+        primaryDescription: `${work.locality.name} · ${STATUS_LABELS[work.status]}`,
+        secondaryDescription: `Avance: ${work.physical_progress}%`,
+    }));
 
     return (
-        <main className="flex flex-col h-screen w-full overflow-hidden gap-2 p-6">
-            <div className="flex min-h-0 flex-[2] flex-row items-center gap-4">
-                <div className="flex flex-[4] flex-col min-w-0 h-full flex-1 justify-center items-start border-box border-[1.5px] border-[var(--app-border-color)] rounded-2xl g-2 p-4">
-                    <div className="flex flex-[1]">
-                    <h1 className="h-1/3 font-space-mono text-[length:var(--app-font-size-second)] font-bold text-[var(--app-font-color-primary)]">
-                        {favoritesButtonClicked ? "Mis obras preferidas" : "Obras activas" }
+        // Orden en todas las pantallas: título, tres cuadros informativos, búsqueda, lista y paginación.
+        // Móvil y tablet: todo apilado y la página hace scroll. Escritorio (lg): título y cuadros en una fila,
+        // y la lista ocupa el alto restante con su propio scroll.
+        <div className="flex h-full w-full flex-col gap-3 overflow-y-auto p-3 sm:p-6 lg:overflow-hidden">
+            <section className="flex shrink-0 flex-col gap-3 lg:flex-row lg:items-stretch">
+                <div className="flex min-w-0 flex-col justify-center gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] p-4 lg:flex-[4]">
+                    <h1 className="font-space-mono text-[length:var(--app-font-size-second)] font-bold text-[var(--app-font-color-primary)]">
+                        Obras activas
                     </h1>
-                    </div>
-                    <div className="flex flex-[2]">
-                    <p className="h-2/3 font-space-mono text-[length:var(--app-font-size-third)] leading-relaxed text-[var(--app-font-color-secondary)]">
-                        {favoritesButtonClicked ? 
-                        "Explora tus obras favoritas y mantente al tanto de su progreso."
-                        :
-                        "Aquí puedes encontrar todas las obras registradas en la plataforma. Explora y descubre información relevante sobre cada obra, incluyendo detalles técnicos, ubicación y estado actual." 
-                        }   
+                    <p className="font-space-mono text-[length:var(--app-font-size-fourth)] leading-relaxed text-[var(--app-font-color-secondary)]">
+                        Explora y descubre información relevante sobre cada obra, incluyendo detalles técnicos, ubicación y estado actual.
                     </p>
-                    </div>
                 </div>
-                <div className="flex flex-[2] flex-row gap-3 sm:ml-auto sm:justify-end">
-                    <Cards id={cardAgregar.id} title={cardAgregar.title} description={cardAgregar.description} onSelect={() => console.log(getSiteListView)} />
-                    <Cards id={cardFavorite.id} title={favoritesButtonClicked ? "Volver" : cardFavorite.title } description={favoritesButtonClicked ? "Vuelve a la búsqueda de todas las obras" : cardFavorite.description } onSelect={() => setFavoritesButtonClicked((current) => !current)} />
+                <div className="grid min-w-0 grid-cols-3 gap-2 sm:gap-3 lg:flex-[3]">
+                    <StatCard title={STATUS_LABELS.PLANNED} value={statusCounts?.PLANNED ?? null} accentColor="var(--app-accent-blue)" />
+                    <StatCard title={STATUS_LABELS.IN_PROGRESS} value={statusCounts?.IN_PROGRESS ?? null} accentColor="var(--app-accent-green)" />
+                    <StatCard title={STATUS_LABELS.SUSPENDED} value={statusCounts?.SUSPENDED ?? null} accentColor="var(--app-accent-amber)" />
                 </div>
+            </section>
+            <div className="flex shrink-0 items-center justify-center">
+                <SearchBar filters={filters} onFiltersChange={handleFiltersChange} />
             </div>
-            <div className="flex flex-[1] shrink-0 p-1 items-center justify-center">
-                <SearchBar />
+            {/* En móvil y tablet un alto mínimo para que la lista no quede aplastada; en lg llena el resto */}
+            <div className="flex min-h-[24rem] shrink-0 overflow-hidden rounded-2xl border-[1.5px] border-[var(--app-border-color)] lg:min-h-0 lg:flex-1 lg:shrink">
+                {loading
+                    ? <p role="status" className="m-auto font-space-mono text-[var(--app-font-color-secondary)]">Cargando obras...</p>
+                    : works.length === 0
+                    ? <p className="m-auto font-space-mono text-[var(--app-font-color-secondary)]">No se encontraron obras con esos filtros.</p>
+                    : <Lists values={listItems} onClick={(id) => navigate(`/works/${id}`, {state: id})}
+                    icon={<img src={WorkIcon} alt="" style={{ width: '26px', height: '26px', filter: "var(--app-avatar-img-filter)" }} />} />}
             </div>
-            <div className="flex min-h-0 flex-[7] border-box border-[1.5px] border-[var(--app-border-color)] rounded-2xl overflow-hidden">
-                <Lists values={favoritesButtonClicked ? favorites : works} onClick={()=> navigate("/works/1")} 
-                icon={<img src={WorkIcon} alt="Obras" style={{ width: '26px', height: '26px', filter: "brightness(0) invert(1)" }} />} />
+            <div className="flex shrink-0 items-center justify-center p-1 sm:justify-end">
+                <Pagination page={page} count={totalPages} size="small" onChange={(_, value) => setPage(value)} />
             </div>
-        </main>
+        </div>
     );
 }

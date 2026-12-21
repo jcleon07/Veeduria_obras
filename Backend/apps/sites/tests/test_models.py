@@ -4,7 +4,17 @@ from decimal import Decimal
 
 from django.test import TestCase
 
+from apps.sites.models import Contractor
+
 from .factories import make_site
+
+
+class ContractorTests(TestCase):
+    def test_tax_id_is_optional_and_not_unique_when_missing(self):
+        Contractor.objects.create(name="Consorcio A")
+        Contractor.objects.create(name="Consorcio B")
+        self.assertEqual(Contractor.objects.filter(tax_id__isnull=True).count(), 2)
+        self.assertEqual(str(Contractor.objects.get(name="Consorcio A")), "Consorcio A")
 
 
 class PlannedProgressTests(TestCase):
@@ -51,6 +61,16 @@ class PerformanceIndexTests(TestCase):
 
     def test_ahead_of_schedule_is_above_1(self):
         self.assertEqual(self.make("75").performance_index(on=date(2026, 2, 20)), Decimal("1.50"))
+
+    def test_none_without_contractual_end_date(self):
+        site = make_site(start_date=date(2026, 1, 1), contractual_end_date=None, estimated_end_date=None)
+        self.assertIsNone(site.planned_progress(on=date(2026, 2, 20)))
+        self.assertIsNone(site.performance_index(on=date(2026, 2, 20)))
+
+    def test_none_with_unknown_progress(self):
+        site = self.make("0")
+        site.physical_progress = None
+        self.assertIsNone(site.performance_index(on=date(2026, 2, 20)))
 
     def test_none_while_nothing_is_planned_yet(self):
         self.assertIsNone(self.make("0").performance_index(on=date(2026, 1, 1)))

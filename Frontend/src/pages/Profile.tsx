@@ -8,37 +8,124 @@ import { BookmarkBorderIcon,
 import Avatar from '@mui/material/Avatar';
 import { useState } from "react";
 import { ButtonBase, TextField } from "@mui/material";
+import { useAuth } from "../hooks/useAuth";
+import { editProfile } from "../services/accountsServices";
+import { getUserComments, getUserSubscriptions } from "../services/participationServices";
+import { usePaginatedList } from "../hooks/usePaginatedList";
+import { fieldSx } from "../components/inputStyles";
+import { formatDate } from "../utils/dates";
+import { usePageTitle } from "../hooks/usePageTitle";
+
 
 export default function Profile() {
+    usePageTitle("Mi cuenta");
+    const { user, setUser } = useAuth();
+    const [avatarFile, setAvatarFile] = useState<File | null>(null);
+    const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
     const navigate = useNavigate();
-    const [editing, setEditing] = useState<boolean | null>(null);
-    const [name, setName] = useState('');
+    const [editing, setEditing] = useState(false);
+    const [saving, setSaving] = useState(false);
     const [description, setDescription] = useState('');
-    // const [date, setDate] = useState('');
-    const [avatarSrc, setAvatarSrc] = useState<string | undefined>(undefined);
-    const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-        if (file) {
-        // Read the file as a data URL
-        const reader = new FileReader();
-        reader.onload = () => {
-            setAvatarSrc(reader.result as string);
-        };
-        reader.readAsDataURL(file);
-        }
+    const  avatarSrc = avatarPreview ?? user?.profile_photo ?? undefined;
+
+    // Obras suscritas e historial de comentarios: solo ciudadanos (a un administrador el backend responde 403)
+    const isCitizen = user?.role === "citizen";
+    const subscriptions = usePaginatedList(getUserSubscriptions, isCitizen);
+    const activity = usePaginatedList(getUserComments, isCitizen);
+
+    // Una suscripción por obra: la fila usa el id de la obra y el clic la abre directamente
+    const subscriptionItems = isCitizen
+        ? subscriptions.items.map((subscription) => ({
+            id: subscription.construction_site.id,
+            name: subscription.construction_site.name,
+            description: `Suscrito desde ${formatDate(subscription.created_at)}`,
+        }))
+        : [];
+    const subscriptionsEmptyMessage =
+        !isCitizen ? "Las suscripciones a obras son solo para ciudadanos."
+        : subscriptions.error ? "No se pudieron cargar tus obras. Intenta de nuevo más tarde."
+        : "Aún no sigues ninguna obra.";
+
+    const activityItems = isCitizen
+        ? activity.items.map((comment) => ({
+            id: comment.id,
+            name: `${comment.construction_site.name} · ${formatDate(comment.published_at)}`,
+            description: comment.text,
+        }))
+        : [];
+    const activityEmptyMessage =
+        !isCitizen ? "El historial de comentarios es solo para ciudadanos."
+        : activity.error ? "No se pudo cargar tu actividad. Intenta de nuevo más tarde."
+        : "Aún no has comentado ninguna obra.";
+
+    // onClick recibe el id del comentario: se busca su obra para abrirla
+    const openCommentedSite = (commentId: number) => {
+        const comment = activity.items.find((item) => item.id === commentId);
+        if (comment) navigate(`/works/${comment.construction_site.id}`);
     };
 
+    const loadMoreFooter = (list: { hasMore: boolean; loadMore: () => void; loadingMore: boolean }) =>
+        isCitizen && list.hasMore && (
+            <div className="flex justify-center pb-3">
+                <ButtonBase
+                onClick={list.loadMore}
+                disabled={list.loadingMore}
+                className="font-space-mono text-[length:var(--app-font-size-fifth)] text-[var(--app-link-color)] px-3 py-1 rounded-lg"
+                >
+                    {list.loadingMore ? "Cargando..." : "Ver más"}
+                </ButtonBase>
+            </div>
+        );
+    const startEditing = () => {
+        setEditing(true);
+        setDescription(user?.description ?? '');
+    }
+    const resetAvar = () => {
+        if(avatarPreview) URL.revokeObjectURL(avatarPreview);
+        setAvatarFile(null);
+        setAvatarPreview(null);
+    }
+
+    const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        if (avatarPreview) URL.revokeObjectURL(avatarPreview);
+        setAvatarFile(file);
+        setAvatarPreview(URL.createObjectURL(file));
+    };
+    const handleSave = async () => {
+        setSaving(true);
+        try{
+            const updated = await editProfile({
+                description: description,
+                ...(avatarFile && { profile_photo: avatarFile })
+            });
+            setUser(updated);
+            resetAvar();
+            setEditing(false);
+        } catch (error) {
+            console.error("Error updating profile:", error);
+        } finally {
+            setSaving(false);
+    }
+    };
+    const handleCancel = () => {
+        resetAvar();
+        setEditing(false);
+    }
     return (
-        <main className="h-full w-full p-6 box-border">
-            <div className="flex h-full w-full gap-4 overflow-hidden">
-                <div className="flex min-w-0 flex-[2] flex-col">
-                    <div className="flex h-full flex-col border-[1.5px] border-box border-[var(--app-border-color)] p-4 rounded-xl gap-1">
-                        <div className="flex flex-row items-center gap-8 p-2">
+        // Móvil y tablet: perfil, luego Obras y Actividad, y la página hace scroll. Escritorio (lg): dos columnas.
+        <div className="h-full w-full overflow-y-auto p-3 sm:p-6 box-border lg:overflow-hidden">
+            <h1 className="sr-only">Mi cuenta</h1>
+            <div className="flex w-full flex-col gap-4 lg:h-full lg:flex-row lg:overflow-hidden">
+                <div className="flex min-w-0 flex-col lg:flex-[2]">
+                    <div className="flex flex-col border-[1.5px] border-box border-[var(--app-border-color)] p-4 rounded-xl gap-1 lg:h-full lg:overflow-y-auto">
+                        <div className="flex flex-col items-center gap-4 p-2 sm:flex-row sm:gap-8">
                             <ButtonBase
                             component="label"
                             role={undefined}
                             tabIndex={-1}
-                            aria-label="Avatar image"
+                            aria-label="Cambiar foto de perfil"
                             disabled={editing ? false : true}
                             sx={{
                                 borderRadius: '100px',
@@ -96,13 +183,13 @@ export default function Profile() {
                             </div>    
                             )}
                             </ButtonBase>
-                            <InputBox name="Nombre de usuario" label="name" type="text" value={name} onChange={setName} isDisabled={!editing} maxLength={40}
+                            <InputBox name="Nombre de usuario" label="name" type="text" value={user?.first_name+' '+user?.last_name} isDisabled onChange={()=>null}
                                 validate={true}/>
                         </div>
                         <div className="flex flex-col items-center p-2 gap-4">
-                            <InputBox name="Correo electrónico" label="email" type="email" value="ejemplo@correo.com" onChange={()=>null} isDisabled 
+                            <InputBox name="Correo electrónico" label="email" type="email" value={user?.email || ' '} onChange={()=>null} isDisabled 
                             validate={true}/>
-                            <InputBox name="Fecha de registro" label="date" type="date" value="01-01-2023" onChange={()=>null} isDisabled 
+                            <InputBox name="Fecha de registro" label="date" type="text" value={formatDate(user?.created_at, '')} onChange={()=>null} isDisabled 
                             validate={true}/>
                             <div className="flex flex-col w-full">
                             <label
@@ -112,65 +199,51 @@ export default function Profile() {
                                 Descripción
                             </label>
                             <TextField
-                            id="filled-multiline-static"
+                            id="description"
                             disabled={!editing}
-                            value={description}
+                            value={editing ? description : user?.description || ''}
                             onChange={(e) => setDescription(e.target.value)}
                             multiline
                             rows={4}
                             variant="outlined"
                             fullWidth
                             placeholder="Escribe tu comentario aquí..."
-                            slotProps={{htmlInput: {maxLength: 200}}}
-                            sx={{
-                                fontFamily: 'Space Mono',
-                                "& .MuiOutlinedInput-root": {
-                                    borderRadius: "12px",
-                                    color: "var(--app-font-color-primary)",
-                                    fontFamily: "var(--app-font-family)",
-                                    fontSize: "15px",
-                                },
-                                "& .MuiOutlinedInput-input::placeholder": {
-                                    color: "var(--app-font-color-primary)",
-                                    opacity: 1,
-                                },
-                                "& .MuiOutlinedInput-notchedOutline": {
-                                    borderRadius: "12px",
-                                    borderColor: "var(--app-input-color)",
-                                    
-                                },
-                                
-                            }}
+                            slotProps={{htmlInput: {maxLength: 400}}}
+                            sx={fieldSx(false)} // mismo estilo que InputBox, también deshabilitado y en modo oscuro
                             />
                             </div>
                         </div>
-                        <div className="flex flex-row items-center justify-center gap-4 p-2">
-                            <Buttons text={editing ? "Guardar cambios" : "Editar perfil"} onClick={() => setEditing((current) => !current)} />
-                            <Buttons text="Actualizar Contraseña" onClick={() => {navigate('/recover/identify')}} />
+                        <div className="flex flex-row flex-wrap items-center justify-center gap-4 p-2">
+                            <Buttons text={editing ?(saving ? "Guardando..." : "Guardar cambios") : "Editar perfil"} onClick={editing ? handleSave : startEditing} />
+                            <Buttons text={editing ? "Cancelar" : "Actualizar Contraseña"} onClick={editing ? handleCancel : () => {navigate('/recover/identify')}} />
                         </div>
                     </div>
                 </div>
-                <div className="flex min-w-0 flex-[2] flex-col gap-4">
-                    <div className="h-1/2 border-[1.5px] border-box border-[var(--app-border-color)] overflow-hidden rounded-xl">
+                <div className="flex min-w-0 flex-col gap-4 lg:flex-[2]">
+                    <div className="h-[24rem] border-[1.5px] border-box border-[var(--app-border-color)] overflow-hidden rounded-xl lg:h-1/2">
                     <SmallLists
                         name="Obras"
-                        description="Tus obras guardadas."
-                        values={[0, 1, 2, 3, 4, 5, 6]}
-                        onClick={(value) => navigate(`/works/${value}`)}
-                        icon={<BookmarkBorderIcon sx={{ color: "#ffffff", fontSize: "26px" }} />}
+                        description="Obras que sigues."
+                        values={subscriptionItems}
+                        onClick={(siteId) => navigate(`/works/${siteId}`)}
+                        emptyMessage={subscriptionsEmptyMessage}
+                        footer={loadMoreFooter(subscriptions)}
+                        icon={<BookmarkBorderIcon sx={{ color: "var(--app-background-color)", fontSize: "26px" }} />}
                     />
                     </div>
-                    <div className="h-1/2 border-[1.5px] border-box border-[var(--app-border-color)] overflow-hidden rounded-xl">
+                    <div className="h-[24rem] border-[1.5px] border-box border-[var(--app-border-color)] overflow-hidden rounded-xl lg:h-1/2">
                     <SmallLists
                         name="Actividad"
-                        description="Mi actividad reciente."
-                        values={[0, 1, 2, 3, 4, 5, 6]}
-                        onClick={(value) => navigate(`/petition/${value}`)}
-                        icon={<LibraryBooksIcon sx={{ color: "var(--app-icon-list-color)", fontSize: "26px" }} />}
+                        description="Mis comentarios recientes."
+                        values={activityItems}
+                        onClick={openCommentedSite}
+                        emptyMessage={activityEmptyMessage}
+                        footer={loadMoreFooter(activity)}
+                        icon={<LibraryBooksIcon sx={{ color: "var(--app-background-color)", fontSize: "26px" }} />}
                     />
                     </div>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

@@ -15,6 +15,7 @@ from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.permissions import SAFE_METHODS, AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from apps.accounts.permissions import IsAdministrator
@@ -25,6 +26,7 @@ from .models import ConstructionSite, Milestone, RoadClosure, SiteImage
 from .serializers import (
     ActiveRoadClosureSerializer,
     ContractorSerializer,
+    LocalityStatusCountSerializer,
     LocalityWithCountSerializer,
     MilestoneCompleteSerializer,
     MilestoneCreateSerializer,
@@ -131,6 +133,11 @@ class SiteDetailView(PublicReadAdminWriteMixin, RetrieveAPIView):
     PATCH  /api/v1/sites/<id>/  — update a site (administrator).
     DELETE /api/v1/sites/<id>/  — delete a site and everything related to it (administrator, BR-25)."""
     serializer_class = SiteDetailSerializer
+    throttle_scope = "site_detail"  # NFR_03: 60 queries per minute per user (or IP if anonymous)
+
+    def get_throttles(self):
+        # Only reading a site counts toward the limit; the administrator's writes do not.
+        return [ScopedRateThrottle()] if self.request.method in SAFE_METHODS else []
 
     def get_object(self):
         return _get_or_404(selectors.get_site_detail, self.kwargs["pk"], SITE_NOT_FOUND)
@@ -332,6 +339,25 @@ class SiteImageView(APIView):
         image = _get_or_404(selectors.get_site_image, pk, "Image not found.")
         services.delete_site_image(site_image=image)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+# ---------------------------------------------------------------------------
+# Statistics (administrator dashboard)
+# ---------------------------------------------------------------------------
+
+class SiteStatsByLocalityView(ListAPIView):
+    """GET /api/v1/sites/stats/by-locality/  — every locality with its number of sites per status.
+
+    Administrators only. Counts every site, also planned sites without a start date,
+    which the public list leaves out (BR-15).
+    """
+    permission_classes = [IsAdministrator]
+    serializer_class = LocalityStatusCountSerializer
+    pagination_class = None
+    filter_backends = []
+
+    def get_queryset(self):
+        return selectors.count_sites_by_locality_and_status()
 
 
 # ---------------------------------------------------------------------------

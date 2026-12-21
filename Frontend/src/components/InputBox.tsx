@@ -1,5 +1,6 @@
 import { TextField } from "@mui/material";
 import { useId, type HTMLInputTypeAttribute } from "react";
+import { fieldErrorClass, fieldLabelClass, fieldSx } from "./inputStyles";
 
 type TextBoxProps = {
     name?: string;
@@ -14,6 +15,7 @@ type TextBoxProps = {
     onBlur?: (value: string) => void;
     message?: string;
     multiLine?: boolean;
+    autoComplete?: string;  // WCAG 1.3.5: "email", "current-password", "new-password", "given-name"...
 };
 
 export default function InputBox({ 
@@ -27,17 +29,18 @@ export default function InputBox({
     onChange,
     validate,
     onBlur,
-    message,}: TextBoxProps) {
+    message,
+    multiLine,
+    autoComplete,}: TextBoxProps) {
     const inputId = `${label}-${useId()}`;
-    const inputBorderColor = validate === false
-        ? "var(--app-input-rejected-color)"
-        : "var(--app-input-color)";
+    const errorId = `${inputId}-error`;
+    const invalid = validate === false;
 
     return (
         <div className="flex flex-col w-full">
             <label
                 htmlFor={inputId}
-                className="ml-4 text-[var(--app-font-color-primary)] font-space-mono text-[15px]"
+                className={fieldLabelClass}
             >
                 {name}
             </label>
@@ -51,34 +54,20 @@ export default function InputBox({
                 onBlur={(e) => onBlur && onBlur(e.target.value)}
                 variant="outlined"
                 size="small"
-                slotProps={{htmlInput: {maxLength: maxLength}}}
+                multiline={multiLine}
+                rows={multiLine ? 4 : undefined}
+                autoComplete={autoComplete}
+                slotProps={{htmlInput: {
+                    maxLength: maxLength,
+                    // El lector anuncia que el campo es inválido y lee el mensaje de error (WCAG 3.3.1)
+                    "aria-invalid": invalid || undefined,
+                    "aria-describedby": invalid && message ? errorId : undefined,
+                }}}
                 fullWidth
-                sx={{
-                    "& .MuiOutlinedInput-root": {
-                        borderRadius: "12px",
-                        color: "var(--app-font-color-primary)",
-                        fontFamily: "var(--app-font-family)",
-                        fontSize: "15px",
-                    },
-                    "& .MuiOutlinedInput-input::placeholder": {
-                        color: "var(--app-font-color-primary)",
-                        opacity: 1,
-                    },
-                    "& .MuiOutlinedInput-notchedOutline": {
-                        borderRadius: "12px",
-                        borderColor: inputBorderColor,
-                        
-                    },
-                    "& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline": {
-                        borderColor: inputBorderColor,
-                    },
-                    "& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline": {
-                        borderColor: inputBorderColor,
-                    },
-                }}
+                sx={fieldSx(invalid)}
             />
-            {validate === false && message && (
-                <span className="ml-4 text-[var(--app-input-rejected-color)] font-space-mono text-[13px]">
+            {invalid && message && (
+                <span id={errorId} className={fieldErrorClass}>
                     {message}
                 </span>
             )}

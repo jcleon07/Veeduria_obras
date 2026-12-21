@@ -1,10 +1,15 @@
-import {useNavigate} from "react-router-dom";
+import {useNavigate, useLocation} from "react-router-dom";
 import { ArrowBackIosIcon } from "../../utils/Icons";
 import { type ChangeEvent, type ClipboardEvent, useRef, useState } from "react";
 import Buttons from "../../components/Buttons";
 import Button from '@mui/material/Button';
-
+import { passwordResetVerify } from "../../services/accountsServices";
+import { authCardClass, authMainClass } from "../../layout/authStyles";
+import { usePageTitle } from "../../hooks/usePageTitle";
+import FormError from "../../components/FormError";
+import { apiErrorMessage } from "../../utils/apiErrors";
 export default function VerifyCode() {
+    usePageTitle("Verificar código");
     const navigate = useNavigate();
     
     const inputRefs = [
@@ -15,8 +20,9 @@ export default function VerifyCode() {
         useRef<HTMLInputElement>(null),
         useRef<HTMLInputElement>(null),
     ];
-
+    const { email } = useLocation().state ?? {};
     const [code, setCode] = useState(["", "", "", "", "", ""]);
+    const [verifyError, setVerifyError] = useState<string | null>(null);
 
     function handleInput(event: ChangeEvent<HTMLInputElement>, index: number) {
         const value = event.target.value
@@ -50,10 +56,23 @@ export default function VerifyCode() {
             inputRefs[5].current?.focus();
         }
     }
+    const handleVerifyCode = async () => {
+        setVerifyError(null);
+        try {
+            const codeString = code.join("");
+            await passwordResetVerify({
+                email: email,
+                code: codeString
+            });
+            navigate('/recover/new-password', {state: { email: email, code: codeString }});
+        } catch (error) {
+            setVerifyError(apiErrorMessage(error, "No se pudo verificar el código. Intenta de nuevo."));
+        }
+    }
 
     return (
-        <main className="flex justify-center items-center h-screen w-full overflow-hidden">
-            <div className="flex justify-start flex-col flex-1 border-box max-w-200 h-130 border-[1.5px] border-[var(--app-border-color)] border-solid rounded-3xl p-1">
+        <div className={authMainClass}>
+            <div className={authCardClass}>
                 <div className="flex justify-start items-center flex-row">
                     <Button
                     onClick={() => navigate(-1)}
@@ -73,16 +92,16 @@ export default function VerifyCode() {
                         Atras
                     </Button>
                 </div>
-                <div className="flex flex-col items-center justify-center mt-10 gap-4">
+                <div className="flex flex-col items-center justify-center mt-6 sm:mt-10 gap-4">
                     <h1 className="font-space-mono text-[var(--app-font-color-primary)] text-[length:var(--app-font-size-second)] font-bold">
                         Verificar código
                     </h1>
-                    <h2 className="ml-3 text-[var(--app-font-color-primary)] font-space-mono text-[length:var(--app-font-size-third)] w-100 text-start">
+                    <h2 className="sm:ml-3 text-[var(--app-font-color-primary)] font-space-mono text-[length:var(--app-font-size-third)] w-full max-w-100 text-start">
                         Ingrese el código de verificación que se envió a su correo electrónico
                     </h2>
                 </div>
                 <div className="flex flex-col p-4">
-                    <form className="flex flex-row justify-center items-center w-full">
+                    <form className="flex flex-row flex-wrap justify-center items-center w-full" role="group" aria-label="Código de verificación de 6 caracteres">
                         {[...Array(6)].map((_, index) => (
                             <input
                                 key={index}
@@ -92,6 +111,7 @@ export default function VerifyCode() {
                                 value={code[index]}
                                 inputMode="text"
                                 autoComplete={index === 0 ? "one-time-code" : "off"}
+                                aria-label={`Carácter ${index + 1} de 6`}
                                 onChange={(e) => handleInput(e, index)}
                                 onPaste={handlePaste}
                                 className="text-center m-1 mb-4 p-2 border border-[color:var(--app-input-color)] rounded-xl w-10 font-space-mono text-[var(--app-font-size-third)] uppercase"
@@ -99,10 +119,11 @@ export default function VerifyCode() {
                         ))}
                     </form>
                 </div>
+                <FormError message={verifyError} />
                 <div className="flex flex-row justify-center items-center p-2">
-                    <Buttons text="Verificar código" onClick={() => navigate('/recover/new-password')} size='45' />
+                    <Buttons text="Verificar código" onClick={handleVerifyCode} size='45' />
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

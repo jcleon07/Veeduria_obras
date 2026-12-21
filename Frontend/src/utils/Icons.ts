@@ -1,6 +1,10 @@
 import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
+import BookmarkIcon from '@mui/icons-material/Bookmark';
+import GavelIcon from '@mui/icons-material/Gavel';
+import FlagIcon from '@mui/icons-material/Flag';
 import LibraryBooksIcon from '@mui/icons-material/LibraryBooks';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import SettingsIcon from '@mui/icons-material/Settings';
@@ -26,10 +30,15 @@ import EditSquareIcon from '@mui/icons-material/EditSquare';
 import DeleteIcon from '@mui/icons-material/Delete';
 import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import DonutLargeIcon from '@mui/icons-material/DonutLarge';
+import FilterListAltIcon from '@mui/icons-material/FilterListAlt';
 export {
     MenuIcon,
+    CloseIcon,
     AccountCircleIcon,
     BookmarkBorderIcon,
+    BookmarkIcon,
+    GavelIcon,
+    FlagIcon,
     LibraryBooksIcon,
     NotificationsIcon,
     SettingsIcon,
@@ -54,5 +63,6 @@ export {
     EditSquareIcon,
     DeleteIcon,
     FileDownloadIcon,
-    DonutLargeIcon
+    DonutLargeIcon,
+    FilterListAltIcon
 };

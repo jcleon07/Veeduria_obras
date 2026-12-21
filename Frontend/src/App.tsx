@@ -1,4 +1,3 @@
-import MainPage from "./pages/MainPage";
 import Profile from "./pages/Profile";
 import Works from "./pages/Works";
 import MainLayout from "./layout/MainLayout";
@@ -10,33 +9,54 @@ import VerifyCode from "./pages/recover/VerifyCode";
 import NewPassword from "./pages/recover/NewPassword";
 import NotFound from "./pages/NotFound";
 import RouteError from "./pages/RouteError";
-import {Route, createBrowserRouter, createRoutesFromElements, RouterProvider} from "react-router-dom";
+import {Navigate, Route, createBrowserRouter, createRoutesFromElements, RouterProvider} from "react-router-dom";
 import SingleWork from "./pages/SingleWork";
-import Dashboard from "./pages/Dashboard";
+import { useEffect } from "react";
+import { apiBackend } from "./adapters/api";
+import AddNewWork from "./pages/AddNewWork";
+import RequireRole from "./routes/RequireRole";
+import HomeRoute from "./routes/HomeRoute";
+
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route errorElement={<RouteError />}>
+      <Route path="/" element={<MainLayout />}>
+        {/* Públicas: cualquiera, con o sin sesión */}
+        <Route path="works" element={<Works />} />
+        <Route path="works/:id" element={<SingleWork />} />
+        {/* Inicio: el administrador ve el panel de control; ciudadanos y visitantes, la página principal */}
+        <Route index element={<HomeRoute />} />
+        {/* Ruta vieja del panel: se manda a "/" por si alguien la tiene guardada */}
+        <Route path="dashboard" element={<Navigate to="/" replace />} />
+        {/* Con sesión */}
+        <Route element={<RequireRole allow={["citizen", "administrator"]} />}>
+          <Route path="profile" element={<Profile />} />
+        </Route>
+        {/* Solo administradores */}
+        <Route element={<RequireRole allow={["administrator"]} />}>
+          <Route path="new-work" element={<AddNewWork />} />
+        </Route>
+      </Route>
+      {/* Solo sin sesión: con sesión no tiene sentido entrar a login, registro o recuperación */}
+      <Route path="/" element={<RequireRole allow={["guest"]}><AuthLayout /></RequireRole>}>
+        <Route path="login" element={<Login />} />
+        <Route path="register" element={<Register />} />
+        <Route path="recover/identify" element={<Identify />} />
+        <Route path="recover/verify-code" element={<VerifyCode />} />
+        <Route path="recover/new-password" element={<NewPassword />} />
+      </Route>
+      <Route path="*" element={<NotFound />} />
+    </Route>
+
+  )
+)
 
 export default function App() {
-  const router = createBrowserRouter(
-    createRoutesFromElements(
-      <Route errorElement={<RouteError />}>
-        <Route path="/" element={<MainLayout />}>
-        <Route index element={<MainPage />} />
-          <Route path="profile" element={<Profile />} />
-          <Route path="works" element={<Works />} />
-          <Route path="works/:id" element={<SingleWork />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-        </Route>
-        <Route path="/" element={<AuthLayout />}>
-          <Route path="login" element={<Login />} />
-          <Route path="register" element={<Register />} />
-          <Route path="recover/identify" element={<Identify />} />
-          <Route path="recover/verify-code" element={<VerifyCode />} />
-          <Route path="recover/new-password" element={<NewPassword />} />
-        </Route>
-        <Route path="*" element={<NotFound />} />
-      </Route>
 
-    )
-  )
+  useEffect(() => {
+    apiBackend.get("accounts/csrf/");
+  }, []);
+
   return (
     <RouterProvider router={router} />
   );

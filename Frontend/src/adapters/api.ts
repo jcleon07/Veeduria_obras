@@ -1,17 +1,28 @@
 import axios from "axios";
 
-const basePath = '/api/v1';
+const httpBackend = axios.create({
+    baseURL: "/api/v1",
+    headers: {
+        'Accept': 'application/json'
+    },
+    xsrfCookieName: 'csrftoken',
+    xsrfHeaderName: 'X-CSRFToken'
+})
 
-const api = {
+const apiBackend = {
 
-    get: <T>(endpoint: string) => axios.get<T>(`${basePath}/${endpoint}`),
+    get: <T>(endpoint: string, params?: object) => httpBackend.get<T>(endpoint, { params }),
 
-    post: <T>(endpoint: string, body: T) => axios.post<T>(`${basePath}/${endpoint}`, body),
+    patch: <T, B = unknown>(endpoint:string, body: B) => httpBackend.patch<T>(endpoint, body),
 
-    put: <T>(endpoint:string, body: T) => axios.put<T>(`${basePath}/${endpoint}`, body),
+    post: <T , B = unknown>(endpoint: string, body: B) => httpBackend.post<T>(endpoint, body),
 
-    delete: (endpoint:string) => axios.delete(`${basePath}/${endpoint}`)
+    put: <T, B = unknown>(endpoint:string, body: B) => httpBackend.put<T>(endpoint, body),
 
+    delete: (endpoint:string) => httpBackend.delete(endpoint),
+
+    // Archivos (PDF...): la respuesta llega como Blob y no como JSON
+    download: (endpoint: string) => httpBackend.get<Blob>(endpoint, { responseType: 'blob' }),
 }
 
-export { api }
+export { apiBackend }

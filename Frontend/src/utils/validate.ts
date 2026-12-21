@@ -12,3 +12,10 @@ export function validatePassword(password: string): boolean {
 export function validateEqual(entry: string, confirmEntry:string): boolean {
   return entry === confirmEntry;
 }
+
+// Presupuesto en pesos, sin separador de miles: hasta 13 enteros y 2 decimales
+// (DecimalField(max_digits=15, decimal_places=2) del backend). Acepta "." o "," como decimal.
+const budgetRegex = /^\d{1,13}([.,]\d{1,2})?$/;
+export function validateBudget(budget: string): boolean {
+  return budgetRegex.test(budget.trim());
+}

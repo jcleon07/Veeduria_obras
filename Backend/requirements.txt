@@ -14,3 +14,6 @@ gunicorn~=23.0
 
 # Static files (Django admin and DRF browsable API) served by Django with DEBUG=False
 whitenoise~=6.9
+
+# PDF generation (petition template and site data sheet)
+reportlab~=4.2

@@ -26,6 +26,9 @@ urlpatterns = [
     path("<int:pk>/images/", views.SiteImageCreateView.as_view(), name="site-image-create"),
     path("images/<int:pk>/", views.SiteImageView.as_view(), name="site-image-detail"),
 
+    # Statistics (administrator)
+    path("stats/by-locality/", views.SiteStatsByLocalityView.as_view(), name="site-stats-by-locality"),
+
     # Catalogs
     path("localities/", views.LocalityListView.as_view(), name="locality-list"),
     path("contractors/", views.ContractorListView.as_view(), name="contractor-list"),

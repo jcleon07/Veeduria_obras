@@ -9,11 +9,13 @@
 
   --app-logo-filter: none;
   --app-icon-filter: invert(1) hue-rotate(180deg) saturate(0.5);
+  --app-avatar-img-filter: brightness(0) invert(1); /* imagen blanca sobre el Avatar oscuro */
   --app-font-family: "Space Mono", sans-serif;
 
   --app-background-color: #f9fafb;
   --app-background-elements-color: #f9fafb;
-  --app-border-color: #9d9d9d;
+  --app-border-color: #858585; /* 3.5:1 sobre el fondo (WCAG 1.4.11 pide 3:1) */
+  --app-divider-color: #c8c8c8;
 
   --app-icon-color: #111827;
   --app-icon-hover-color: #cccccc;
@@ -22,7 +24,7 @@
   --app-icon-list-color: #f8f9fa;
   --app-icon-listo-background: #1a1d1f;
 
-  --app-input-color: #adb5bd;
+  --app-input-color: #767676; /* borde de los campos: 4.4:1 */
   --app-input-rejected-color: #9B111E;
 
   --app-button-color: #111827;
@@ -40,53 +42,258 @@
   --app-font-color-secondary: #353535;
   --app-font-color-tertiary: #626262;
   --app-font-color-placeholder: #6c6c6c;
+  --app-text-color: var(--app-font-color-primary); /* lo usa SettingsMenu */
 
-  --app-font-size-first: 20px;
-  --app-font-size-second: 18px;
-  --app-font-size-third: 15px;
-  --app-font-size-fourth: 13px;
-  --app-font-size-fifth: 12px;
+  /* Acentos: texto de color y fondo suave para tarjetas de métricas y gráficas */
+  --app-accent-blue: #1d4ed8;
+  --app-accent-blue-soft: #eff6ff;
+  --app-accent-green: #15803d;
+  --app-accent-green-soft: #f0fdf4;
+  --app-accent-amber: #b45309;
+  --app-accent-amber-soft: #fffbeb;
+  --app-accent-brown: #6f4e37;
+  --app-accent-brown-soft: rgba(111,78,55,0.1);
+  --app-accent-neutral: #334155;
+  --app-accent-neutral-soft: #f1f5f9;
+
+  /* Paleta de las gráficas (una por localidad) */
+  --app-chart-1: #e36414;
+  --app-chart-2: #2563eb;
+  --app-chart-3: #16a34a;
+  --app-chart-4: #9333ea;
+  --app-chart-5: #0891b2;
+  --app-chart-6: #db2777;
+  --app-chart-7: #ca8a04;
+  --app-chart-8: #4f46e5;
+
+  /* Tamaño de letra: themeSelector.ts cambia --app-font-scale (1 = 100%) */
+  --app-font-scale: 1;
+  --app-font-size-first: calc(20px * var(--app-font-scale));
+  --app-font-size-second: calc(18px * var(--app-font-scale));
+  --app-font-size-third: calc(15px * var(--app-font-scale));
+  --app-font-size-fourth: calc(13px * var(--app-font-scale));
+  --app-font-size-fifth: calc(12px * var(--app-font-scale));
 
 }
 
+/* Oscuro: los textos secundarios, enlaces y errores se aclaran para que se lean sobre negro (WCAG AA, 4.5:1) */
 :root.tema-oscuro{
 
   --app-logo-filter: invert(1) hue-rotate(180deg) saturate(0.5);
   --app-icon-filter: none;
-  --app-font-family: "Space Mono", sans-serif;
+  --app-avatar-img-filter: brightness(0); /* el Avatar es blanco: imagen negra */
 
   --app-background-color: #0c0c0c;
-  --app-background-elements-color: #0c0c0c;
-  --app-border-color: #f9fafb;
+  --app-background-elements-color: #161616;
+  --app-border-color: #5f5f5f;
+  --app-divider-color: #3a3a3a;
 
   --app-icon-color: #ffffff;
-  --app-icon-hover-color: #7c7c7c;
-  --app-icon-selected-color: #4e4e4e;
+  --app-icon-hover-color: #2a2a2a;
+  --app-icon-selected-color: #3a3a3a;
 
   --app-icon-list-color: #f8f9fa;
   --app-icon-listo-background: #1a1d1f;
 
-  --app-input-color: #c1c1c1;
-  --app-input-rejected-color: #b51424;
+  --app-input-color: #8a8a8a;
+  --app-input-rejected-color: #f26b78;
 
   --app-button-color: #ffffff;
-  --app-button-hover-color: #555555;
+  --app-button-hover-color: #d4d4d4;
   --app-button-text-color: #000000;
 
-  --app-list-border-color: #c8c8c8;
-  --app-list-hover-color: rgba(0,103,79,0.2);
+  --app-list-border-color: #3a3a3a;
+  --app-list-hover-color: rgba(52,211,153,0.18);
+
+  --app-button-color-secondary: #00674F;
+  --app-button-border-secondary: #2f9e7f;
+
+  --app-link-color: #6cb4ee;
+  --app-font-color-primary: #ffffff;
+  --app-font-color-secondary: #c9c9c9;
+  --app-font-color-tertiary: #a3a3a3;
+  --app-font-color-placeholder: #9a9a9a;
+
+  /* Acentos: texto de color y fondo suave para tarjetas de métricas y gráficas */
+  --app-accent-blue: #93c5fd;
+  --app-accent-blue-soft: rgba(59,130,246,0.15);
+  --app-accent-green: #86efac;
+  --app-accent-green-soft: rgba(34,197,94,0.15);
+  --app-accent-amber: #fcd34d;
+  --app-accent-amber-soft: rgba(245,158,11,0.15);
+  --app-accent-brown: #d6b08c;
+  --app-accent-brown-soft: rgba(214,176,140,0.15);
+  --app-accent-neutral: #cbd5e1;
+  --app-accent-neutral-soft: rgba(148,163,184,0.15);
+
+  /* Paleta de las gráficas (una por localidad) */
+  --app-chart-1: #fb923c;
+  --app-chart-2: #60a5fa;
+  --app-chart-3: #4ade80;
+  --app-chart-4: #c084fc;
+  --app-chart-5: #22d3ee;
+  --app-chart-6: #f472b6;
+  --app-chart-7: #facc15;
+  --app-chart-8: #818cf8;
+
+}
+
+/* Sepia: fondo crema y texto café, menos brillo para lecturas largas */
+:root.tema-sepia{
+
+  --app-logo-filter: sepia(0.6);
+  --app-icon-filter: invert(1) hue-rotate(180deg) saturate(0.5);
+
+  --app-background-color: #f4ecd8;
+  --app-background-elements-color: #efe4c8;
+  --app-border-color: #8a7558; /* 3.7:1 */
+  --app-divider-color: #d6c6a3;
+
+  --app-icon-color: #3b2f20;
+  --app-icon-hover-color: #e3d5b5;
+  --app-icon-selected-color: #d9c8a0;
+
+  --app-icon-list-color: #f4ecd8;
+  --app-icon-listo-background: #3b2f20;
+
+  --app-input-color: #85704f; /* 4:1 */
+  --app-input-rejected-color: #9B111E;
+
+  --app-button-color: #5b4636;
+  --app-button-hover-color: #7a5f48;
+  --app-button-text-color: #fdf6e3;
+
+  --app-list-border-color: #d6c6a3;
+  --app-list-hover-color: rgba(122,74,18,0.15);
 
   --app-button-color-secondary: #00674F;
   --app-button-border-secondary: #0A3C30;
 
-  --app-link-color: #11639B;
-  --app-font-color-primary: #ffffff;
-  --app-font-color-secondary: #353535;
-  --app-font-color-tertiary: #626262;
-  --app-font-color-placeholder: #6c6c6c;
+  --app-link-color: #7a4a12;
+  --app-font-color-primary: #2b2116;
+  --app-font-color-secondary: #4a3a2a;
+  --app-font-color-tertiary: #6b5843;
+  --app-font-color-placeholder: #7a6650;
+
+  /* Acentos: texto de color y fondo suave para tarjetas de métricas y gráficas */
+  --app-accent-blue: #1e4f7a;
+  --app-accent-blue-soft: rgba(30,79,122,0.12);
+  --app-accent-green: #2f5d34;
+  --app-accent-green-soft: rgba(47,93,52,0.12);
+  --app-accent-amber: #8a4b08;
+  --app-accent-amber-soft: rgba(138,75,8,0.12);
+  --app-accent-brown: #6f4e37;
+  --app-accent-brown-soft: rgba(111,78,55,0.12);
+  --app-accent-neutral: #4a3a2a;
+  --app-accent-neutral-soft: rgba(74,58,42,0.1);
+
+  /* Paleta de las gráficas (una por localidad) */
+  --app-chart-1: #b5541c;
+  --app-chart-2: #2f5f8a;
+  --app-chart-3: #4f7a3a;
+  --app-chart-4: #7a4f8a;
+  --app-chart-5: #2a7a7a;
+  --app-chart-6: #a8436a;
+  --app-chart-7: #9a7a1a;
+  --app-chart-8: #5a4a8a;
 
 }
 
+/* Alto contraste: va después de los temas para ganarles con cualquiera de ellos (misma especificidad) */
+:root.alto-contraste{
 
+  --app-logo-filter: invert(1) hue-rotate(180deg) saturate(0.5);
+  --app-icon-filter: none;
+  --app-avatar-img-filter: brightness(0);
+
+  --app-background-color: #000000;
+  --app-background-elements-color: #000000;
+  --app-border-color: #ffffff;
+  --app-divider-color: #ffffff;
+
+  --app-icon-color: #ffffff;
+  --app-icon-hover-color: #333300;
+  --app-icon-selected-color: #4d4d00;
+
+  --app-icon-list-color: #000000;
+  --app-icon-listo-background: #ffffff;
+
+  --app-input-color: #ffffff;
+  --app-input-rejected-color: #ff8080;
+
+  --app-button-color: #ffff00;
+  --app-button-hover-color: #ffffff;
+  --app-button-text-color: #000000;
+
+  --app-list-border-color: #ffffff;
+  --app-list-hover-color: rgba(255,255,0,0.25);
+
+  --app-button-color-secondary: #007a5e;
+  --app-button-border-secondary: #ffffff;
+
+  --app-link-color: #ffff00;
+  --app-font-color-primary: #ffffff;
+  --app-font-color-secondary: #ffffff;
+  --app-font-color-tertiary: #f0f0f0;
+  --app-font-color-placeholder: #d9d9d9;
+
+  /* Acentos: texto de color y fondo suave para tarjetas de métricas y gráficas */
+  --app-accent-blue: #66ccff;
+  --app-accent-blue-soft: transparent;
+  --app-accent-green: #66ff99;
+  --app-accent-green-soft: transparent;
+  --app-accent-amber: #ffcc00;
+  --app-accent-amber-soft: transparent;
+  --app-accent-brown: #ffcc99;
+  --app-accent-brown-soft: transparent;
+  --app-accent-neutral: #ffffff;
+  --app-accent-neutral-soft: transparent;
+
+  /* Paleta de las gráficas (una por localidad) */
+  --app-chart-1: #ff9900;
+  --app-chart-2: #66ccff;
+  --app-chart-3: #66ff66;
+  --app-chart-4: #ff66ff;
+  --app-chart-5: #00ffff;
+  --app-chart-6: #ff6699;
+  --app-chart-7: #ffff00;
+  --app-chart-8: #9999ff;
+
+}
+
+/* Base: lo que no define su color lo hereda de aquí (antes quedaba en negro en modo oscuro) */
+:root{
+  color-scheme: light;
+}
+:root.tema-oscuro,
+:root.alto-contraste{
+  color-scheme: dark; /* calendario, scrollbars y demás controles nativos en oscuro */
+}
+body{
+  color: var(--app-font-color-primary);
+  background-color: var(--app-background-color);
+}
+
+/* Ejes, cuadrícula y leyendas de @mui/x-charts: toman los colores del tema (por defecto vienen en gris oscuro fijo) */
+.MuiChartsAxis-tickLabel,
+.MuiChartsAxis-label {
+  fill: var(--app-font-color-secondary) !important;
+}
+.MuiChartsAxis-line,
+.MuiChartsAxis-tick {
+  stroke: var(--app-border-color) !important;
+}
+.MuiChartsGrid-line {
+  stroke: var(--app-divider-color) !important;
+}
+.MuiChartsLegend-root,
+.MuiChartsLegend-label {
+  color: var(--app-font-color-primary) !important;
+}
+
+/* Enlaces subrayados en alto contraste: no dependen solo del color */
+:root.alto-contraste a{
+  text-decoration: underline;
+}
 
 /* ["#f8f9fa","#e9ecef","#dee2e6","#ced4da","#adb5bd","#6c757d","#495057","#343a40","#212529"] */

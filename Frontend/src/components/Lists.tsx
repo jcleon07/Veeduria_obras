@@ -6,16 +6,17 @@ import Avatar from '@mui/material/Avatar';
 import type { WorkProps } from '../types/user.types';
 
 type ListProps = {
+    label?: string;     // nombre de la lista para lectores de pantalla
     values: WorkProps[];
     onClick:(value:number) => void;
     icon: React.ReactNode;
 };
 
-export default function Lists({ values, onClick, icon}: ListProps) {
+export default function Lists({ label = "Obras", values, onClick, icon}: ListProps) {
     return (
-        <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col">
+        <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col">
             <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
-                <List component="nav" aria-label="main mailbox folders">
+                <List aria-label={label}>
                 {values.map((value) => (
                     <ListItemButton
                     key={value.id}
@@ -23,7 +24,7 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                     sx={{
                         width: '100%',
                         borderRadius: 2,
-                        gap: 3,
+                        gap: { xs: 1.5, sm: 3 },
                         transition: '0.3s',
                         borderBottom: '1.5px solid var(--app-list-border-color)',
                         '&:hover': {
@@ -40,12 +41,13 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                             {icon}
                         </Avatar>
                     </ListItemIcon>
-                    <div className="flex min-w-0 flex-1 flex-row gap-2 items-center">
+                    <div className="flex min-w-0 flex-1 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
                         <div className="min-w-0 flex-1">
                         <ListItemText 
-                        primary={value.name}
+                        primary={value.title}
                         sx={{
                             '& .MuiListItemText-primary': {
+                                color: 'var(--app-font-color-primary)',
                                 fontFamily: 'Space Mono, monospace',
                                 fontSize: 'var(--app-font-size-third)',
                                 
@@ -53,11 +55,11 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                         }}
                         />
                         </div>
-                        <div className="flex min-w-0 flex-1 flex-col">
-                            <span className="pl-4 font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">
+                        <div className="flex min-w-0 flex-col sm:flex-1">
+                            <span className="font-space-mono sm:pl-4 text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">
                                 {value.primaryDescription}
                             </span>
-                            <span className="pl-4 font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">
+                            <span className="font-space-mono sm:pl-4 text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-secondary)]">
                                 {value.secondaryDescription}
                             </span>
                         </div>
@@ -67,6 +69,6 @@ export default function Lists({ values, onClick, icon}: ListProps) {
                 }
                 </List>
             </div>
-        </main>
+        </div>
     );
 }

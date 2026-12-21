@@ -13,7 +13,7 @@ export type CardProps = {
 
 export default function Cards({ id, title, description, onSelect }: CardProps) {
     return (
-        <Card sx={{ width: '100%', minWidth: 0, borderRadius: 3, boxShadow: 'none' }}>
+        <Card sx={{ width: '100%', minWidth: 0, borderRadius: 3, boxShadow: 'none', backgroundColor: 'var(--app-background-color)', color: 'var(--app-font-color-primary)' }}>
             <CardActionArea
                 onClick={() => onSelect(id)}
                 sx={{
