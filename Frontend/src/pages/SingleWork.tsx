@@ -527,17 +527,20 @@ export default function SingleWork() {
                             yAxis={[{ label: 'Avance (%)', min: 0, max: 100, labelStyle: { fontFamily: 'Space Mono, monospace', fontSize: 'var(--app-font-size-fourth)' } }]}
                         />
                         </div>
-                        <table className="sr-only">
-                            <caption>Avance de la obra por fecha de registro</caption>
-                            <thead><tr><th scope="col">Fecha</th><th scope="col">Avance</th></tr></thead>
-                            <tbody>
-                                {progress.length === 0 ? (
-                                    <tr><td colSpan={2}>Sin registros de avance</td></tr>
-                                ) : progress.map((record) => (
-                                    <tr key={record.id}><td>{formatDate(record.recorded_at)}</td><td>{record.physical_progress}%</td></tr>
-                                ))}
-                            </tbody>
-                        </table>
+                        {/* sr-only va en un div: en Firefox el <caption> de una tabla sr-only no se recorta y se ve encima del título */}
+                        <div className="sr-only">
+                            <table>
+                                <caption>Avance de la obra por fecha de registro</caption>
+                                <thead><tr><th scope="col">Fecha</th><th scope="col">Avance</th></tr></thead>
+                                <tbody>
+                                    {progress.length === 0 ? (
+                                        <tr><td colSpan={2}>Sin registros de avance</td></tr>
+                                    ) : progress.map((record) => (
+                                        <tr key={record.id}><td>{formatDate(record.recorded_at)}</td><td>{record.physical_progress}%</td></tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
                     </section>
                 </div>
                 <div className="flex min-w-0 flex-col gap-4 lg:min-h-0 lg:flex-1">

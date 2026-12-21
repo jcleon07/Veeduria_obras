@@ -262,7 +262,8 @@ export default function ModerationDashboard({ onPendingCountChange }: Moderation
                 </Box>
                 <CustomTabPanel value={value} index={0}>
                 {/* Scroll propio: en escritorio el panel de Dashboard tiene alto fijo y cortaba la gráfica */}
-                <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto [scrollbar-gutter:stable] lg:flex-row">
+                <div className="min-h-0 min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
+                <div className="flex min-w-0 flex-col gap-3 lg:flex-row">
                     {/* min-w-0: sin él la gráfica no puede encogerse y se sale a lo ancho */}
                     <section className="flex min-w-0 flex-[3] flex-col gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] bg-[var(--app-background-color)] p-4 shadow-sm">
                         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -314,15 +315,18 @@ export default function ModerationDashboard({ onPendingCountChange }: Moderation
                             yAxis={[{ label: 'N de reportes', min: 0, tickMinStep: 1, labelStyle: axisLabelStyle }]}
                         />
                         </div>
-                        <table className="sr-only">
-                            <caption>Reportes recibidos y pendientes por mes</caption>
-                            <thead><tr><th scope="col">Mes</th><th scope="col">Recibidos</th><th scope="col">Siguen pendientes</th></tr></thead>
-                            <tbody>
-                                {(monthly ?? []).map((row) => (
-                                    <tr key={row.month}><td>{formatMonth(row.month)}</td><td>{row.total}</td><td>{row.pending}</td></tr>
-                                ))}
-                            </tbody>
-                        </table>
+                        {/* sr-only va en un div: en Firefox el <caption> de una tabla sr-only no se recorta y se ve encima del título */}
+                        <div className="sr-only">
+                            <table>
+                                <caption>Reportes recibidos y pendientes por mes</caption>
+                                <thead><tr><th scope="col">Mes</th><th scope="col">Recibidos</th><th scope="col">Siguen pendientes</th></tr></thead>
+                                <tbody>
+                                    {(monthly ?? []).map((row) => (
+                                        <tr key={row.month}><td>{formatMonth(row.month)}</td><td>{row.total}</td><td>{row.pending}</td></tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
                     </section>
                     <div className="flex min-w-0 flex-[1] flex-col justify-center gap-3">
                         {[
@@ -348,6 +352,7 @@ export default function ModerationDashboard({ onPendingCountChange }: Moderation
                             </div>
                         ))}
                     </div>
+                </div>
                 </div>
                 </CustomTabPanel>
                 <CustomTabPanel value={value} index={1}>
