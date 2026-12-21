@@ -67,6 +67,11 @@ jobs:
       - name: No missing migrations
         run: python manage.py makemigrations --check --dry-run
 
+      # The admin pages use the static files manifest (WhiteNoise); in Docker the entrypoint builds it,
+      # here it has to be built before the tests or the admin tests fail with "Missing staticfiles manifest entry"
+      - name: Collect static files
+        run: python manage.py collectstatic --noinput
+
       - name: Run tests
         run: python manage.py test --verbosity 2
 
