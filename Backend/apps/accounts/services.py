@@ -10,6 +10,8 @@ from django.db import transaction
 from django.db.models import F
 from django.utils import timezone
 
+from apps.core.validators import validate_image
+
 from .models import AccountProfile, PasswordResetCode
 
 
@@ -28,9 +30,16 @@ INVALID_CODE_MESSAGE = "El código no es válido o ha vencido."
 # ---------------------------------------------------------------------------
 
 def ensure_account_profile(user):
-	"""Return the user's profile, creating it if missing (administrator role for superusers)."""
+	"""Return the user's profile, creating it if missing (administrator role for superusers).
+
+	createsuperuser only asks for a username, so a new superuser without first and last name
+	gets the username as first name: the frontend, comments and moderation show it instead of a blank.
+	"""
 	role = AccountProfile.Role.ADMINISTRATOR if user.is_superuser else AccountProfile.Role.CITIZEN
-	profile, _ = AccountProfile.objects.get_or_create(user=user, defaults={"role": role})
+	profile, created = AccountProfile.objects.get_or_create(user=user, defaults={"role": role})
+	if created and user.is_superuser and not user.first_name and not user.last_name:
+		user.first_name = user.get_username()[:150]
+		user.save(update_fields=["first_name"])
 	return profile
 
 
@@ -56,6 +65,9 @@ def register_account(*, email, password, first_name="", last_name=""):
 def update_account_profile(profile, *, user_fields=None, profile_fields=None):
 	user_fields = user_fields or {}
 	profile_fields = profile_fields or {}
+
+	# Same checks as the construction site images: up to 5 MB and a real image
+	validate_image(profile_fields.get("profile_photo"), field="profile_photo")
 
 	if user_fields:
 		user = profile.user

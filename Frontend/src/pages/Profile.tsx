@@ -15,6 +15,10 @@ import { usePaginatedList } from "../hooks/usePaginatedList";
 import { fieldSx } from "../components/inputStyles";
 import { formatDate } from "../utils/dates";
 import { usePageTitle } from "../hooks/usePageTitle";
+import { apiErrorMessage } from "../utils/apiErrors";
+
+// Mismo límite que el backend (core/validators.py)
+const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
 
 
 export default function Profile() {
@@ -25,6 +29,7 @@ export default function Profile() {
     const navigate = useNavigate();
     const [editing, setEditing] = useState(false);
     const [saving, setSaving] = useState(false);
+    const [saveError, setSaveError] = useState<string | null>(null);
     const [description, setDescription] = useState('');
     const  avatarSrc = avatarPreview ?? user?.profile_photo ?? undefined;
 
@@ -89,12 +94,19 @@ export default function Profile() {
     const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         if (!file) return;
+        if (file.size > MAX_PHOTO_SIZE) {
+            setSaveError("La foto no puede pesar más de 5 MB.");
+            event.target.value = ""; // permite volver a elegir el mismo archivo
+            return;
+        }
+        setSaveError(null);
         if (avatarPreview) URL.revokeObjectURL(avatarPreview);
         setAvatarFile(file);
         setAvatarPreview(URL.createObjectURL(file));
     };
     const handleSave = async () => {
         setSaving(true);
+        setSaveError(null);
         try{
             const updated = await editProfile({
                 description: description,
@@ -105,11 +117,13 @@ export default function Profile() {
             setEditing(false);
         } catch (error) {
             console.error("Error updating profile:", error);
+            setSaveError(apiErrorMessage(error, "No se pudo guardar el perfil. Intenta de nuevo."));
         } finally {
             setSaving(false);
     }
     };
     const handleCancel = () => {
+        setSaveError(null);
         resetAvar();
         setEditing(false);
     }
@@ -183,7 +197,7 @@ export default function Profile() {
                             </div>    
                             )}
                             </ButtonBase>
-                            <InputBox name="Nombre de usuario" label="name" type="text" value={user?.first_name+' '+user?.last_name} isDisabled onChange={()=>null}
+                            <InputBox name="Nombre de usuario" label="name" type="text" value={user ? `${user.first_name} ${user.last_name}`.trim() : ''} isDisabled onChange={()=>null}
                                 validate={true}/>
                         </div>
                         <div className="flex flex-col items-center p-2 gap-4">
@@ -213,6 +227,9 @@ export default function Profile() {
                             />
                             </div>
                         </div>
+                        {saveError && (
+                            <p role="alert" className="text-center font-space-mono text-[13px] text-[var(--app-input-rejected-color)]">{saveError}</p>
+                        )}
                         <div className="flex flex-row flex-wrap items-center justify-center gap-4 p-2">
                             <Buttons text={editing ?(saving ? "Guardando..." : "Guardar cambios") : "Editar perfil"} onClick={editing ? handleSave : startEditing} />
                             <Buttons text={editing ? "Cancelar" : "Actualizar Contraseña"} onClick={editing ? handleCancel : () => {navigate('/recover/identify')}} />

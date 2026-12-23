@@ -1,8 +1,10 @@
+import io
 import re
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model
 from django.core import mail
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.urls import reverse
@@ -10,7 +12,11 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
 
-from . import services
+from PIL import Image
+
+from apps.core.validators import MAX_IMAGE_SIZE
+
+from . import serializers, services
 from .models import AccountProfile, PasswordResetCode
 from .permissions import IsAdministrator
 
@@ -89,6 +95,51 @@ class AccountApiTests(APITestCase):
 		response = self.client.get(reverse("account-me"))
 		self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
+	def test_registering_a_taken_email_gives_a_generic_message(self):  # NFR_06
+		make_user("taken@example.com")
+		response = self.client.post(
+			reverse("account-register"),
+			{"email": "TAKEN@example.com", "password": "SecurePassword!9", "terms_accepted": True},
+		)
+		self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+		self.assertEqual(response.data["email"], [serializers.REGISTRATION_EMAIL_ERROR])
+
+
+def png_upload(name="photo.png"):
+	buffer = io.BytesIO()
+	Image.new("RGB", (2, 2), "red").save(buffer, format="PNG")
+	return SimpleUploadedFile(name, buffer.getvalue(), content_type="image/png")
+
+
+class ProfilePhotoTests(APITestCase):
+	"""The profile photo has the same checks as the construction site images."""
+
+	def setUp(self):
+		self.user = make_user()
+		self.client.force_authenticate(self.user)
+
+	def upload(self, photo):
+		return self.client.patch(reverse("account-me"), {"profile_photo": photo}, format="multipart")
+
+	def test_valid_image_is_saved(self):
+		response = self.upload(png_upload())
+		self.assertEqual(response.status_code, status.HTTP_200_OK)
+		self.user.account_profile.refresh_from_db()
+		self.assertTrue(self.user.account_profile.profile_photo.name.endswith(".png"))
+		self.user.account_profile.profile_photo.delete(save=False)
+
+	def test_files_over_5_mb_are_rejected(self):
+		response = self.upload(SimpleUploadedFile("big.png", b"0" * (MAX_IMAGE_SIZE + 1), content_type="image/png"))
+		self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+		self.assertIn("profile_photo", response.data)
+
+	def test_fake_image_is_rejected(self):
+		response = self.upload(SimpleUploadedFile("fake.png", b"not an image", content_type="image/png"))
+		self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+		self.assertIn("profile_photo", response.data)
+		self.user.account_profile.refresh_from_db()
+		self.assertFalse(self.user.account_profile.profile_photo)
+
 
 # ---------------------------------------------------------------------------
 # Automatic profiles
@@ -102,6 +153,24 @@ class ProfileCreationTests(APITestCase):
 	def test_superuser_gets_an_administrator_profile(self):
 		admin = User.objects.create_superuser("admin", "admin@example.com", "SecurePassword!9")
 		self.assertEqual(admin.account_profile.role, AccountProfile.Role.ADMINISTRATOR)
+
+	def test_superuser_without_name_gets_the_username_as_first_name(self):
+		admin = User.objects.create_superuser("Juan Admin", "admin@example.com", "SecurePassword!9")
+		admin.refresh_from_db()
+		self.assertEqual(admin.first_name, "Juan Admin")
+		self.assertEqual(admin.get_full_name(), "Juan Admin")
+
+	def test_superuser_with_a_name_keeps_it(self):
+		admin = User.objects.create_superuser(
+			"admin", "admin@example.com", "SecurePassword!9", first_name="Ana", last_name="Pérez"
+		)
+		admin.refresh_from_db()
+		self.assertEqual(admin.get_full_name(), "Ana Pérez")
+
+	def test_citizens_keep_an_empty_name(self):
+		user = make_user()
+		user.refresh_from_db()
+		self.assertEqual(user.first_name, "")
 
 	def test_superuser_can_log_in_through_the_api(self):
 		User.objects.create_superuser("admin@example.com", "admin@example.com", "SecurePassword!9")

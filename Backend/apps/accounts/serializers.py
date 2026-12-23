@@ -9,6 +9,14 @@ from .models import AccountProfile
 User = get_user_model()
 
 
+# NFR_06: the same message whether the email is taken or not, so the registration form
+# cannot be used to find out which emails have an account
+REGISTRATION_EMAIL_ERROR = (
+	"No fue posible crear la cuenta con este correo. "
+	"Si ya tienes una cuenta, inicia sesión o recupera tu contraseña."
+)
+
+
 class RegistrationSerializer(serializers.Serializer):
 	email = serializers.EmailField()
 	password = serializers.CharField(write_only=True, trim_whitespace=False)
@@ -18,10 +26,11 @@ class RegistrationSerializer(serializers.Serializer):
 
 	def validate_email(self, value):
 		normalized_email = value.strip().lower()
-		if User.objects.filter(email__iexact=normalized_email).exists():
-			raise serializers.ValidationError("Ya existe una cuenta con este correo electrónico.")
-		if User.objects.filter(username__iexact=normalized_email).exists():
-			raise serializers.ValidationError("Este correo electrónico ya está en uso.")
+		if (
+			User.objects.filter(email__iexact=normalized_email).exists()
+			or User.objects.filter(username__iexact=normalized_email).exists()
+		):
+			raise serializers.ValidationError(REGISTRATION_EMAIL_ERROR)
 		return normalized_email
 
 	def validate(self, attrs):

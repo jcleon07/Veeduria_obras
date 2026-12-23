@@ -9,10 +9,10 @@ Rules:
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError
-from django.core.validators import validate_image_file_extension
 from django.db import transaction
 from django.utils import timezone
-from PIL import Image
+
+from apps.core.validators import MAX_IMAGE_SIZE, validate_image  # noqa: F401  (MAX_IMAGE_SIZE: used by the tests)
 
 from . import events
 from .models import (
@@ -38,7 +38,6 @@ EDITABLE_SITE_FIELDS = {
 # Statuses that do not accept new progress records.
 CLOSED_STATUSES = {Status.FINISHED, Status.SUSPENDED}
 
-MAX_IMAGE_SIZE = 5 * 1024 * 1024  # 5 MB (Nginx accepts up to 10 MB per request)
 
 GEOJSON_TYPE_BY_KIND = {
     GeometryKind.POINT: "Point",
@@ -102,29 +101,6 @@ def validate_completion_date(actual_date) -> None:
     """BR-23: a milestone cannot be completed in the future."""
     if actual_date and actual_date > timezone.localdate():
         raise ValidationError({"actual_date": "The completion date cannot be in the future."})
-
-
-def validate_image(image) -> None:
-    """Size limit, image extension and real image content.
-
-    The model's ImageField does not check any of this (only the form field does),
-    so services must do it explicitly.
-    """
-    if not image:
-        return
-    if image.size > MAX_IMAGE_SIZE:
-        raise ValidationError({"image": "The image cannot be larger than 5 MB."})
-    try:
-        validate_image_file_extension(image)
-    except ValidationError as error:
-        raise ValidationError({"image": error.messages})
-    try:
-        image.seek(0)
-        Image.open(image).verify()  # rejects files renamed to .jpg/.png that are not images
-    except Exception:
-        raise ValidationError({"image": "The file is not a valid image."})
-    finally:
-        image.seek(0)
 
 
 # ---------------------------------------------------------------------------

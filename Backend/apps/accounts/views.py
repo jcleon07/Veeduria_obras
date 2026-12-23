@@ -91,7 +91,10 @@ class CurrentProfileView(APIView):
 		profile = self.get_profile(request)
 		serializer = AccountProfileSerializer(profile, data=request.data, partial=True)
 		serializer.is_valid(raise_exception=True)
-		serializer.save()
+		try:
+			serializer.save()
+		except DjangoValidationError as error:  # e.g. a profile photo over 5 MB or not an image
+			raise _as_api_error(error) from error
 		return Response(serializer.data)
 
 	def get_permissions(self):
