@@ -221,3 +221,27 @@ export type SiteMapItem = {
     geometry: Geometry;
     physical_progress: number | null;
 };
+
+// ---- Escrituras del administrador (sites/) ----
+// PATCH sites/<id>/: los mismos campos que al crear, menos estimated_end_date,
+// que solo cambia al registrar avance (BR-22)
+export type SiteUpdate = Partial<Omit<SiteCreate, "estimated_end_date">>;
+// POST sites/<id>/progress/: el avance no puede bajar; al llegar a 100 la obra queda finalizada
+export type ProgressCreate = {
+    physical_progress: number;
+    estimated_end_date: string;
+};
+// POST sites/<id>/milestones/: actual_date no puede ser futura (BR-23)
+export type MilestoneCreate = {
+    name: string;
+    planned_date: string;
+    actual_date?: string | null;
+};
+// POST sites/<id>/road-closures/: sin end_date el cierre queda indefinido (BR-24)
+export type RoadClosureCreate = {
+    road_section_kind: GeometryKind;
+    road_section: Geometry;
+    description: string;
+    start_date: string;
+    end_date?: string | null;
+};

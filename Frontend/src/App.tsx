@@ -34,7 +34,9 @@ const router = createBrowserRouter(
         </Route>
         {/* Solo administradores */}
         <Route element={<RequireRole allow={["administrator"]} />}>
-          <Route path="new-work" element={<AddNewWork />} />
+          <Route path="new-work" element={<AddNewWork key="new" />} />
+          {/* key distinta: al pasar de editar a crear el formulario empieza vacío */}
+          <Route path="works/:id/edit" element={<AddNewWork key="edit" />} />
         </Route>
       </Route>
       {/* Solo sin sesión: con sesión no tiene sentido entrar a login, registro o recuperación */}

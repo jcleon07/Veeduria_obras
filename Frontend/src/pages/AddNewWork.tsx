@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { isAxiosError } from "axios";
 import { validateBudget, validateEntry } from "../utils/validate";
 import { ArrowBackIosIcon } from "../utils/Icons";
@@ -9,8 +9,8 @@ import logo from "../assets/logo.svg";
 import type { SiteType, SiteStatus, GeometryKind, Locality, ResponsibleEntity, Contractor } from "../types/api.types";
 import SelectBox, { type SelectOption } from "../components/SelectBox";
 import AutocompleteBox from "../components/AutocompleteBox";
-import { createSite, getContractors, getEntities, getLocalities } from "../services/sitesServices";
-import { EMPTY_ROW, rowsToPoints, toGeoJSON, validateLat, validateLng, type CoordRow } from "../utils/geometry";
+import { createSite, getContractors, getEntities, getLocalities, getSingleSite, updateSite } from "../services/sitesServices";
+import { EMPTY_ROW, rowsToPoints, toGeoJSON, toLatLngs, validateLat, validateLng, type CoordRow } from "../utils/geometry";
 import Buttons from "../components/Buttons";
 import { usePageTitle } from "../hooks/usePageTitle";
 
@@ -40,15 +40,24 @@ const GEOMETRY_KIND_OPTIONS = toOptions(GEOMETRY_KIND_LABELS);
 function formatApiError(error: unknown): string {
     if (isAxiosError(error) && error.response) {
         const { status, data } = error.response;
-        if (status === 401 || status === 403) return "Necesitas una cuenta de administrador para crear obras.";
+        if (status === 401 || status === 403) return "Necesitas una cuenta de administrador para crear o editar obras.";
+        if (status === 404) return "La obra ya no existe.";
         if (status === 400 && data && typeof data === "object") return Object.values(data).flat().join(" ");
     }
-    return "No se pudo crear la obra. Intenta de nuevo.";
+    return "No se pudo guardar la obra. Intenta de nuevo.";
 }
 
+// Crear (/new-work) o editar (/works/:id/edit) una obra: el mismo formulario.
+// Al editar no se cambia el avance ni la fecha estimada de entrega: solo cambian al registrar avance (BR-22).
 export default function AddNewWork() {
-    usePageTitle("Agregar obra");
+    const { id } = useParams();
+    const editId = id ? Number(id) : null;
+    const isEdit = editId !== null;
+    usePageTitle(isEdit ? "Editar obra" : "Agregar obra");
     const navigate = useNavigate();
+    // Solo al editar: mientras carga la obra y si no existe
+    const [loadingSite, setLoadingSite] = useState(isEdit);
+    const [siteNotFound, setSiteNotFound] = useState(false);
     const [name, setName] = useState('');
     const [validName, setValidName] = useState<boolean | null>(null);
     const [description, setDescription] = useState('');
@@ -92,14 +101,45 @@ export default function AddNewWork() {
     const endsBeforeStart = (end: string) => startDate !== "" && end !== "" && end < startDate;
 
     useEffect(() => {
+        let ignore = false;
         Promise.all([getLocalities(), getEntities(), getContractors()])
-            .then(([locs, ents, cons]) => {
+            .then(async ([locs, ents, cons]) => {
+                if (ignore) return;
                 setLocalities(locs);
                 setEntities(ents);
                 setContractors(cons);
+                if (editId === null) return;
+                // Editar: llenar el formulario con la obra. Entidad y contratista se toman del catálogo
+                // (el Autocomplete compara objetos y necesita el mismo que está en sus opciones).
+                try {
+                    const site = await getSingleSite(editId);
+                    if (ignore) return;
+                    setName(site.name);
+                    setDescription(site.description);
+                    setDataSource(site.data_source);
+                    setType(site.type);
+                    setStatus(site.status);
+                    setGeometryKind(site.geometry_kind);
+                    setCoords(toLatLngs(site.geometry).map(([lat, lng]) => ({ lat: String(lat), lng: String(lng) })));
+                    setLocalityId(site.locality.id);
+                    setEntity(ents.find((e) => e.id === site.responsible_entity.id) ?? null);
+                    setContractor(site.contractor ? cons.find((c) => c.id === site.contractor!.id) ?? null : null);
+                    setBudget(site.budget === null ? "" : String(site.budget));
+                    setStartDate(site.start_date ?? "");
+                    setContractualEndDate(site.contractual_end_date ?? "");
+                } catch {
+                    if (!ignore) setSiteNotFound(true);
+                } finally {
+                    if (!ignore) setLoadingSite(false);
+                }
             })
-            .catch(() => setCatalogError(true));
-    }, []);
+            .catch(() => {
+                if (ignore) return;
+                setCatalogError(true);
+                setLoadingSite(false);
+            });
+        return () => { ignore = true; };
+    }, [editId]);
 
     const [submitting, setSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
@@ -116,7 +156,7 @@ export default function AddNewWork() {
             || type === "" || status === "" || geometryKind === "" || !points
             || localityId === "" || entity === null
             || (budget !== "" && !validateBudget(budget))
-            || missingStartDate || endsBeforeStart(contractualEndDate) || endsBeforeStart(estimatedEndDate)
+            || missingStartDate || endsBeforeStart(contractualEndDate) || (!isEdit && endsBeforeStart(estimatedEndDate))
         ) {
             setSubmitError("Revisa los campos obligatorios y los marcados en rojo.");
             return;
@@ -124,30 +164,38 @@ export default function AddNewWork() {
         // Después del return, TypeScript ya sabe que estos valores no están vacíos
         setSubmitting(true);
         setSubmitError(null);
+        const fields = {
+            name: name.trim(),
+            description: description.trim(),
+            type,
+            status,
+            geometry_kind: geometryKind,
+            geometry: toGeoJSON(geometryKind, points),
+            locality: localityId,
+            responsible_entity: entity.id,
+            contractor: contractor?.id ?? null,
+            data_source: dataSource.trim(),
+            budget: budget === "" ? null : Number(budget.trim().replace(",", ".")),
+            start_date: startDate || null,
+            contractual_end_date: contractualEndDate || null,
+        };
         try {
-            await createSite({
-                name: name.trim(),
-                description: description.trim(),
-                type,
-                status,
-                geometry_kind: geometryKind,
-                geometry: toGeoJSON(geometryKind, points),
-                locality: localityId,
-                responsible_entity: entity.id,
-                contractor: contractor?.id ?? null,
-                data_source: dataSource.trim(),
-                budget: budget === "" ? null : Number(budget.trim().replace(",", ".")),
-                start_date: startDate || null,
-                contractual_end_date: contractualEndDate || null,
-                estimated_end_date: estimatedEndDate || null,
-            });
-            navigate('/works');
+            if (editId !== null) {
+                await updateSite(editId, fields);
+                navigate(`/works/${editId}`, { replace: true }); // "Atrás" no vuelve al formulario
+            } else {
+                await createSite({ ...fields, estimated_end_date: estimatedEndDate || null });
+                navigate('/works');
+            }
         } catch (error) {
             setSubmitError(formatApiError(error));
         } finally {
             setSubmitting(false);
         }
     };
+
+    if (loadingSite) return <p role="status" className="m-auto font-space-mono">Cargando obra...</p>;
+    if (siteNotFound) return <p className="m-auto font-space-mono">No se encontró la obra.</p>;
 
     return(
         // Como Registro: en móvil sin cuadro, campos uno debajo del otro y la página hace scroll.
@@ -179,7 +227,7 @@ export default function AddNewWork() {
                         alt="Logo"
                         style={{ filter: "var(--app-logo-filter)" }}/>
                         <h1 className="p-2 text-[var(--app-font-color-primary)] font-space-mono font-bold text-[length:var(--app-font-size-second)]">
-                            Agrega una obra nueva
+                            {isEdit ? "Editar obra" : "Agrega una obra nueva"}
                         </h1>
                 </div>
                 <div className="flex flex-col gap-4 py-4 sm:p-4 sm:flex-1 sm:min-h-0 sm:overflow-y-auto">
@@ -306,6 +354,11 @@ export default function AddNewWork() {
                             message="No puede ser anterior a la fecha de inicio"/>
                         </div>
                     </div>
+                    {isEdit ? (
+                    <p className="text-center text-[var(--app-font-color-primary)] font-space-mono text-[13px]">
+                        El avance y la fecha estimada de entrega no se editan aquí: cambian al registrar un avance desde la página de la obra.
+                    </p>
+                    ) : (
                     <div className="flex w-full flex-col gap-4 sm:flex-row sm:justify-center sm:items-start sm:gap-8">
                         <div className="w-full sm:w-1/3">
                             <InputBox name="Fin estimado (opcional)" label="estimated-end-date" type="date" value={estimatedEndDate} onChange={setEstimatedEndDate}
@@ -315,6 +368,7 @@ export default function AddNewWork() {
                         <div className="hidden sm:block sm:w-1/3">
                         </div>
                     </div>
+                    )}
                     {catalogError && (
                         <p className="text-center text-[var(--app-input-rejected-color)] font-space-mono text-[13px]">
                             No se pudieron cargar localidades, entidades o contratistas. Recarga la página.
@@ -329,8 +383,8 @@ export default function AddNewWork() {
                         </p>
                     )}
                     <div className="flex flex-row flex-wrap justify-center items-center gap-4">
-                        <Buttons text={submitting ? "Creando..." : "Crear obra"} onClick={handleSubmit} size='45' disabled={submitting} />
-                        <Buttons text="Cancelar" onClick={() => navigate('/works')} size='45' />
+                        <Buttons text={submitting ? "Guardando..." : isEdit ? "Guardar cambios" : "Crear obra"} onClick={handleSubmit} size='45' disabled={submitting} />
+                        <Buttons text="Cancelar" onClick={() => navigate(isEdit ? `/works/${editId}` : '/works')} size='45' />
                     </div>
                 </div>
             </div>

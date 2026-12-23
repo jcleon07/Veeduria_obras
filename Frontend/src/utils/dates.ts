@@ -26,3 +26,10 @@ export function formatDate(value: string | null | undefined, fallback = "—"): 
     const date = parseApiDate(value);
     return Number.isNaN(date.getTime()) ? fallback : date.toLocaleDateString("es-CO", DATE_FORMAT);
 }
+
+// Hoy en hora local como "YYYY-MM-DD" (el formato de los <input type="date"> y del backend)
+export function todayIso(): string {
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}

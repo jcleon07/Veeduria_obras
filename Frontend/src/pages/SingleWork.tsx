@@ -15,8 +15,10 @@ import ReportDialog from "../components/ReportDialog";
 import RatingDialog from "../components/RatingDialog";
 import SmallLists from "../components/SmallLists";
 import WorkOptionsMenu from "../components/WorkOptionsMenu";
+import ProgressDialog from "../components/ProgressDialog";
+import SiteRecordsSections from "../components/SiteRecordsSections";
 
-import { StarIcon, CommentIcon, ArrowBackIosIcon, MoreVertIcon, DeleteIcon, FlagIcon } from "../utils/Icons";
+import { StarIcon, CommentIcon, ArrowBackIosIcon, MoreVertIcon, DeleteIcon, FlagIcon, AddIcon } from "../utils/Icons";
 import obraImage from "../assets/obras.jpg";
 
 import type { SingleSite, ProgressRecord, SiteRating, SiteAverage, SiteComment } from "../types/api.types";
@@ -64,6 +66,10 @@ export default function SingleWork() {
     const [notFound, setNotFound] = useState(false);
     const [progress, setProgress] = useState<ProgressRecord[]>([]);
     const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+    // Administrador: registrar avance y recargar la obra después de cualquier cambio (avance, hitos, cierres, imágenes)
+    const [openProgressDialog, setOpenProgressDialog] = useState(false);
+    const [siteVersion, setSiteVersion] = useState(0);
+    const reloadSite = () => setSiteVersion((version) => version + 1);
     const [deleting, setDeleting] = useState(false);
     const [deleteError, setDeleteError] = useState<string | null>(null);
     const [ratings, setRatings] = useState<SiteRating[]>([]);
@@ -110,7 +116,7 @@ export default function SingleWork() {
                 }})
             .finally(() => { if (!ignore) setLoading(false); });
         return () => { ignore = true; };
-    }, [siteId]);
+    }, [siteId, siteVersion]);
 
     useEffect(() => {
         let ignore = false;
@@ -118,7 +124,7 @@ export default function SingleWork() {
             .then((data) => { if (!ignore) setProgress(data); })
             .catch((error) => console.error("Error fetching progress data:", error));
         return () => { ignore = true; };
-    }, [siteId]);
+    }, [siteId, siteVersion]);
 
     useEffect(() => {
         let ignore = false;
@@ -379,6 +385,7 @@ export default function SingleWork() {
                     Opciones
                 </Button>
                 <WorkOptionsMenu anchorEl={anchorEl} setAnchorEl={setAnchorEl} setOpenRatingDialog={setOpenRatingDialog} setOpenCommentDialog={setOpenCommentDialog}
+                onEdit={() => navigate(`/works/${siteId}/edit`)}
                 onDelete={() => { setDeleteError(null); setOpenDeleteDialog(true); }}
                 onFavorite={toggleFavorite}
                 onExport={() => downloadPdf(downloadSiteSheet, "No se pudo descargar la ficha de la obra. Intenta de nuevo.")}
@@ -399,6 +406,22 @@ export default function SingleWork() {
                 onConfirm={handleDelete}
                 onClose={() => setOpenDeleteDialog(false)}
                 />
+                {isAdmin && (
+                    <ProgressDialog
+                    open={openProgressDialog}
+                    siteId={siteId}
+                    currentProgress={obraDetails.physical_progress ?? null}
+                    currentEstimatedEndDate={obraDetails.estimated_end_date}
+                    startDate={obraDetails.start_date}
+                    onClose={() => setOpenProgressDialog(false)}
+                    onRegistered={(record) => {
+                        setNotice(record.physical_progress >= 100
+                            ? "Avance registrado. La obra llegó al 100 % y quedó finalizada."
+                            : "Avance registrado.");
+                        reloadSite(); // el estado, la fecha de entrega y la última actualización también cambian
+                    }}
+                    />
+                )}
                 <RatingDialog
                 open={openRatingDialog}
                 siteId={siteId}
@@ -479,6 +502,7 @@ export default function SingleWork() {
                                 </div>
                             </dl>
                         </section>
+                        <SiteRecordsSections site={obraDetails} isAdmin={isAdmin} onChanged={reloadSite} onNotice={setNotice} />
                     </div>
                     <section className="flex flex-col gap-2 rounded-2xl border-[1.5px] border-[var(--app-border-color)] bg-[var(--app-background-color)] p-4 shadow-sm lg:min-h-0 lg:flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -486,6 +510,16 @@ export default function SingleWork() {
                                 <h2 className="font-space-mono text-[length:var(--app-font-size-third)] font-bold">Avance de la obra</h2>
                                 <p className="font-space-mono text-[length:var(--app-font-size-fourth)] text-[var(--app-font-color-tertiary)]">Progreso reportado por mes</p>
                             </div>
+                            {/* Solo administrador, y solo si la obra admite avance (planeada o en progreso) */}
+                            {isAdmin && (obraDetails.status === "PLANNED" || obraDetails.status === "IN_PROGRESS") && (
+                                <Button
+                                onClick={() => setOpenProgressDialog(true)}
+                                startIcon={<AddIcon sx={{ fontSize: "18px" }} />}
+                                sx={{ color: "var(--app-link-color)", fontFamily: '"Space Mono", monospace', textTransform: "none" }}
+                                >
+                                    Registrar avance
+                                </Button>
+                            )}
                             <div className="shrink-0 rounded-xl border border-[var(--app-accent-blue-soft)] bg-[var(--app-accent-blue-soft)] px-3 py-2 text-right">
                                 {latestRecord ? (
                                     <>
