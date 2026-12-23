@@ -38,23 +38,42 @@ src/
 ├── assets/          Imágenes y demás archivos multimedia que usa la app
 ├── components/      Componentes reutilizables: botones, inputs, tarjetas, listas, diálogos, mapa, barra lateral
 ├── context/         Estado global de la app: sesión del usuario (AuthContext y AuthProvider)
-├── hooks/           Hooks propios (useAuth para leer la sesión desde cualquier componente)
+├── hooks/           Hooks propios: useAuth (sesión), usePaginatedList (listas con "ver más"), usePageTitle, useCssVariables
 ├── layout/          Plantillas donde se ubican las páginas
 │   ├── MainLayout   Páginas principales, con barra lateral
 │   └── AuthLayout   Páginas de inicio de sesión, registro y recuperación
 ├── pages/           Páginas de la aplicación (una por ruta)
 │   └── recover/     Páginas para recuperar la contraseña (identificar, verificar código, nueva contraseña)
 ├── services/        Llamadas a la API, agrupadas por módulo del backend
-│   ├── accountsServices   Registro, login, logout, perfil y recuperación de contraseña
-│   └── sitesServices      Lista de obras, detalle y totales por estado
+│   ├── accountsServices        Registro, login, logout, perfil y recuperación de contraseña
+│   ├── sitesServices           Obras, mapa, catálogos, estadísticas y escrituras del administrador
+│   │                           (crear, editar y eliminar obras, avances, hitos, cierres viales e imágenes)
+│   ├── participationServices   Calificaciones, comentarios, reportes, moderación y suscripciones (favoritos)
+│   └── documentsServices       Descarga de los PDF (ficha de la obra y derecho de petición)
 ├── styles/          Estilos globales, variables CSS (colores, tamaños) y tema claro/oscuro
 ├── types/           Tipos de TypeScript
 │   ├── api.types    Datos que envía y recibe la API
 │   └── user.types   Tipos de props de componentes
-├── utils/           Funciones que se reutilizan en la app (validaciones, íconos)
+├── routes/          Protección de rutas por rol (RequireRole) e inicio según el rol (HomeRoute)
+├── utils/           Funciones que se reutilizan: validaciones, fechas, moneda, geometría, errores del API, íconos
 ├── App.tsx          Definición de las rutas (React Router)
 └── main.tsx         Punto de entrada: monta la app dentro del AuthProvider
 ```
+
+---
+
+## Rutas
+
+| Ruta | Página | Quién entra |
+|---|---|---|
+| `/` | Inicio: página principal, o el panel de control (obras por localidad y moderación) para el administrador | Todos |
+| `/works` | Lista de obras con búsqueda, filtros y mapa | Todos |
+| `/works/:id` | Detalle de la obra: cronograma, avance, hitos, cierres viales, imágenes, calificaciones y comentarios | Todos |
+| `/profile` | Perfil, obras seguidas y comentarios | Con sesión |
+| `/new-work` · `/works/:id/edit` | Crear o editar una obra (mismo formulario, `AddNewWork`) | Administrador |
+| `/login` · `/register` · `/recover/*` | Inicio de sesión, registro y recuperación de contraseña | Sin sesión |
+
+En la página de una obra, el administrador ve además los botones para registrar avance y para agregar o quitar hitos, cierres viales e imágenes (diálogos en `components/`: `ProgressDialog`, `MilestoneDialog`, `RoadClosureDialog`, `ImageUploadDialog`, sobre `FormDialog`). Ocultar un botón no reemplaza la validación: el backend revisa el rol en cada petición.
 
 ---
 
