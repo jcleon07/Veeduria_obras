@@ -25,6 +25,7 @@ Final project for **Software Engineering II**, Universidad Nacional de Colombia 
 - Dashboard with works per locality and status, and a moderation panel for reported comments.
 - Create, edit and delete works; **register progress** (reaching 100 % finishes the work).
 - Manage milestones, road closures and images of each work.
+- Review the changes found by the **weekly automatic update** (SECOP II, official pages, the Bogotá Chamber of Commerce and the press) before they reach the public site.
 
 Also available in the API but without a screen yet: side-by-side comparison of 2–4 works, the citywide list of active road closures and the petition writing guide.
 
@@ -46,6 +47,8 @@ DistriMaps is a **layered modular monolith**: a single Django project split into
 Browser ──► Nginx :80 ──┬── /            → React build (static files)
                         ├── /media/      → uploaded files (shared volume)
                         └── /api/, /admin/, /static/ → Django (Gunicorn :8000, 3 workers) ──► MySQL
+
+scheduler (same image as the backend) ── every 7 days ──► sync_sites ──► SECOP II API, IDU, bogota.gov.co, CCB, press
 ```
 
 - Map tiles are requested by the browser directly from OpenStreetMap.
@@ -61,6 +64,7 @@ Browser ──► Nginx :80 ──┬── /            → React build (static
 | `apps/participation` | Ratings, comments, comment reports and moderation, subscriptions and their email notifications |
 | `apps/documents` | PDF generation: petition letter and site data sheet, and the petition guide |
 | `apps/core` | Shared code: email service, image validator and the secure API error handler |
+| `apps/datasync` | Automatic update (scraper): reads SECOP II, official pages, the CCB and the press every week and proposes changes for review |
 
 ### Layers inside each module
 
@@ -168,6 +172,38 @@ docker compose exec backend python manage.py createsuperuser                    
 
 ---
 
+## Automatic data updates
+
+The `scheduler` service of `docker-compose.yml` runs `python manage.py sync_scheduler`, which launches the synchronization of `apps/datasync` every 7 days (it checks every hour, so restarts neither repeat nor skip a run).
+
+**Sources, in order of trust** (`apps/datasync/sources/trust.py`):
+
+| Tier | Sources | Used for |
+|---|---|---|
+| 1 · Official | SECOP II open data API (datos.gov.co), IDU, bogota.gov.co and other `.gov.co` sites, RenoBo, EAAB | Contract value, dates and contractor; physical progress |
+| 2 · Trusted | Bogotá Chamber of Commerce (CCB) observatory | Physical progress |
+| 3 · Press | El Tiempo, El Espectador, Infobae, Publimetro, La FM and other national media | Physical progress, only when there is no official or trusted figure |
+
+Pages from any other site are ignored. Among the figures found for a site, the most trusted source wins; among equals, the most recent.
+
+**What happens with each change:**
+- **SECOP II contract data** (by contract number): filling a missing value, a later contractual end date or a higher contract value is applied automatically; any other difference waits for review.
+- **Physical progress** read from the text of the pages ("avance del 71,69 %"): always waits for an administrator, who sees the source, its date and the sentence it comes from.
+- **New construction contracts** of Bogotá entities signed in the last 180 days (over 1,000 million pesos) are proposed as new works; the administrator adds the location, which SECOP II does not publish.
+
+Approved changes go through the same services as the rest of the app, so the business rules still apply (progress never goes down, 100 % finishes the work). Review them in the Django admin under **Actualización automática de obras → Cambios propuestos**.
+
+```bash
+docker compose exec backend python manage.py seed_source_links          # once: sources of each work from data/sites.geojson
+docker compose exec backend python manage.py sync_sites --dry-run       # try it without saving anything
+docker compose exec backend python manage.py sync_sites                 # run it now (--no-discovery, --site <id>)
+docker compose logs -f scheduler                                        # the weekly service
+```
+
+The scraper identifies itself as `DistriMapsBot`, respects `robots.txt` and waits between requests to the same site. Sources can be added or turned off per work in the admin (*Fuentes de las obras*); for a page that lists several works, set the text that names the work (e.g. `Grupo 4`).
+
+---
+
 ## API
 
 Base path: `/api/v1/`. Responses are JSON; lists are paginated with 20 items (`count`, `next`, `previous`, `results`) unless noted. Writes with a session need the `X-CSRFToken` header.
@@ -236,7 +272,7 @@ Access: **Public** = anyone · **Citizen** = logged-in citizen · **User** = any
 
 ## Testing and CI
 
-The backend has **336 automated tests** (unit tests of models, services and selectors; API integration tests; tests of the importer, the admin forms, permissions, security and the rate limit).
+The backend has **386 automated tests** (unit tests of models, services and selectors; API integration tests; tests of the importer, the admin forms, permissions, security, the rate limit and the scraper, with the external sites simulated).
 
 ```bash
 docker compose exec backend python manage.py test apps

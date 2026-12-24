@@ -27,6 +27,21 @@ services:
     volumes:
       - media:/app/media
 
+  # Weekly update of the sites from SECOP II, official pages, the CCB and the press (apps/datasync).
+  # Same image as the backend; it waits until the backend has applied the migrations.
+  scheduler:
+    build: ./Backend
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+      backend:
+        condition: service_started
+    # Replaces the backend entrypoint (migrate + collectstatic): the backend already does that
+    entrypoint: ["python", "manage.py", "sync_scheduler"]
+    command: ["--interval-days", "7"]
+
   nginx:
     build:
       context: .

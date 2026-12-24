@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "apps.participation",
     "apps.documents",
     "apps.core",
+    "apps.datasync",                                   # scraper: weekly update of the sites
 ]
 
 MIDDLEWARE = [
