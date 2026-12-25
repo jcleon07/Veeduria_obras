@@ -2,6 +2,8 @@ import CardsDashboard from "../components/CardsDashboard";
 import { useEffect, useState } from "react";
 import WorksDashboard from "../components/WorksDashboard";
 import ModerationDashboard from "../components/ModerationDashboard";
+import DataSyncDashboard from "../components/DataSyncDashboard";
+import { getDataSyncSummary } from "../services/datasyncServices";
 import { Avatar } from "@mui/material";
 import imgDashboard from "../assets/dashboard.png";
 import { getSiteStatsByLocality } from "../services/sitesServices";
@@ -24,6 +26,14 @@ const cardUsuarios =
         subTitle2: "activos",
     }
 
+const cardDatos =
+    {
+        id: 3,
+        title: "Actualización de datos",
+        subTitle: "Cambios",
+        subTitle2: "por revisar",
+    }
+
 const UNFINISHED_STATUSES: SiteStatus[] = ["PLANNED", "IN_PROGRESS", "SUSPENDED"];
 
 
@@ -33,6 +43,7 @@ export default function Dashboard() {
     // null mientras carga o si falla: la tarjeta muestra "—"
     const [unfinishedSites, setUnfinishedSites] = useState<number | null>(null);
     const [pendingReports, setPendingReports] = useState<number | null>(null);
+    const [pendingChanges, setPendingChanges] = useState<number | null>(null);
 
     useEffect(() => {
         let ignore = false;
@@ -49,6 +60,10 @@ export default function Dashboard() {
         // Solo hace falta el count de la primera página
         getReports({ status: "PENDING", page: 1 })
             .then((page) => { if (!ignore) setPendingReports(page.count); })
+            .catch(() => { /* la tarjeta se queda en "—" */ });
+        // Cambios del scraper que esperan revisión
+        getDataSyncSummary()
+            .then((summary) => { if (!ignore) setPendingChanges(summary.pending_total); })
             .catch(() => { /* la tarjeta se queda en "—" */ });
         return () => { ignore = true; };
     }, []);
@@ -80,6 +95,15 @@ export default function Dashboard() {
                         selected={selectedCard === cardUsuarios.id}
                         onSelect={setSelectedCard}
                     />
+                    <CardsDashboard
+                        id={cardDatos.id}
+                        title={cardDatos.title}
+                        numberDashboard={pendingChanges ?? "—"}
+                        subtitle={cardDatos.subTitle}
+                        subtitle2={cardDatos.subTitle2}
+                        selected={selectedCard === cardDatos.id}
+                        onSelect={setSelectedCard}
+                    />
                 </div>
             </div>
             <div className="flex min-h-[32rem] shrink-0 flex-col overflow-hidden lg:min-h-0 lg:min-w-0 lg:flex-[7] lg:shrink">
@@ -98,6 +122,7 @@ export default function Dashboard() {
                 )}
                 {selectedCard === 1 && <WorksDashboard onUnfinishedCountChange={setUnfinishedSites} />}
                 {selectedCard === 2 && <ModerationDashboard onPendingCountChange={setPendingReports} />}
+                {selectedCard === 3 && <DataSyncDashboard onPendingCountChange={setPendingChanges} />}
                 </div>
             </div>
         </div>

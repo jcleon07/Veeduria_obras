@@ -5,6 +5,7 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import CustomTabPanel from "./CustomTabPanel";
 import Cards from "./Cards";
+import LocalitySitesDialog from "./LocalitySitesDialog";
 import { useNavigate } from "react-router-dom";
 import type { SyntheticEvent } from "react";
 import type { LocalityStatusCount, SiteStatus } from "../types/api.types";
@@ -67,6 +68,8 @@ export default function WorksDashboard({ onUnfinishedCountChange }: WorksDashboa
     const [stats, setStats] = useState<LocalityStatusCount[] | null>(null);
     const [loadError, setLoadError] = useState(false);
     const [value, setValue] = useState(0);
+    // Localidad elegida en la gráfica o en la lista: abre la lista de todas sus obras
+    const [selectedLocality, setSelectedLocality] = useState<{ id: number; name: string } | null>(null);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -146,11 +149,22 @@ export default function WorksDashboard({ onUnfinishedCountChange }: WorksDashboa
                                             ]}
                                             hideLegend
                                             height={300}
+                                            onItemClick={(_, item) => {
+                                                const slice = data[item.dataIndex];
+                                                if (slice) setSelectedLocality({ id: Number(slice.id), name: slice.label });
+                                            }}
                                             sx={{ width: '100%', maxWidth: 330 }}
                                         />
+                                        <p className={messageClass}>Haz clic en una localidad para ver todas sus obras.</p>
                                         <ul className="grid w-full max-w-xl grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
                                             {data.map((locality) => (
-                                                <li key={locality.id} className="flex min-w-0 items-center justify-between gap-2">
+                                                <li key={locality.id} className="min-w-0">
+                                                    <button
+                                                    type="button"
+                                                    onClick={() => setSelectedLocality({ id: Number(locality.id), name: locality.label })}
+                                                    title={`Ver todas las obras de ${locality.label}`}
+                                                    className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-md px-1 hover:bg-[var(--app-icon-hover-color)]"
+                                                    >
                                                     <span className="flex min-w-0 items-center gap-2">
                                                         <span
                                                             aria-hidden="true"
@@ -164,6 +178,7 @@ export default function WorksDashboard({ onUnfinishedCountChange }: WorksDashboa
                                                     <span className="shrink-0 font-space-mono text-[length:var(--app-font-size-fifth)] font-bold text-[var(--app-font-color-primary)]">
                                                         {locality.value}
                                                     </span>
+                                                    </button>
                                                 </li>
                                             ))}
                                         </ul>
@@ -197,6 +212,12 @@ export default function WorksDashboard({ onUnfinishedCountChange }: WorksDashboa
                 })}
                 </Box>
             </div>
+            <LocalitySitesDialog
+            key={selectedLocality?.id ?? "none"}
+            locality={selectedLocality}
+            initialStatus={ACTIVE_STATUSES[value]}
+            onClose={() => setSelectedLocality(null)}
+            />
         </section>
     );
 }

@@ -25,4 +25,5 @@ urlpatterns = [
     path('api/v1/accounts/', include('apps.accounts.urls')),
     path('api/v1/documents/', include('apps.documents.urls')),
     path('api/v1/participation/', include('apps.participation.urls')),
+    path('api/v1/datasync/', include('apps.datasync.urls')),
 ]

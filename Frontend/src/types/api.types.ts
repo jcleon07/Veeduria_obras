@@ -118,6 +118,7 @@ export type SiteFilters = {
     search?: string;
     ordering?: SiteOrdering;
     page?: number;
+    include_inactive?: boolean;     // solo administradores: también finalizadas y planeadas sin fecha de inicio
 };
 export type SingleSite = SiteListItem & {
     budget: number | null;              // opcionales al crear la obra
@@ -244,4 +245,72 @@ export type RoadClosureCreate = {
     description: string;
     start_date: string;
     end_date?: string | null;
+};
+
+// ---- Actualización automática (datasync/, solo administradores) ----
+export type ProposalKind = "CONTRACT" | "PROGRESS" | "NEW_SITE";
+export type ProposalStatus = "PENDING" | "APPLIED" | "AUTO_APPLIED" | "REJECTED" | "SUPERSEDED";
+export type SourceTier = 1 | 2 | 3;     // 1 oficial, 2 confiable (CCB), 3 prensa
+
+// Contrato de SECOP II tal como llega en una propuesta de obra nueva
+export type ContractPayload = {
+    reference: string;
+    entity_name?: string;
+    status?: string;
+    object?: string;
+    value?: string | null;
+    start_date?: string | null;
+    end_date?: string | null;
+    signed_at?: string | null;
+    contractor_name?: string;
+    contractor_tax_id?: string;
+    url?: string;
+};
+
+export type UpdateProposal = {
+    id: number;
+    kind: ProposalKind;
+    status: ProposalStatus;
+    construction_site: { id: number; name: string; status: SiteStatus } | null;
+    payload: Record<string, unknown>;       // valores propuestos (según kind)
+    previous: Record<string, unknown>;      // valores que tenía la obra
+    source_name: string;
+    source_url: string;
+    source_tier: SourceTier;
+    source_date: string | null;
+    evidence: string;
+    external_id: string;
+    created_at: string;
+    reviewed_at: string | null;
+    reviewed_by_name: string | null;
+    review_note: string;
+};
+
+export type ProposalFilters = { status?: ProposalStatus; kind?: ProposalKind; page?: number };
+
+// POST datasync/proposals/<id>/approve/: los datos de obra nueva solo hacen falta para NEW_SITE
+export type ProposalApproval = {
+    note?: string;
+    estimated_end_date?: string | null;
+    name?: string;
+    type?: SiteType;
+    locality?: number;
+    responsible_entity?: number;
+    latitude?: number;
+    longitude?: number;
+};
+
+export type SyncRun = {
+    id: number;
+    started_at: string;
+    finished_at: string | null;
+    status: "RUNNING" | "SUCCESS" | "FAILED";
+    discovery: boolean;
+    summary: Partial<Record<"sites_checked" | "auto_applied" | "proposals" | "new_sites" | "errors", number>>;
+};
+
+export type DataSyncSummary = {
+    pending: Record<ProposalKind, number>;
+    pending_total: number;
+    last_run: SyncRun | null;
 };

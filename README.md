@@ -22,7 +22,7 @@ Final project for **Software Engineering II**, Universidad Nacional de Colombia 
 - Password recovery with a 6-digit code sent by email.
 
 **Administrators**
-- Dashboard with works per locality and status, and a moderation panel for reported comments.
+- Dashboard with works per locality and status (clicking a locality lists all its works, finished ones included), a moderation panel for reported comments and the review of the automatic data updates.
 - Create, edit and delete works; **register progress** (reaching 100 % finishes the work).
 - Manage milestones, road closures and images of each work.
 - Review the changes found by the **weekly automatic update** (SECOP II, official pages, the Bogotá Chamber of Commerce and the press) before they reach the public site.
@@ -191,7 +191,7 @@ Pages from any other site are ignored. Among the figures found for a site, the m
 - **Physical progress** read from the text of the pages ("avance del 71,69 %"): always waits for an administrator, who sees the source, its date and the sentence it comes from.
 - **New construction contracts** of Bogotá entities signed in the last 180 days (over 1,000 million pesos) are proposed as new works; the administrator adds the location, which SECOP II does not publish.
 
-Approved changes go through the same services as the rest of the app, so the business rules still apply (progress never goes down, 100 % finishes the work). Review them in the Django admin under **Actualización automática de obras → Cambios propuestos**.
+Approved changes go through the same services as the rest of the app, so the business rules still apply (progress never goes down, 100 % finishes the work). Review them in the administrator's dashboard (**Actualización de datos** card) or in the Django admin under **Actualización automática de obras → Cambios propuestos**.
 
 ```bash
 docker compose exec backend python manage.py seed_source_links          # once: sources of each work from data/sites.geojson
@@ -226,7 +226,7 @@ Access: **Public** = anyone · **Citizen** = logged-in citizen · **User** = any
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| GET | `` | Public | Active works. Filters: `locality`, `status`, `type`, `contractor`, `responsible_entity`; `search`; `ordering` (`name`, `start_date`, `estimated_end_date`, `physical_progress`, `budget`, `-` for descending) |
+| GET | `` | Public | Active works. Filters: `locality`, `status`, `type`, `contractor`, `responsible_entity`; `search`; `ordering` (`name`, `start_date`, `estimated_end_date`, `physical_progress`, `budget`, `-` for descending). Administrators can add `include_inactive=true` to also get finished works and planned ones without a start date |
 | POST | `` | Admin | Create a work |
 | GET | `map/` | Public | Active works with their GeoJSON geometry (not paginated, same filters) |
 | GET | `{id}/` | Public | Detail with milestones, images and active road closures (60 requests/min) |
@@ -259,6 +259,16 @@ Access: **Public** = anyone · **Citizen** = logged-in citizen · **User** = any
 | GET | `reports/?status=PENDING` | Admin | Reports to moderate |
 | POST | `reports/{id}/resolve/` | Admin | Dismiss a report |
 | GET | `reports/stats/by-month/?months=6` | Admin | Reports per month for the moderation chart |
+
+### Automatic update (`/api/v1/datasync/`)
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| GET | `proposals/?status=PENDING&kind=PROGRESS` | Admin | Changes found by the synchronization (`kind`: `PROGRESS`, `CONTRACT`, `NEW_SITE`), newest first |
+| POST | `proposals/{id}/approve/` | Admin | Apply a pending change; progress may carry `estimated_end_date`, a new site needs `name`, `type`, `locality`, `responsible_entity`, `latitude`, `longitude` |
+| POST | `proposals/{id}/reject/` | Admin | Discard a pending change `{note}` |
+| GET | `summary/` | Admin | Pending changes per kind and the last run |
+| GET | `runs/` | Admin | Log of the runs |
 
 ### Documents (`/api/v1/documents/`)
 

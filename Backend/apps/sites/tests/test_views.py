@@ -133,6 +133,16 @@ class SiteListViewTests(APITestCase):
         self.assertEqual(self.client.get(self.url, {"status": "FINISHED"}).data["count"], 0)
         self.assertEqual(self.client.get(self.url, {"search": "finished"}).data["count"], 0)
 
+    def test_administrators_can_include_inactive_sites(self):
+        admin = get_user_model().objects.create_superuser("admin_list", "admin_list@example.com", "x")
+        self.client.force_authenticate(admin)
+        response = self.client.get(self.url, {"include_inactive": "true", "status": "FINISHED"})
+        self.assertEqual([s["name"] for s in response.data["results"]], ["C finished"])
+        self.assertEqual(self.client.get(self.url, {"include_inactive": "true"}).data["count"], 5)
+
+    def test_include_inactive_is_ignored_for_everyone_else(self):
+        self.assertEqual(self.client.get(self.url, {"include_inactive": "true"}).data["count"], 2)
+
     def test_invalid_filter_value_returns_400(self):
         response = self.client.get(self.url, {"status": "NOT_A_STATUS"})
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)

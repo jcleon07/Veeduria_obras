@@ -88,6 +88,8 @@ SITE_NOT_FOUND = "Construction site not found."
 
 class SiteListView(PublicReadAdminWriteMixin, ListAPIView):
     """GET  /api/v1/sites/  — paginated list of active sites (BR-15, BR-16) with filters, search and ordering.
+         ?include_inactive=true — administrators only: also finished sites and planned ones without
+         a start date (the dashboard lists every site of a locality). Ignored for everyone else.
     POST /api/v1/sites/  — create a site (administrator)."""
     serializer_class = SiteListSerializer
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
@@ -97,6 +99,9 @@ class SiteListView(PublicReadAdminWriteMixin, ListAPIView):
     ordering = ["name"]
 
     def get_queryset(self):
+        wants_all = self.request.query_params.get("include_inactive", "").lower() in ("true", "1")
+        if wants_all and IsAdministrator().has_permission(self.request, self):
+            return selectors.list_sites()
         return selectors.list_active_sites()
 
     def post(self, request):
